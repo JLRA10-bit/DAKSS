@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DAKSS Realtime Test</title>
+</head>
+<body>
+
+    <h1>DAKSS Realtime Database Test</h1>
+
+    <p id="status">Connecting...</p>
+
+    <button id="addBtn">Add Test Record</button>
+
+    <pre id="output"></pre>
+
+    <script type="module">
+
+        import { auth } from "./js/firebase/firebase-config.js";
+
+        import {
+            signInWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+        import {
+            addData,
+            listenToData
+        } from "./modules/database/database-service.js";
+
+        const status = document.getElementById("status");
+        const output = document.getElementById("output");
+        const addBtn = document.getElementById("addBtn");
+
+        try {
+
+            const email = prompt("Admin email:");
+            const password = prompt("Admin password:");
+
+            if (!email || !password) {
+                throw new Error("Admin credentials required.");
+            }
+
+            await signInWithEmailAndPassword(auth, email, password);
+
+            status.textContent = "Connected as Admin.";
+
+            // Listen for database changes
+            const unsubscribe = listenToData(
+                "dakss_test",
+                (data) => {
+
+                    console.log("Realtime update:", data);
+
+                    output.textContent =
+                        JSON.stringify(data, null, 2);
+
+                }
+            );
+
+            addBtn.addEventListener("click", async () => {
+
+                try {
+
+                    await addData("dakss_test", {
+                        message: "Realtime test",
+                        timestamp: Date.now()
+                    });
+
+                    status.textContent =
+                        "Record added. Waiting for realtime update...";
+
+                } catch (error) {
+
+                    status.textContent = error.message;
+
+                }
+
+            });
+
+            window.addEventListener("beforeunload", () => {
+                unsubscribe();
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            status.textContent = "ERROR: " + error.message;
+
+            if (auth.currentUser) {
+                await signOut(auth);
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

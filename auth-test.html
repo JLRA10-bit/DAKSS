@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAKSS Admin Login Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #result {
+            margin-top: 20px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>DAKSS Admin Login Test</h2>
+
+    <form id="loginForm">
+        <input
+            type="email"
+            id="email"
+            placeholder="Admin email"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Admin password"
+            required
+        >
+
+        <button type="submit">Login and Verify Admin</button>
+    </form>
+
+    <div id="result">Waiting for login...</div>
+</div>
+
+<script type="module">
+    import { auth, db } from "./js/firebase/firebase-config.js";
+
+    import {
+        signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+    import {
+        ref,
+        get
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+
+    const loginForm = document.getElementById("loginForm");
+    const result = document.getElementById("result");
+
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        result.textContent = "Checking login...";
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        try {
+            // Sign in using Firebase Authentication
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            const user = userCredential.user;
+
+            // Retrieve the user's staff record
+            const staffRef = ref(db, "staff/" + user.uid);
+            const snapshot = await get(staffRef);
+
+            if (!snapshot.exists()) {
+                result.textContent =
+                    "LOGIN SUCCESSFUL, BUT NO STAFF RECORD FOUND.";
+                return;
+            }
+
+            const staff = snapshot.val();
+
+            if (staff.role !== "Admin" || staff.status !== "active") {
+                result.textContent =
+                    "LOGIN SUCCESSFUL, BUT ADMIN ACCESS WAS NOT VERIFIED.";
+                return;
+            }
+
+            result.textContent =
+                "SUCCESS! ADMIN LOGIN VERIFIED!\n\n" +
+                "Name: " + staff.fullName + "\n" +
+                "Role: " + staff.role + "\n" +
+                "Status: " + staff.status + "\n" +
+                "UID: " + user.uid;
+
+        } catch (error) {
+            result.textContent =
+                "ERROR: " + error.code + "\n" + error.message;
+        }
+    });
+</script>
+
+</body>
+</html>

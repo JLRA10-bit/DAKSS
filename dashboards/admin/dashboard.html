@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DAKSS | Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+            color: #263445;
+            visibility: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        h1, h2 {
+            color: #17365d;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #17365d;
+            color: white;
+        }
+
+        .secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .danger {
+            background: #c0392b;
+            color: white;
+        }
+
+        .edit {
+            background: #e5a000;
+            color: #222;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        #message {
+            display: none;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        #message.success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        #message.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #17365d;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <h1>DAKSS Admin Dashboard</h1>
+                <p>Vehicle Management</p>
+                <p id="userEmail" class="muted"></p>
+            </div>
+
+            <button id="logoutButton" class="danger">
+                Logout
+            </button>
+        </div>
+    </section>
+
+    <!-- MESSAGE -->
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <!-- VEHICLE FORM -->
+    <section class="panel">
+
+        <h2 id="formTitle">Register New Vehicle</h2>
+
+        <p class="muted">
+            Enter the vehicle information below.
+            Fields marked with an asterisk are required.
+        </p>
+
+        <form id="vehicleForm">
+
+            <input
+                type="hidden"
+                id="originalCardUID"
+            >
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="cardUID">RFID Card UID *</label>
+                    <input
+                        type="text"
+                        id="cardUID"
+                        required
+                        placeholder="Example: RFID001"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="plate">Plate Number *</label>
+                    <input
+                        type="text"
+                        id="plate"
+                        required
+                        placeholder="Example: ABC-1234"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="type">Vehicle Type *</label>
+                    <input
+                        type="text"
+                        id="type"
+                        required
+                        placeholder="Example: Jeepney"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="route">Route *</label>
+                    <input
+                        type="text"
+                        id="route"
+                        required
+                        placeholder="Example: Terminal A - Terminal B"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="capacity">Vehicle Capacity *</label>
+                    <input
+                        type="number"
+                        id="capacity"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="driver">Driver Firebase UID</label>
+                    <input
+                        type="text"
+                        id="driver"
+                        placeholder="Leave blank if unassigned"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="seatStatus">Seat Status *</label>
+                    <select id="seatStatus" required>
+                        <option value="many">Many</option>
+                        <option value="few">Few</option>
+                        <option value="full">Full</option>
+                    </select>
+                </div>
+
+                <div class="field" id="terminalField">
+                    <label for="terminalId">Initial Terminal *</label>
+                    <select id="terminalId" required>
+                        <option value="terminalA">Terminal A</option>
+                        <option value="terminalB">Terminal B</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button
+                    type="submit"
+                    id="saveButton"
+                    class="primary"
+                >
+                    Register Vehicle
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="secondary"
+                    hidden
+                >
+                    Cancel Editing
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- VEHICLE LIST -->
+    <section class="panel">
+
+        <div class="header">
+            <div>
+                <h2>Registered Vehicles</h2>
+                <p class="muted">
+                    Vehicle records retrieved from the DAKSS backend.
+                </p>
+            </div>
+
+            <button id="refreshButton" class="primary">
+                Refresh Vehicles
+            </button>
+        </div>
+
+        <p id="vehicleCount" class="muted">
+            Loading vehicles...
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>RFID UID</th>
+                        <th>Plate</th>
+                        <th>Type</th>
+                        <th>Route</th>
+                        <th>Capacity</th>
+                        <th>Driver UID</th>
+                        <th>Seat Status</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="vehicleTableBody">
+                    <tr>
+                        <td colspan="9">Loading vehicles...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script type="module">
+
+    import {
+        protectDashboard
+    } from "../../modules/auth/auth-guard.js";
+
+    import {
+        logoutUser
+    } from "../../modules/auth/auth-service.js";
+
+    import {
+        getVehicles,
+        registerVehicle,
+        updateVehicle,
+        deactivateVehicle
+    } from "../../js/api/vehicle-service.js";
+
+    const vehicleForm = document.getElementById("vehicleForm");
+    const vehicleTableBody = document.getElementById("vehicleTableBody");
+    const messageBox = document.getElementById("message");
+
+    const formTitle = document.getElementById("formTitle");
+    const saveButton = document.getElementById("saveButton");
+    const cancelButton = document.getElementById("cancelButton");
+    const terminalField = document.getElementById("terminalField");
+
+    let vehicles = {};
+
+    // ==========================================
+    // AUTHENTICATION
+    // ==========================================
+
+    protectDashboard("Admin");
+
+    document.addEventListener("dakss-authenticated", (event) => {
+        document.getElementById("userEmail").textContent =
+            "Account: " + event.detail.user.email;
+
+        document.body.style.visibility = "visible";
+
+        loadVehicles();
+    });
+
+    document.getElementById("logoutButton").addEventListener(
+        "click",
+        async () => {
+            try {
+                await logoutUser();
+                window.location.replace("../../login.html");
+            } catch (error) {
+                showMessage(error.message, "error");
+            }
+        }
+    );
+
+    // ==========================================
+    // MESSAGE DISPLAY
+    // ==========================================
+
+    function showMessage(message, type) {
+        messageBox.textContent = message;
+        messageBox.className = type;
+    }
+
+    function clearMessage() {
+        messageBox.textContent = "";
+        messageBox.className = "";
+    }
+
+    // ==========================================
+    // LOAD VEHICLES
+    // ==========================================
+
+    async function loadVehicles() {
+        vehicleTableBody.replaceChildren();
+
+        const loadingRow = document.createElement("tr");
+        const loadingCell = document.createElement("td");
+
+        loadingCell.colSpan = 9;
+        loadingCell.textContent = "Loading vehicles...";
+
+        loadingRow.appendChild(loadingCell);
+        vehicleTableBody.appendChild(loadingRow);
+
+        try {
+            vehicles = await getVehicles();
+
+            renderVehicles();
+
+        } catch (error) {
+            vehicleTableBody.replaceChildren();
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 9;
+            cell.textContent = error.message;
+
+            row.appendChild(cell);
+            vehicleTableBody.appendChild(row);
+
+            document.getElementById("vehicleCount").textContent =
+                "Unable to load vehicle records.";
+
+            showMessage(error.message, "error");
+        }
+    }
+
+    // ==========================================
+    // RENDER VEHICLE TABLE
+    // ==========================================
+
+    function renderVehicles() {
+        vehicleTableBody.replaceChildren();
+
+        const entries = Object.entries(vehicles || {});
+
+        document.getElementById("vehicleCount").textContent =
+            `Total vehicle records: ${entries.length}`;
+
+        if (entries.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 9;
+            cell.textContent = "No vehicle records found.";
+
+            row.appendChild(cell);
+            vehicleTableBody.appendChild(row);
+
+            return;
+        }
+
+        for (const [cardUID, vehicle] of entries) {
+            const row = document.createElement("tr");
+
+            const values = [
+                cardUID,
+                vehicle.plate,
+                vehicle.type,
+                vehicle.route,
+                vehicle.capacity,
+                vehicle.driver || "Unassigned",
+                vehicle.seatStatus,
+                vehicle.status
+            ];
+
+            for (const value of values) {
+                const cell = document.createElement("td");
+
+                cell.textContent =
+                    value === undefined || value === null
+                        ? "-"
+                        : String(value);
+
+                row.appendChild(cell);
+            }
+
+            const actionsCell = document.createElement("td");
+            const actions = document.createElement("div");
+
+            actions.className = "actions";
+
+            if (vehicle.active === true) {
+                const editButton = document.createElement("button");
+
+                editButton.type = "button";
+                editButton.className = "edit";
+                editButton.textContent = "Edit";
+                editButton.dataset.action = "edit";
+                editButton.dataset.cardUid = cardUID;
+
+                actions.appendChild(editButton);
+
+                const deactivateButton = document.createElement("button");
+
+                deactivateButton.type = "button";
+                deactivateButton.className = "danger";
+                deactivateButton.textContent = "Deactivate";
+                deactivateButton.dataset.action = "deactivate";
+                deactivateButton.dataset.cardUid = cardUID;
+
+                actions.appendChild(deactivateButton);
+
+            } else {
+                const inactiveLabel = document.createElement("span");
+
+                inactiveLabel.textContent = "Inactive";
+
+                actions.appendChild(inactiveLabel);
+            }
+
+            actionsCell.appendChild(actions);
+            row.appendChild(actionsCell);
+
+            vehicleTableBody.appendChild(row);
+        }
+    }
+
+    // ==========================================
+    // RESET FORM
+    // ==========================================
+
+    function resetVehicleForm() {
+        vehicleForm.reset();
+
+        document.getElementById("originalCardUID").value = "";
+
+        document.getElementById("cardUID").disabled = false;
+
+        formTitle.textContent = "Register New Vehicle";
+        saveButton.textContent = "Register Vehicle";
+
+        cancelButton.hidden = true;
+        terminalField.hidden = false;
+
+        document.getElementById("seatStatus").value = "many";
+        document.getElementById("terminalId").value = "terminalA";
+    }
+
+    cancelButton.addEventListener("click", () => {
+        resetVehicleForm();
+        clearMessage();
+    });
+
+    // ==========================================
+    // REGISTER OR UPDATE VEHICLE
+    // ==========================================
+
+    vehicleForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        clearMessage();
+
+        const originalCardUID =
+            document.getElementById("originalCardUID").value;
+
+        const cardUID =
+            document.getElementById("cardUID").value.trim();
+
+        const vehicleData = {
+            plate: document.getElementById("plate").value.trim(),
+            type: document.getElementById("type").value.trim(),
+            route: document.getElementById("route").value.trim(),
+            capacity: Number(document.getElementById("capacity").value),
+            driver: document.getElementById("driver").value.trim() || null,
+            seatStatus: document.getElementById("seatStatus").value
+        };
+
+        if (
+            !Number.isInteger(vehicleData.capacity) ||
+            vehicleData.capacity <= 0
+        ) {
+            showMessage(
+                "Vehicle capacity must be a positive whole number.",
+                "error"
+            );
+
+            return;
+        }
+
+        saveButton.disabled = true;
+
+        try {
+            if (originalCardUID) {
+                await updateVehicle(originalCardUID, vehicleData);
+
+                showMessage(
+                    "Vehicle information updated successfully.",
+                    "success"
+                );
+
+            } else {
+                vehicleData.cardUID = cardUID;
+
+                vehicleData.terminalId =
+                    document.getElementById("terminalId").value;
+
+                await registerVehicle(vehicleData);
+
+                showMessage(
+                    "Vehicle registered successfully.",
+                    "success"
+                );
+            }
+
+            resetVehicleForm();
+            await loadVehicles();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+
+        } finally {
+            saveButton.disabled = false;
+        }
+    });
+
+    // ==========================================
+    // EDIT VEHICLE
+    // ==========================================
+
+    vehicleTableBody.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) {
+            return;
+        }
+
+        const action = button.dataset.action;
+        const cardUID = button.dataset.cardUid;
+
+        const vehicle = vehicles[cardUID];
+
+        if (!vehicle) {
+            showMessage("Vehicle record not found.", "error");
+            return;
+        }
+
+        if (action === "edit") {
+            document.getElementById("originalCardUID").value = cardUID;
+
+            document.getElementById("cardUID").value = cardUID;
+            document.getElementById("cardUID").disabled = true;
+
+            document.getElementById("plate").value = vehicle.plate || "";
+            document.getElementById("type").value = vehicle.type || "";
+            document.getElementById("route").value = vehicle.route || "";
+
+            document.getElementById("capacity").value =
+                vehicle.capacity ?? "";
+
+            document.getElementById("driver").value =
+                vehicle.driver || "";
+
+            document.getElementById("seatStatus").value =
+                vehicle.seatStatus || "many";
+
+            formTitle.textContent = "Edit Vehicle";
+            saveButton.textContent = "Save Changes";
+
+            cancelButton.hidden = false;
+            terminalField.hidden = true;
+
+            clearMessage();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+            return;
+        }
+
+        if (action === "deactivate") {
+            deactivateVehicleRecord(cardUID);
+        }
+    });
+
+    // ==========================================
+    // DEACTIVATE VEHICLE
+    // ==========================================
+
+    async function deactivateVehicleRecord(cardUID) {
+        const vehicle = vehicles[cardUID];
+
+        const confirmed = window.confirm(
+            `Are you sure you want to deactivate vehicle ${vehicle.plate}?\n\n` +
+            "It will be removed from the active terminal queue."
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        clearMessage();
+
+        try {
+            await deactivateVehicle(cardUID);
+
+            showMessage(
+                "Vehicle deactivated successfully.",
+                "success"
+            );
+
+            await loadVehicles();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    }
+
+    // ==========================================
+    // REFRESH VEHICLES
+    // ==========================================
+
+    document.getElementById("refreshButton").addEventListener(
+        "click",
+        () => {
+            clearMessage();
+            loadVehicles();
+        }
+    );
+
+</script>
+
+</body>
+</html>

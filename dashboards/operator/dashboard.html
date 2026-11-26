@@ -1,0 +1,1024 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DAKSS | Operator Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 25px;
+            color: #263445;
+            visibility: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1, h2, h3 {
+            color: #17365d;
+        }
+
+        button {
+            padding: 11px 17px;
+            background: #17365d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .logout {
+            background: #c0392b;
+        }
+
+        .terminal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .terminal-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 16px;
+            min-width: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #17365d;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .status-message {
+            padding: 12px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty {
+            color: #64748b;
+            text-align: center;
+            padding: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #17365d;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .dispatch-button {
+            background: #b45309;
+        }
+
+        .dispatch-button:hover {
+            background: #92400e;
+        }
+
+        .form-note {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .seat-status-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            min-width: 190px;
+        }
+
+        .seat-status-controls select {
+            min-width: 95px;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        .seat-status-controls button {
+            padding: 8px 10px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .seat-status-button {
+            background: #087e8b;
+        }
+
+        .seat-status-button:hover {
+            background: #06636d;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 12px;
+            }
+
+            .terminal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- DASHBOARD HEADER -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <h1>DAKSS Operator Dashboard</h1>
+                <p>Terminal Operations Monitoring</p>
+                <p id="userEmail" class="muted"></p>
+            </div>
+
+            <button id="logoutButton" class="logout">
+                Logout
+            </button>
+        </div>
+    </section>
+
+    <!-- MANUAL DISPATCH -->
+    <section class="panel">
+        <h2>Manual Vehicle Dispatch</h2>
+
+        <p class="muted">
+            Use this feature when a vehicle needs to depart without
+            an RFID departure scan.
+        </p>
+
+        <form id="manualDispatchForm">
+
+            <div class="form-group">
+                <label for="dispatchUID">Vehicle RFID UID</label>
+
+                <input
+                    type="text"
+                    id="dispatchUID"
+                    placeholder="Enter or scan vehicle RFID UID"
+                    autocomplete="off"
+                    required
+                >
+
+                <p class="form-note">
+                    Enter the registered vehicle's RFID card UID.
+                    A compatible keyboard-emulating RFID reader can
+                    also enter the value here.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="dispatchTerminal">Current Terminal</label>
+
+                <select id="dispatchTerminal" required>
+                    <option value="">Select terminal</option>
+                    <option value="terminalA">Terminal A</option>
+                    <option value="terminalB">Terminal B</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dispatchReason">Reason for Manual Dispatch</label>
+
+                <textarea
+                    id="dispatchReason"
+                    maxlength="500"
+                    placeholder="Explain why the vehicle is being manually dispatched..."
+                    required
+                ></textarea>
+
+                <p class="form-note">
+                    Maximum 500 characters.
+                </p>
+            </div>
+
+            <button
+                type="submit"
+                id="dispatchButton"
+                class="dispatch-button"
+            >
+                Dispatch Vehicle
+            </button>
+
+        </form>
+
+        <div
+            id="dispatchMessage"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
+    </section>
+
+    <!-- REFRESH CONTROLS -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <h2>Terminal Monitoring</h2>
+                <p class="muted">
+                    Monitor waiting vehicles and incoming vehicles
+                    at both terminals.
+                </p>
+            </div>
+
+            <button id="refreshButton">
+                Refresh Monitoring
+            </button>
+        </div>
+
+        <p id="lastUpdated" class="muted">
+            Not yet refreshed.
+        </p>
+    </section>
+
+    <!-- QUEUE MONITORING -->
+    <section class="panel">
+        <h2>Terminal Queues</h2>
+
+        <p class="muted">
+            Operators can update the seat availability of vehicles
+            currently waiting at a terminal.
+        </p>
+
+        <div class="terminal-grid">
+
+            <div class="terminal-card">
+                <h3>Terminal A Queue</h3>
+                <p id="queueCountA" class="muted">Loading...</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Queue No.</th>
+                                <th>Plate</th>
+                                <th>Route</th>
+                                <th>Seat Status</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="queueBodyA">
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    Loading queue...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="terminal-card">
+                <h3>Terminal B Queue</h3>
+                <p id="queueCountB" class="muted">Loading...</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Queue No.</th>
+                                <th>Plate</th>
+                                <th>Route</th>
+                                <th>Seat Status</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="queueBodyB">
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    Loading queue...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INCOMING VEHICLES -->
+    <section class="panel">
+        <h2>Incoming Vehicles</h2>
+
+        <div class="terminal-grid">
+
+            <div class="terminal-card">
+                <h3>Arriving at Terminal A</h3>
+                <p id="incomingCountA" class="muted">Loading...</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plate</th>
+                                <th>Origin</th>
+                                <th>Departure</th>
+                                <th>Expected Arrival</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="incomingBodyA">
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    Loading incoming vehicles...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="terminal-card">
+                <h3>Arriving at Terminal B</h3>
+                <p id="incomingCountB" class="muted">Loading...</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plate</th>
+                                <th>Origin</th>
+                                <th>Departure</th>
+                                <th>Expected Arrival</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="incomingBodyB">
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    Loading incoming vehicles...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEAT STATUS FEEDBACK -->
+    <section class="panel">
+        <h2>Seat Status Update</h2>
+
+        <div
+            id="seatStatusMessage"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+        >
+            Select a vehicle from either terminal queue to update its seat status.
+        </div>
+    </section>
+
+</div>
+
+<script type="module">
+
+    import {
+        protectDashboard
+    } from "../../modules/auth/auth-guard.js";
+
+    import {
+        logoutUser
+    } from "../../modules/auth/auth-service.js";
+
+    import {
+        apiGet
+    } from "../../js/api/api-client.js";
+
+    import {
+        manualDispatch
+    } from "../../js/api/manual-dispatch-service.js";
+
+    import {
+        updateOperatorSeatStatus
+    } from "../../js/api/operator-vehicle-service.js";
+
+    // ==========================================
+    // AUTHENTICATION
+    // ==========================================
+
+    protectDashboard("Operator");
+
+    document.addEventListener("dakss-authenticated", (event) => {
+
+        document.getElementById("userEmail").textContent =
+            "Account: " + event.detail.user.email;
+
+        document.body.style.visibility = "visible";
+
+        loadMonitoringData();
+    });
+
+    // ==========================================
+    // LOGOUT
+    // ==========================================
+
+    document.getElementById("logoutButton").addEventListener(
+        "click",
+        async () => {
+
+            try {
+                await logoutUser();
+                window.location.replace("../../login.html");
+
+            } catch (error) {
+                alert(error.message);
+            }
+
+        }
+    );
+
+    // ==========================================
+    // SAFE TABLE HELPERS
+    // ==========================================
+
+    function addCell(row, value) {
+
+        const cell = document.createElement("td");
+
+        cell.textContent =
+            value === undefined || value === null || value === ""
+                ? "-"
+                : String(value);
+
+        row.appendChild(cell);
+
+        return cell;
+    }
+
+    function showTableMessage(tableId, columnCount, message) {
+
+        const body = document.getElementById(tableId);
+
+        body.replaceChildren();
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = columnCount;
+        cell.className = "empty";
+        cell.textContent = message;
+
+        row.appendChild(cell);
+        body.appendChild(row);
+    }
+
+    function formatTimestamp(timestamp) {
+
+        if (!timestamp) {
+            return "-";
+        }
+
+        const date = new Date(Number(timestamp));
+
+        if (Number.isNaN(date.getTime())) {
+            return "-";
+        }
+
+        return date.toLocaleString();
+    }
+
+    // ==========================================
+    // SEAT STATUS MESSAGE
+    // ==========================================
+
+    function showSeatStatusMessage(message, type = "") {
+
+        const box = document.getElementById("seatStatusMessage");
+
+        box.textContent = message;
+        box.className = "status-message";
+
+        if (type === "error") {
+            box.classList.add("error");
+        }
+
+        if (type === "success") {
+            box.classList.add("success");
+        }
+    }
+
+    // ==========================================
+    // CREATE SEAT STATUS CONTROLS
+    // ==========================================
+
+    function createSeatStatusControls(vehicle) {
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "seat-status-controls";
+
+        const select = document.createElement("select");
+
+        select.setAttribute(
+            "aria-label",
+            `New seat status for ${vehicle.plate || "vehicle"}`
+        );
+
+        const options = [
+            { value: "many", label: "Many" },
+            { value: "few", label: "Few" },
+            { value: "full", label: "Full" }
+        ];
+
+        for (const optionData of options) {
+
+            const option = document.createElement("option");
+
+            option.value = optionData.value;
+            option.textContent = optionData.label;
+
+            select.appendChild(option);
+        }
+
+        if (["many", "few", "full"].includes(vehicle.seatStatus)) {
+            select.value = vehicle.seatStatus;
+        }
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "seat-status-button";
+        button.textContent = "Save";
+
+        button.addEventListener("click", async () => {
+
+            const newStatus = select.value;
+            const oldStatus = vehicle.seatStatus || "unknown";
+
+            if (newStatus === oldStatus) {
+
+                showSeatStatusMessage(
+                    `No change needed for ${vehicle.plate}. Seat status is already ${newStatus}.`
+                );
+
+                return;
+            }
+
+            const confirmed = window.confirm(
+                `Update ${vehicle.plate} seat status from "${oldStatus}" to "${newStatus}"?`
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            button.disabled = true;
+            select.disabled = true;
+            button.textContent = "Saving...";
+
+            try {
+
+                const result = await updateOperatorSeatStatus(
+                    vehicle.plate,
+                    newStatus
+                );
+
+                showSeatStatusMessage(
+                    result.message ||
+                    `Seat status for ${vehicle.plate} updated successfully.`,
+                    "success"
+                );
+
+                await loadMonitoringData();
+
+            } catch (error) {
+
+                showSeatStatusMessage(
+                    error.message || "Unable to update seat status.",
+                    "error"
+                );
+
+                button.disabled = false;
+                select.disabled = false;
+                button.textContent = "Save";
+            }
+
+        });
+
+        wrapper.appendChild(select);
+        wrapper.appendChild(button);
+
+        return wrapper;
+    }
+
+    // ==========================================
+    // LOAD QUEUE
+    // ==========================================
+
+    async function loadQueue(terminalId, tableId, countId) {
+
+        const body = document.getElementById(tableId);
+        const count = document.getElementById(countId);
+
+        try {
+
+            const result = await apiGet(
+                `/api/public/queue/${terminalId}`,
+                { authRequired: false }
+            );
+
+            const queue = result.queue || {};
+
+            const records = Object.values(queue).sort(
+                (a, b) =>
+                    (Number(a.queueNumber) || 0) -
+                    (Number(b.queueNumber) || 0)
+            );
+
+            body.replaceChildren();
+
+            count.textContent =
+                `Vehicles waiting: ${records.length}`;
+
+            if (records.length === 0) {
+
+                showTableMessage(
+                    tableId,
+                    5,
+                    "No vehicles currently waiting."
+                );
+
+                return;
+            }
+
+            for (const vehicle of records) {
+
+                const row = document.createElement("tr");
+
+                addCell(row, vehicle.queueNumber);
+                addCell(row, vehicle.plate);
+                addCell(row, vehicle.route);
+                addCell(row, vehicle.seatStatus);
+
+                const controlsCell = addCell(row, "");
+
+                if (vehicle.plate) {
+
+                    controlsCell.appendChild(
+                        createSeatStatusControls(vehicle)
+                    );
+
+                } else {
+
+                    controlsCell.textContent = "Plate unavailable";
+                }
+
+                body.appendChild(row);
+            }
+
+        } catch (error) {
+
+            count.textContent = "Unable to load queue.";
+
+            showTableMessage(
+                tableId,
+                5,
+                error.message
+            );
+        }
+    }
+
+    // ==========================================
+    // LOAD INCOMING VEHICLES
+    // ==========================================
+
+    async function loadIncoming(terminalId, tableId, countId) {
+
+        const body = document.getElementById(tableId);
+        const count = document.getElementById(countId);
+
+        try {
+
+            const result = await apiGet(
+                `/api/public/incoming/${terminalId}`,
+                { authRequired: false }
+            );
+
+            const incoming = result.incoming || {};
+
+            const records = Object.values(incoming);
+
+            body.replaceChildren();
+
+            count.textContent =
+                `Incoming vehicles: ${records.length}`;
+
+            if (records.length === 0) {
+
+                showTableMessage(
+                    tableId,
+                    4,
+                    "No incoming vehicles currently recorded."
+                );
+
+                return;
+            }
+
+            for (const vehicle of records) {
+
+                const row = document.createElement("tr");
+
+                addCell(row, vehicle.plate);
+                addCell(row, vehicle.fromTerminal);
+
+                addCell(
+                    row,
+                    formatTimestamp(vehicle.departureTime)
+                );
+
+                addCell(
+                    row,
+                    formatTimestamp(vehicle.expectedArrival)
+                );
+
+                body.appendChild(row);
+            }
+
+        } catch (error) {
+
+            count.textContent = "Unable to load incoming vehicles.";
+
+            showTableMessage(
+                tableId,
+                4,
+                error.message
+            );
+        }
+    }
+
+    // ==========================================
+    // REFRESH ALL MONITORING DATA
+    // ==========================================
+
+    async function loadMonitoringData() {
+
+        const refreshButton =
+            document.getElementById("refreshButton");
+
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+
+        try {
+
+            await Promise.all([
+
+                loadQueue(
+                    "terminalA",
+                    "queueBodyA",
+                    "queueCountA"
+                ),
+
+                loadQueue(
+                    "terminalB",
+                    "queueBodyB",
+                    "queueCountB"
+                ),
+
+                loadIncoming(
+                    "terminalA",
+                    "incomingBodyA",
+                    "incomingCountA"
+                ),
+
+                loadIncoming(
+                    "terminalB",
+                    "incomingBodyB",
+                    "incomingCountB"
+                )
+
+            ]);
+
+            document.getElementById("lastUpdated").textContent =
+                "Last updated: " + new Date().toLocaleString();
+
+        } finally {
+
+            refreshButton.disabled = false;
+            refreshButton.textContent = "Refresh Monitoring";
+        }
+    }
+
+    // ==========================================
+    // MANUAL DISPATCH MESSAGE
+    // ==========================================
+
+    function showDispatchMessage(message, type) {
+
+        const messageBox =
+            document.getElementById("dispatchMessage");
+
+        messageBox.textContent = message;
+        messageBox.className = "status-message";
+
+        if (type === "error") {
+            messageBox.classList.add("error");
+        }
+
+        if (type === "success") {
+            messageBox.classList.add("success");
+        }
+
+        messageBox.hidden = false;
+    }
+
+    // ==========================================
+    // MANUAL DISPATCH FORM
+    // ==========================================
+
+    document.getElementById("manualDispatchForm").addEventListener(
+        "submit",
+        async (event) => {
+
+            event.preventDefault();
+
+            const uid =
+                document.getElementById("dispatchUID").value.trim();
+
+            const terminalId =
+                document.getElementById("dispatchTerminal").value;
+
+            const reason =
+                document.getElementById("dispatchReason").value.trim();
+
+            const dispatchButton =
+                document.getElementById("dispatchButton");
+
+            if (!uid || !terminalId || !reason) {
+
+                showDispatchMessage(
+                    "Please complete all dispatch fields.",
+                    "error"
+                );
+
+                return;
+            }
+
+            const terminalName =
+                terminalId === "terminalA"
+                    ? "Terminal A"
+                    : "Terminal B";
+
+            const confirmed = window.confirm(
+                `Are you sure you want to dispatch vehicle ${uid} from ${terminalName}?`
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            dispatchButton.disabled = true;
+            dispatchButton.textContent = "Dispatching...";
+
+            try {
+
+                const result = await manualDispatch(
+                    uid,
+                    terminalId,
+                    reason
+                );
+
+                showDispatchMessage(
+                    result.message ||
+                    "Vehicle manually dispatched successfully.",
+                    "success"
+                );
+
+                document.getElementById("manualDispatchForm").reset();
+
+                await loadMonitoringData();
+
+            } catch (error) {
+
+                showDispatchMessage(
+                    error.message || "Manual dispatch failed.",
+                    "error"
+                );
+
+            } finally {
+
+                dispatchButton.disabled = false;
+                dispatchButton.textContent = "Dispatch Vehicle";
+            }
+
+        }
+    );
+
+    // ==========================================
+    // MANUAL REFRESH
+    // ==========================================
+
+    document.getElementById("refreshButton").addEventListener(
+        "click",
+        loadMonitoringData
+    );
+
+</script>
+
+</body>
+</html>

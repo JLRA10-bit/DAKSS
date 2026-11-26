@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAKSS Firebase Connection Test</title>
+</head>
+<body>
+
+    <h1>DAKSS Firebase Connection Test</h1>
+
+    <p id="connection">Checking Firebase connection...</p>
+
+    <script type="module">
+        import { db } from "./js/firebase/firebase-config.js";
+
+        import {
+            ref,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+
+        const connectionStatus = document.getElementById("connection");
+
+        const connectedRef = ref(db, ".info/connected");
+
+        onValue(connectedRef, (snapshot) => {
+            if (snapshot.val() === true) {
+                connectionStatus.textContent =
+                    "SUCCESS: Connected to DAKSS Firebase!";
+                connectionStatus.style.color = "green";
+            } else {
+                connectionStatus.textContent =
+                    "Not connected. Checking connection...";
+                connectionStatus.style.color = "orange";
+            }
+        });
+    </script>
+
+</body>
+</html>
