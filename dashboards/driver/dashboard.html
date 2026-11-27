@@ -4,78 +4,524 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>DAKSS | Driver Dashboard</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #eef2f7;
             margin: 0;
-            padding: 40px;
+            padding: 30px;
             visibility: hidden;
+            color: #263445;
         }
 
         .dashboard {
-            max-width: 900px;
+            max-width: 1000px;
             margin: auto;
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
         }
 
-        h1 { color: #17365d; }
+        .header,
+        .section,
+        .vehicle-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            color: #17365d;
+            margin: 0 0 10px;
+        }
+
+        h2 {
+            color: #17365d;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #17365d;
+        }
+
+        .muted {
+            color: #64748b;
+        }
 
         button {
-            padding: 12px 25px;
+            padding: 12px 20px;
             background: #17365d;
             color: white;
             border: none;
             border-radius: 6px;
             cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #24558c;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .logout-button {
+            background: #b42318;
+        }
+
+        .logout-button:hover {
+            background: #8f1d15;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .vehicle-card {
+            margin-bottom: 0;
+            border-left: 5px solid #17365d;
+        }
+
+        .vehicle-card h3 {
+            margin-top: 0;
+        }
+
+        .info-row {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-transit {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 7px;
+            margin: 15px 0;
+            display: none;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .message.success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty-state {
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 8px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header,
+            .section,
+            .vehicle-card {
+                padding: 18px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="dashboard">
-        <h1>DAKSS Driver Dashboard</h1>
+<div class="dashboard">
 
-        <h2>Welcome, Driver!</h2>
+    <header class="header">
+        <div>
+            <h1>DAKSS Driver Dashboard</h1>
+            <p class="muted">Welcome, Driver!</p>
+            <p id="userEmail"></p>
+        </div>
 
-        <p>You are logged in with Driver privileges.</p>
+        <div class="header-actions">
+            <button id="refreshButton">Refresh</button>
+            <button id="logoutButton" class="logout-button">Logout</button>
+        </div>
+    </header>
 
-        <p id="userEmail"></p>
+    <section class="section">
+        <h2>My Assigned Vehicles</h2>
 
-        <button id="logoutButton">Logout</button>
-    </div>
+        <p class="muted">
+            View your assigned vehicle information and current terminal status.
+        </p>
 
-    <script type="module">
+        <div id="message" class="message"></div>
 
-        import { protectDashboard } from
+        <p id="lastUpdated" class="muted"></p>
+
+        <div id="vehicleContainer">
+            <div class="empty-state">
+                Loading assigned vehicles...
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script type="module">
+
+    import { protectDashboard } from
         "../../modules/auth/auth-guard.js";
 
-        import { logoutUser } from
+    import { logoutUser } from
         "../../modules/auth/auth-service.js";
 
-        protectDashboard("Driver");
+    import { apiGet } from
+        "../../js/api/api-client.js";
 
-        document.addEventListener("dakss-authenticated", (event) => {
-            document.getElementById("userEmail").textContent =
-                "Account: " + event.detail.user.email;
 
-            document.body.style.visibility = "visible";
+    const userEmail = document.getElementById("userEmail");
+    const vehicleContainer = document.getElementById("vehicleContainer");
+    const message = document.getElementById("message");
+    const refreshButton = document.getElementById("refreshButton");
+    const logoutButton = document.getElementById("logoutButton");
+    const lastUpdated = document.getElementById("lastUpdated");
+
+
+    let authenticated = false;
+
+
+    // ==========================================
+    // DISPLAY MESSAGES
+    // ==========================================
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = `message ${type}`;
+    }
+
+    function clearMessage() {
+        message.textContent = "";
+        message.className = "message";
+    }
+
+
+    // ==========================================
+    // FORMAT VEHICLE STATUS
+    // ==========================================
+
+    function formatStatus(status) {
+        const statuses = {
+            at_terminal: "At Terminal",
+            in_transit: "In Transit",
+            out_of_service: "Out of Service"
+        };
+
+        return statuses[status] || status || "Unknown";
+    }
+
+    function getStatusClass(status) {
+        if (status === "at_terminal") {
+            return "status-active";
+        }
+
+        if (status === "in_transit") {
+            return "status-transit";
+        }
+
+        if (status === "out_of_service") {
+            return "status-inactive";
+        }
+
+        return "";
+    }
+
+    function formatTerminal(terminalId) {
+        const terminals = {
+            terminalA: "Terminal A",
+            terminalB: "Terminal B"
+        };
+
+        return terminals[terminalId] || "Not available";
+    }
+
+    function formatSeatStatus(status) {
+        const statuses = {
+            many: "Many Seats Available",
+            few: "Few Seats Available",
+            full: "Full"
+        };
+
+        return statuses[status] || "Unknown";
+    }
+
+
+    // ==========================================
+    // CREATE VEHICLE CARD
+    // ==========================================
+
+    function createVehicleCard(uid, vehicle) {
+
+        const card = document.createElement("div");
+        card.className = "vehicle-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = vehicle.plate || "Unidentified Vehicle";
+
+        const status = document.createElement("span");
+        status.className = `status ${getStatusClass(vehicle.status)}`;
+        status.textContent = formatStatus(vehicle.status);
+
+        card.appendChild(heading);
+        card.appendChild(status);
+
+        const details = [
+            ["Vehicle Type", vehicle.type],
+            ["Route", vehicle.route],
+            ["Capacity", vehicle.capacity],
+            ["Seat Availability", formatSeatStatus(vehicle.seatStatus)],
+            ["Current Terminal", formatTerminal(vehicle.currentTerminalId)],
+            ["Destination", formatTerminal(vehicle.destinationTerminalId)]
+        ];
+
+        details.forEach(([label, value]) => {
+
+            const row = document.createElement("div");
+            row.className = "info-row";
+
+            const labelElement = document.createElement("span");
+            labelElement.className = "info-label";
+            labelElement.textContent = label;
+
+            const valueElement = document.createElement("span");
+            valueElement.className = "info-value";
+            valueElement.textContent =
+                value !== null && value !== undefined && value !== ""
+                    ? String(value)
+                    : "Not available";
+
+            row.appendChild(labelElement);
+            row.appendChild(valueElement);
+
+            card.appendChild(row);
         });
 
-        document.getElementById("logoutButton").addEventListener(
-            "click",
-            async () => {
-                await logoutUser();
-                window.location.replace("../../login.html");
-            }
-        );
+        return card;
+    }
 
-    </script>
+
+    // ==========================================
+    // LOAD ASSIGNED VEHICLES
+    // ==========================================
+
+    async function loadAssignedVehicles() {
+
+        if (!authenticated) return;
+
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+
+        clearMessage();
+
+        vehicleContainer.replaceChildren();
+
+        const loading = document.createElement("div");
+        loading.className = "empty-state";
+        loading.textContent = "Loading your assigned vehicles...";
+
+        vehicleContainer.appendChild(loading);
+
+        try {
+
+            const result = await apiGet(
+                "/api/driver/my-vehicles"
+            );
+
+            vehicleContainer.replaceChildren();
+
+            const vehicles = result.vehicles || {};
+            const vehicleEntries = Object.entries(vehicles);
+
+            if (vehicleEntries.length === 0) {
+
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+                empty.textContent =
+                    "No active vehicles are currently assigned to your account. Please contact your Administrator.";
+
+                vehicleContainer.appendChild(empty);
+
+            } else {
+
+                const grid = document.createElement("div");
+                grid.className = "vehicle-grid";
+
+                vehicleEntries.forEach(([uid, vehicle]) => {
+                    grid.appendChild(createVehicleCard(uid, vehicle));
+                });
+
+                vehicleContainer.appendChild(grid);
+
+            }
+
+            lastUpdated.textContent =
+                "Last updated: " + new Date().toLocaleString();
+
+        } catch (error) {
+
+            console.error("Driver vehicle loading error:", error);
+
+            vehicleContainer.replaceChildren();
+
+            const errorState = document.createElement("div");
+            errorState.className = "empty-state";
+            errorState.textContent =
+                "Unable to load assigned vehicles. Please try again.";
+
+            vehicleContainer.appendChild(errorState);
+
+            showMessage(error.message || "Unable to retrieve vehicle information.", "error");
+
+        } finally {
+
+            refreshButton.disabled = false;
+            refreshButton.textContent = "Refresh";
+
+        }
+    }
+
+
+    // ==========================================
+    // AUTHENTICATION
+    // ==========================================
+
+    protectDashboard("Driver");
+
+    document.addEventListener("dakss-authenticated", async (event) => {
+
+        if (authenticated) return;
+
+        authenticated = true;
+
+        userEmail.textContent =
+            "Account: " + (event.detail.user.email || "Driver");
+
+        document.body.style.visibility = "visible";
+
+        await loadAssignedVehicles();
+
+    });
+
+
+    // ==========================================
+    // REFRESH BUTTON
+    // ==========================================
+
+    refreshButton.addEventListener("click", loadAssignedVehicles);
+
+
+    // ==========================================
+    // LOGOUT
+    // ==========================================
+
+    logoutButton.addEventListener("click", async () => {
+
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Logging out...";
+
+        try {
+            await logoutUser();
+            window.location.replace("../../login.html");
+
+        } catch (error) {
+
+            console.error("Logout error:", error);
+
+            showMessage("Unable to log out. Please try again.", "error");
+
+            logoutButton.disabled = false;
+            logoutButton.textContent = "Logout";
+
+        }
+
+    });
+
+</script>
 
 </body>
 </html>

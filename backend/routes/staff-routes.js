@@ -1,31 +1,62 @@
 
 const express = require("express");
+
 const verifyStaff = require("../middleware/verify-staff");
 const authorizeRole = require("../middleware/authorize-role");
 
+const {
+    getAllStaff,
+    createStaff,
+    updateStaffStatus
+} = require("../controllers/staff-controller");
+
 const router = express.Router();
 
-// Get the currently authenticated staff profile
+// GET CURRENTLY AUTHENTICATED STAFF PROFILE
 router.get("/me", verifyStaff, (req, res) => {
-    res.json({
+    return res.json({
         success: true,
         message: "Staff profile verified successfully.",
         staff: req.user
     });
 });
 
-// Test Admin-only access
+// TEST ADMIN-ONLY ACCESS
 router.get(
     "/admin-test",
     verifyStaff,
     authorizeRole("Admin"),
     (req, res) => {
-        res.json({
+        return res.json({
             success: true,
             message: "Admin authorization successful!",
             role: req.user.role
         });
     }
+);
+
+// GET ALL STAFF MEMBERS (ADMIN ONLY)
+router.get(
+    "/",
+    verifyStaff,
+    authorizeRole("Admin"),
+    getAllStaff
+);
+
+// CREATE STAFF ACCOUNT (ADMIN ONLY)
+router.post(
+    "/",
+    verifyStaff,
+    authorizeRole("Admin"),
+    createStaff
+);
+
+// ACTIVATE OR DEACTIVATE STAFF ACCOUNT (ADMIN ONLY)
+router.patch(
+    "/:uid/status",
+    verifyStaff,
+    authorizeRole("Admin"),
+    updateStaffStatus
 );
 
 module.exports = router;

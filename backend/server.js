@@ -17,16 +17,33 @@ const publicRoutes = require("./routes/public-routes");
 const announcementRoutes = require("./routes/announcement-routes");
 const settingsRoutes = require("./routes/settings-routes");
 const manualDispatchRoutes = require("./routes/manual-dispatch-routes");
+const driverRoutes = require("./routes/driver-routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Allow your VS Code Live Server website
+// Allowed frontend origins
+const configuredOrigins = process.env.FRONTEND_ORIGINS
+    ? process.env.FRONTEND_ORIGINS.split(",")
+        .map(origin => origin.trim())
+        .filter(Boolean)
+    : [];
+
+const allowedOrigins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    ...configuredOrigins
+];
+
 app.use(cors({
-    origin: [
-        "http://127.0.0.1:5500",
-        "http://localhost:5500"
-    ]
+    origin: function (origin, callback) {
+        // Allow requests without an Origin header (e.g. device/server tools)
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Origin not allowed by DAKSS CORS policy."));
+    }
 }));
 
 // Middleware
@@ -73,6 +90,7 @@ app.use("/api/public", publicRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/manual-dispatch", manualDispatchRoutes);
+app.use("/api/driver", driverRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {

@@ -2,9 +2,11 @@
 const { getAuth } = require("firebase-admin/auth");
 const { database } = require("../config/firebase-admin");
 
+const ALLOWED_ROLES = ["Admin", "Operator", "Driver"];
+
 async function verifyStaff(req, res, next) {
     try {
-        // Get the Firebase ID token from the request
+        // Get Firebase ID token
         const authHeader = req.headers.authorization;
 
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -16,10 +18,17 @@ async function verifyStaff(req, res, next) {
 
         const idToken = authHeader.split(" ")[1];
 
-        // Verify the token using Firebase Admin
+        if (!idToken) {
+            return res.status(401).json({
+                success: false,
+                message: "Authentication token is required."
+            });
+        }
+
+        // Verify Firebase Authentication token
         const decodedToken = await getAuth().verifyIdToken(idToken);
 
-        // Retrieve the staff profile using the verified UID
+        // Retrieve staff profile
         const snapshot = await database
             .ref(`staff/${decodedToken.uid}`)
             .once("value");
@@ -33,7 +42,7 @@ async function verifyStaff(req, res, next) {
 
         const staff = snapshot.val();
 
-        // Check whether the staff account is active
+        // Verify account status
         if (staff.status !== "active") {
             return res.status(403).json({
                 success: false,
@@ -41,17 +50,26 @@ async function verifyStaff(req, res, next) {
             });
         }
 
-        // Attach verified information to the request
+        // Verify staff role
+        if (!ALLOWED_ROLES.includes(staff.role)) {
+            return res.status(403).json({
+                success: false,
+                message: "Invalid staff role."
+            });
+        }
+
+        // Attach verified staff information
         req.user = {
             uid: decodedToken.uid,
-            email: decodedToken.email,
-            staffId: staff.staffId,
-            displayName: staff.displayName,
+            email: decodedToken.email || staff.email,
+            staffId: staff.staffId || null,
+            fullName: staff.fullName || "",
+            displayName: staff.fullName || "",
             role: staff.role,
             status: staff.status
         };
 
-        next();
+        return next();
 
     } catch (error) {
         console.error("Staff verification error:", error.message);

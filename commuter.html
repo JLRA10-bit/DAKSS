@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAKSS | Commuter Portal</title>
+
+    <style>
+        :root {
+            --primary: #123b67;
+            --primary-dark: #0b2949;
+            --accent: #e7a832;
+            --background: #f3f6fa;
+            --surface: #ffffff;
+            --text: #172b42;
+            --muted: #718096;
+            --border: #e2e8f0;
+            --green: #16845b;
+            --red: #c44545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 6%;
+        }
+
+        .header-content {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: #d5e2f0;
+            font-size: 13px;
+        }
+
+        .connection {
+            font-size: 13px;
+            color: #d5e2f0;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, var(--primary-dark), #205b8e);
+            color: white;
+            padding: 45px 6%;
+        }
+
+        .hero-content {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .hero h2 {
+            font-size: clamp(26px, 4vw, 38px);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #dce8f5;
+            max-width: 600px;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px 50px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(20, 45, 70, 0.04);
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            margin: 7px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #e8eef5;
+            color: var(--primary);
+        }
+
+        .badge.green {
+            background: #e0f4e9;
+            color: var(--green);
+        }
+
+        .badge.red {
+            background: #fde8e8;
+            color: var(--red);
+        }
+
+        .terminal-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 17px;
+            font-weight: bold;
+            background: #e3eaf2;
+            color: var(--primary);
+        }
+
+        button.active,
+        button.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .queue-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .announcement {
+            border-left: 5px solid var(--accent);
+        }
+
+        .announcement.warning {
+            border-left-color: #d69e26;
+        }
+
+        .announcement.alert {
+            border-left-color: var(--red);
+        }
+
+        .announcement.info {
+            border-left-color: #3182ce;
+        }
+
+        .fare-amount {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .empty {
+            background: white;
+            border: 1px dashed #cbd5e0;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            grid-column: 1 / -1;
+        }
+
+        .error {
+            color: var(--red);
+        }
+
+        .refresh-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: #d5e2f0;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 35px 6%;
+            }
+
+            main {
+                padding: 0 14px 35px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <h1>DAKSS</h1>
+            <p>Digital Arrival and Knowledge-Sharing System</p>
+        </div>
+
+        <div class="connection" id="connectionStatus">
+            Connecting to DAKSS...
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Welcome, Commuters!</h2>
+        <p>
+            Access terminal information, vehicle updates, queue numbers,
+            incoming arrivals, announcements, and transportation fares
+            in one place.
+        </p>
+    </div>
+</section>
+
+<main>
+
+    <div class="refresh-row">
+        <div>
+            <strong>Public Information Dashboard</strong>
+            <p class="muted" id="lastUpdated">Waiting for information...</p>
+        </div>
+
+        <button class="primary" id="refreshButton">
+            Refresh Information
+        </button>
+    </div>
+
+    <!-- 1. ANNOUNCEMENTS -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Announcements</h2>
+                <p>Important terminal updates and notices</p>
+            </div>
+        </div>
+
+        <div class="grid" id="announcementsContainer">
+            <div class="empty">Loading announcements...</div>
+        </div>
+    </section>
+
+    <!-- 2. TERMINAL QUEUE -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Terminal Queue</h2>
+                <p>View vehicles currently waiting at each terminal</p>
+            </div>
+        </div>
+
+        <div class="terminal-tabs">
+            <button class="active" data-terminal="terminalA">
+                Terminal A
+            </button>
+
+            <button data-terminal="terminalB">
+                Terminal B
+            </button>
+        </div>
+
+        <div class="grid" id="queueContainer">
+            <div class="empty">Loading queue information...</div>
+        </div>
+    </section>
+
+    <!-- 3. INCOMING VEHICLES -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Incoming Vehicles</h2>
+                <p>Vehicles currently travelling toward this terminal</p>
+            </div>
+        </div>
+
+        <div class="terminal-tabs">
+            <button class="active" data-incoming-terminal="terminalA">
+                Terminal A
+            </button>
+
+            <button data-incoming-terminal="terminalB">
+                Terminal B
+            </button>
+        </div>
+
+        <div class="grid" id="incomingContainer">
+            <div class="empty">Loading incoming vehicles...</div>
+        </div>
+    </section>
+
+    <!-- 4. PASSENGER FARES -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Passenger Fares</h2>
+                <p>Current fares by direction and passenger category</p>
+            </div>
+        </div>
+
+        <div class="grid" id="faresContainer">
+            <div class="empty">Loading fare information...</div>
+        </div>
+    </section>
+
+    <!-- 5. PUBLIC VEHICLE INFORMATION -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Public Vehicle Information</h2>
+                <p>Available and currently operating vehicles</p>
+            </div>
+        </div>
+
+        <div class="grid" id="vehiclesContainer">
+            <div class="empty">Loading vehicles...</div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>DAKSS | Digital Arrival and Knowledge-Sharing System</p>
+    <p>Public Commuter Information Portal</p>
+</footer>
+
+<script type="module">
+    import { apiGet } from "./js/api/api-client.js";
+
+    const connectionStatus = document.getElementById("connectionStatus");
+    const lastUpdated = document.getElementById("lastUpdated");
+
+    const vehiclesContainer = document.getElementById("vehiclesContainer");
+    const queueContainer = document.getElementById("queueContainer");
+    const incomingContainer = document.getElementById("incomingContainer");
+    const announcementsContainer = document.getElementById("announcementsContainer");
+    const faresContainer = document.getElementById("faresContainer");
+
+    let selectedQueueTerminal = "terminalA";
+    let selectedIncomingTerminal = "terminalA";
+    let isLoading = false;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function formatDate(timestamp) {
+        if (timestamp === null || timestamp === undefined) {
+            return "Not available";
+        }
+
+        const date = new Date(Number(timestamp));
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleString("en-PH", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
+    }
+
+    function formatStatus(status) {
+        return String(status || "unknown")
+            .replaceAll("_", " ")
+            .replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function showEmpty(container, message) {
+        container.innerHTML = `
+            <div class="empty">${escapeHTML(message)}</div>
+        `;
+    }
+
+    function showError(container, message) {
+        container.innerHTML = `
+            <div class="empty error">${escapeHTML(message)}</div>
+        `;
+    }
+
+    async function loadVehicles() {
+        try {
+            const result = await apiGet("/api/public/vehicles", {
+                authRequired: false
+            });
+
+            if (!result.success) {
+                throw new Error(result.message || "Unable to load vehicles.");
+            }
+
+            const vehicles = result.vehicles || [];
+
+            if (vehicles.length === 0) {
+                showEmpty(vehiclesContainer, "No public vehicle records available.");
+                return;
+            }
+
+            vehiclesContainer.innerHTML = vehicles.map(vehicle => `
+                <div class="card">
+                    <h3>${escapeHTML(vehicle.plate || "Unknown Plate")}</h3>
+
+                    <span class="badge green">
+                        ${escapeHTML(formatStatus(vehicle.status))}
+                    </span>
+
+                    <p><strong>Type:</strong> ${escapeHTML(vehicle.type || "N/A")}</p>
+                    <p><strong>Route:</strong> ${escapeHTML(vehicle.route || "N/A")}</p>
+                    <p><strong>Capacity:</strong> ${escapeHTML(vehicle.capacity ?? "N/A")}</p>
+                    <p><strong>Seat Availability:</strong> ${escapeHTML(formatStatus(vehicle.seatStatus))}</p>
+                    <p><strong>Current Terminal:</strong> ${escapeHTML(vehicle.currentTerminalId || "In transit / Not available")}</p>
+                    <p><strong>Destination:</strong> ${escapeHTML(vehicle.destinationTerminalId || "N/A")}</p>
+                    <p class="muted">Updated: ${escapeHTML(formatDate(vehicle.lastUpdated))}</p>
+                </div>
+            `).join("");
+
+        } catch (error) {
+            console.error("Vehicle loading error:", error);
+            showError(vehiclesContainer, error.message);
+            throw error;
+        }
+    }
+
+    async function loadQueue(terminalId) {
+        try {
+            const result = await apiGet(
+                `/api/public/queue/${terminalId}`,
+                { authRequired: false }
+            );
+
+            if (!result.success) {
+                throw new Error(result.message || "Unable to load queue.");
+            }
+
+            const queue = Object.values(result.queue || {});
+
+            queue.sort((a, b) =>
+                Number(a.queueNumber ?? Infinity) -
+                Number(b.queueNumber ?? Infinity)
+            );
+
+            if (queue.length === 0) {
+                showEmpty(queueContainer, "No vehicles are currently waiting at this terminal.");
+                return;
+            }
+
+            queueContainer.innerHTML = queue.map(vehicle => `
+                <div class="card">
+                    <div class="queue-number">
+                        #${escapeHTML(vehicle.queueNumber ?? "N/A")}
+                    </div>
+
+                    <h3>${escapeHTML(vehicle.plate || "Unknown Plate")}</h3>
+
+                    <p><strong>Route:</strong> ${escapeHTML(vehicle.route || "N/A")}</p>
+                    <p><strong>Seat Availability:</strong> ${escapeHTML(formatStatus(vehicle.seatStatus))}</p>
+                    <p class="muted">Arrived: ${escapeHTML(formatDate(vehicle.arrivalTime))}</p>
+                </div>
+            `).join("");
+
+        } catch (error) {
+            console.error("Queue loading error:", error);
+            showError(queueContainer, error.message);
+            throw error;
+        }
+    }
+
+    async function loadIncoming(terminalId) {
+        try {
+            const result = await apiGet(
+                `/api/public/incoming/${terminalId}`,
+                { authRequired: false }
+            );
+
+            if (!result.success) {
+                throw new Error(result.message || "Unable to load incoming vehicles.");
+            }
+
+            const incoming = Object.values(result.incoming || {});
+
+            if (incoming.length === 0) {
+                showEmpty(incomingContainer, "No incoming vehicles at this terminal.");
+                return;
+            }
+
+            incomingContainer.innerHTML = incoming.map(vehicle => `
+                <div class="card">
+                    <h3>${escapeHTML(vehicle.plate || "Unknown Plate")}</h3>
+
+                    <span class="badge green">Incoming</span>
+
+                    <p><strong>Route:</strong> ${escapeHTML(vehicle.route || "N/A")}</p>
+                    <p><strong>From:</strong> ${escapeHTML(vehicle.fromTerminal || "N/A")}</p>
+                    <p><strong>Destination:</strong> ${escapeHTML(vehicle.destinationTerminal || "N/A")}</p>
+                    <p><strong>Expected Arrival:</strong> ${escapeHTML(formatDate(vehicle.expectedArrival))}</p>
+                    <p><strong>Estimated Travel:</strong> ${escapeHTML(vehicle.estimatedTravelTimeMinutes ?? "N/A")} minutes</p>
+                </div>
+            `).join("");
+
+        } catch (error) {
+            console.error("Incoming loading error:", error);
+            showError(incomingContainer, error.message);
+            throw error;
+        }
+    }
+
+    async function loadAnnouncements() {
+        try {
+            const result = await apiGet("/api/public/announcements", {
+                authRequired: false
+            });
+
+            if (!result.success) {
+                throw new Error(result.message || "Unable to load announcements.");
+            }
+
+            const announcements = Object.values(result.announcements || {})
+                .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+
+            if (announcements.length === 0) {
+                showEmpty(announcementsContainer, "There are no active announcements.");
+                return;
+            }
+
+            announcementsContainer.innerHTML = announcements.map(item => {
+                const type = String(item.type || "info").toLowerCase();
+                const validType = ["info", "warning", "alert"].includes(type)
+                    ? type
+                    : "info";
+
+                return `
+                    <div class="card announcement ${validType}">
+                        <span class="badge">${escapeHTML(formatStatus(item.type))}</span>
+
+                        <p>${escapeHTML(item.message || "No announcement message.")}</p>
+
+                        <p class="muted">
+                            Terminal: ${escapeHTML(item.terminalId || "All terminals")}
+                        </p>
+
+                        <p class="muted">${escapeHTML(formatDate(item.timestamp))}</p>
+                    </div>
+                `;
+            }).join("");
+
+        } catch (error) {
+            console.error("Announcement loading error:", error);
+            showError(announcementsContainer, error.message);
+            throw error;
+        }
+    }
+
+    async function loadFares() {
+        try {
+            const result = await apiGet("/api/fares", {
+                authRequired: false
+            });
+
+            if (!result.success) {
+                throw new Error(result.message || "Unable to load fares.");
+            }
+
+            const fares = result.fares || {};
+            const cards = [];
+
+            for (const [direction, categories] of Object.entries(fares)) {
+                for (const [category, fare] of Object.entries(categories || {})) {
+                    cards.push(`
+                        <div class="card">
+                            <h3>${escapeHTML(formatStatus(category))}</h3>
+
+                            <p class="muted">
+                                ${escapeHTML(formatStatus(direction))}
+                            </p>
+
+                            <div class="fare-amount">
+                                ₱${escapeHTML(Number(fare.amount).toFixed(2))}
+                            </div>
+
+                            <p class="muted">
+                                Currency: ${escapeHTML(fare.currency || "PHP")}
+                            </p>
+                        </div>
+                    `);
+                }
+            }
+
+            if (cards.length === 0) {
+                showEmpty(faresContainer, "No fare records are currently available.");
+                return;
+            }
+
+            faresContainer.innerHTML = cards.join("");
+
+        } catch (error) {
+            console.error("Fare loading error:", error);
+            showError(faresContainer, error.message);
+            throw error;
+        }
+    }
+
+    async function refreshInformation() {
+        if (isLoading) return;
+
+        isLoading = true;
+
+        const refreshButton = document.getElementById("refreshButton");
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+
+        connectionStatus.textContent = "Updating information...";
+
+        const results = await Promise.allSettled([
+            loadAnnouncements(),
+            loadQueue(selectedQueueTerminal),
+            loadIncoming(selectedIncomingTerminal),
+            loadFares(),
+            loadVehicles()
+        ]);
+
+        const failed = results.some(result => result.status === "rejected");
+
+        connectionStatus.textContent = failed
+            ? "Some information could not be loaded"
+            : "Connected to DAKSS";
+
+        connectionStatus.style.color = failed ? "#ffd0d0" : "#b8f5d3";
+
+        lastUpdated.textContent =
+            "Last updated: " + new Date().toLocaleTimeString("en-PH");
+
+        refreshButton.disabled = false;
+        refreshButton.textContent = "Refresh Information";
+
+        isLoading = false;
+    }
+
+    // TERMINAL QUEUE BUTTONS
+    document.querySelectorAll("[data-terminal]").forEach(button => {
+        button.addEventListener("click", async () => {
+            selectedQueueTerminal = button.dataset.terminal;
+
+            document.querySelectorAll("[data-terminal]").forEach(item => {
+                item.classList.toggle("active", item === button);
+            });
+
+            await loadQueue(selectedQueueTerminal);
+        });
+    });
+
+    // INCOMING VEHICLE TERMINAL BUTTONS
+    document.querySelectorAll("[data-incoming-terminal]").forEach(button => {
+        button.addEventListener("click", async () => {
+            selectedIncomingTerminal = button.dataset.incomingTerminal;
+
+            document.querySelectorAll("[data-incoming-terminal]").forEach(item => {
+                item.classList.toggle("active", item === button);
+            });
+
+            await loadIncoming(selectedIncomingTerminal);
+        });
+    });
+
+    document.getElementById("refreshButton")
+        .addEventListener("click", refreshInformation);
+
+    // INITIAL LOAD
+    await refreshInformation();
+
+    // AUTOMATIC REFRESH EVERY 15 SECONDS
+    setInterval(() => {
+        refreshInformation();
+    }, 15000);
+
+</script>
+
+</body>
+</html>

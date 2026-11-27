@@ -1,16 +1,13 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>DAKSS | Admin Dashboard</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: Arial, sans-serif;
@@ -21,10 +18,7 @@
             visibility: hidden;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
+        .container { max-width: 1200px; margin: auto; }
 
         .panel {
             background: white;
@@ -34,9 +28,7 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
 
-        h1, h2 {
-            color: #17365d;
-        }
+        h1, h2 { color: #17365d; }
 
         .header {
             display: flex;
@@ -52,16 +44,9 @@
             gap: 15px;
         }
 
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
+        .field { display: flex; flex-direction: column; gap: 7px; }
 
-        label {
-            font-weight: bold;
-            font-size: 14px;
-        }
+        label { font-weight: bold; font-size: 14px; }
 
         input, select {
             width: 100%;
@@ -79,66 +64,41 @@
             font-weight: bold;
         }
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .primary {
-            background: #17365d;
-            color: white;
-        }
+        .primary { background: #17365d; color: white; }
+        .secondary { background: #64748b; color: white; }
+        .danger { background: #c0392b; color: white; }
+        .edit { background: #e5a000; color: #222; }
 
-        .secondary {
-            background: #64748b;
-            color: white;
-        }
-
-        .danger {
-            background: #c0392b;
-            color: white;
-        }
-
-        .edit {
-            background: #e5a000;
-            color: #222;
-        }
-
-        .actions {
+        .actions, .form-actions {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
 
-        .form-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
+        .form-actions { margin-top: 20px; }
 
-        #message {
+        .message {
             display: none;
             padding: 12px;
             border-radius: 6px;
             margin-bottom: 20px;
         }
 
-        #message.success {
+        .message.success {
             display: block;
             background: #dcfce7;
             color: #166534;
         }
 
-        #message.error {
+        .message.error {
             display: block;
             background: #fee2e2;
             color: #991b1b;
         }
 
-        .table-wrapper {
-            overflow-x: auto;
-        }
+        .table-wrapper { overflow-x: auto; }
 
         table {
             width: 100%;
@@ -153,127 +113,70 @@
             font-size: 13px;
         }
 
-        th {
-            background: #f1f5f9;
-            color: #17365d;
-        }
+        th { background: #f1f5f9; color: #17365d; }
 
-        .muted {
-            color: #64748b;
-            font-size: 13px;
-        }
+        .muted { color: #64748b; font-size: 13px; }
 
         @media (max-width: 650px) {
-            body {
-                padding: 12px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
+            body { padding: 12px; }
+            .form-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
-
 <div class="container">
 
-    <!-- HEADER -->
     <section class="panel">
         <div class="header">
             <div>
                 <h1>DAKSS Admin Dashboard</h1>
-                <p>Vehicle Management</p>
+                <p>Vehicle and Staff Management</p>
                 <p id="userEmail" class="muted"></p>
             </div>
-
-            <button id="logoutButton" class="danger">
-                Logout
-            </button>
+            <button id="logoutButton" class="danger">Logout</button>
         </div>
     </section>
 
-    <!-- MESSAGE -->
-    <div id="message" role="status" aria-live="polite"></div>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
 
-    <!-- VEHICLE FORM -->
+    <!-- VEHICLE MANAGEMENT -->
     <section class="panel">
-
         <h2 id="formTitle">Register New Vehicle</h2>
-
-        <p class="muted">
-            Enter the vehicle information below.
-            Fields marked with an asterisk are required.
-        </p>
+        <p class="muted">Enter the vehicle information below. Fields marked with an asterisk are required.</p>
 
         <form id="vehicleForm">
-
-            <input
-                type="hidden"
-                id="originalCardUID"
-            >
+            <input type="hidden" id="originalCardUID">
 
             <div class="form-grid">
-
                 <div class="field">
                     <label for="cardUID">RFID Card UID *</label>
-                    <input
-                        type="text"
-                        id="cardUID"
-                        required
-                        placeholder="Example: RFID001"
-                    >
+                    <input type="text" id="cardUID" required placeholder="Example: RFID001">
                 </div>
 
                 <div class="field">
                     <label for="plate">Plate Number *</label>
-                    <input
-                        type="text"
-                        id="plate"
-                        required
-                        placeholder="Example: ABC-1234"
-                    >
+                    <input type="text" id="plate" required placeholder="Example: ABC-1234">
                 </div>
 
                 <div class="field">
                     <label for="type">Vehicle Type *</label>
-                    <input
-                        type="text"
-                        id="type"
-                        required
-                        placeholder="Example: Jeepney"
-                    >
+                    <input type="text" id="type" required placeholder="Example: Jeepney">
                 </div>
 
                 <div class="field">
                     <label for="route">Route *</label>
-                    <input
-                        type="text"
-                        id="route"
-                        required
-                        placeholder="Example: Terminal A - Terminal B"
-                    >
+                    <input type="text" id="route" required placeholder="Example: Terminal A - Terminal B">
                 </div>
 
                 <div class="field">
                     <label for="capacity">Vehicle Capacity *</label>
-                    <input
-                        type="number"
-                        id="capacity"
-                        min="1"
-                        step="1"
-                        required
-                    >
+                    <input type="number" id="capacity" min="1" step="1" required>
                 </div>
 
                 <div class="field">
                     <label for="driver">Driver Firebase UID</label>
-                    <input
-                        type="text"
-                        id="driver"
-                        placeholder="Leave blank if unassigned"
-                    >
+                    <input type="text" id="driver" placeholder="Leave blank if unassigned">
                 </div>
 
                 <div class="field">
@@ -292,54 +195,27 @@
                         <option value="terminalB">Terminal B</option>
                     </select>
                 </div>
-
             </div>
 
             <div class="form-actions">
-                <button
-                    type="submit"
-                    id="saveButton"
-                    class="primary"
-                >
-                    Register Vehicle
-                </button>
-
-                <button
-                    type="button"
-                    id="cancelButton"
-                    class="secondary"
-                    hidden
-                >
-                    Cancel Editing
-                </button>
+                <button type="submit" id="saveButton" class="primary">Register Vehicle</button>
+                <button type="button" id="cancelButton" class="secondary" hidden>Cancel Editing</button>
             </div>
-
         </form>
-
     </section>
 
-    <!-- VEHICLE LIST -->
     <section class="panel">
-
         <div class="header">
             <div>
                 <h2>Registered Vehicles</h2>
-                <p class="muted">
-                    Vehicle records retrieved from the DAKSS backend.
-                </p>
+                <p class="muted">Vehicle records retrieved from the DAKSS backend.</p>
             </div>
-
-            <button id="refreshButton" class="primary">
-                Refresh Vehicles
-            </button>
+            <button id="refreshButton" class="primary">Refresh Vehicles</button>
         </div>
 
-        <p id="vehicleCount" class="muted">
-            Loading vehicles...
-        </p>
+        <p id="vehicleCount" class="muted">Loading vehicles...</p>
 
         <div class="table-wrapper">
-
             <table>
                 <thead>
                     <tr>
@@ -354,29 +230,86 @@
                         <th>Actions</th>
                     </tr>
                 </thead>
-
                 <tbody id="vehicleTableBody">
-                    <tr>
-                        <td colspan="9">Loading vehicles...</td>
-                    </tr>
+                    <tr><td colspan="9">Loading vehicles...</td></tr>
                 </tbody>
             </table>
+        </div>
+    </section>
 
+    <!-- STAFF MANAGEMENT -->
+    <section class="panel">
+        <h2>Create Staff Account</h2>
+        <p class="muted">Create an account for an Admin, Operator, or Driver.</p>
+
+        <form id="staffForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="staffFullName">Full Name *</label>
+                    <input type="text" id="staffFullName" required>
+                </div>
+
+                <div class="field">
+                    <label for="staffEmail">Email Address *</label>
+                    <input type="email" id="staffEmail" required>
+                </div>
+
+                <div class="field">
+                    <label for="staffPassword">Temporary Password *</label>
+                    <input type="password" id="staffPassword" minlength="6" required>
+                </div>
+
+                <div class="field">
+                    <label for="staffRole">Staff Role *</label>
+                    <select id="staffRole" required>
+                        <option value="Operator">Operator</option>
+                        <option value="Driver">Driver</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="createStaffButton" class="primary">Create Staff Account</button>
+                <button type="button" id="refreshStaffButton" class="secondary">Refresh Staff</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="header">
+            <div>
+                <h2>Registered Staff</h2>
+                <p class="muted">Manage staff accounts and their access status.</p>
+            </div>
         </div>
 
+        <p id="staffCount" class="muted">Loading staff records...</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Account ID</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="staffTableBody">
+                    <tr><td colspan="6">Loading staff records...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
 </div>
 
 <script type="module">
-
-    import {
-        protectDashboard
-    } from "../../modules/auth/auth-guard.js";
-
-    import {
-        logoutUser
-    } from "../../modules/auth/auth-service.js";
+    import { protectDashboard } from "../../modules/auth/auth-guard.js";
+    import { logoutUser } from "../../modules/auth/auth-service.js";
 
     import {
         getVehicles,
@@ -384,6 +317,12 @@
         updateVehicle,
         deactivateVehicle
     } from "../../js/api/vehicle-service.js";
+
+    import {
+        apiGet,
+        apiPost,
+        apiPatch
+    } from "../../js/api/api-client.js";
 
     const vehicleForm = document.getElementById("vehicleForm");
     const vehicleTableBody = document.getElementById("vehicleTableBody");
@@ -394,79 +333,69 @@
     const cancelButton = document.getElementById("cancelButton");
     const terminalField = document.getElementById("terminalField");
 
-    let vehicles = {};
+    const staffForm = document.getElementById("staffForm");
+    const staffTableBody = document.getElementById("staffTableBody");
+    const createStaffButton = document.getElementById("createStaffButton");
 
-    // ==========================================
-    // AUTHENTICATION
-    // ==========================================
+    let vehicles = {};
+    let staffRecords = [];
+    let currentUserUID = null;
 
     protectDashboard("Admin");
 
-    document.addEventListener("dakss-authenticated", (event) => {
+    document.addEventListener("dakss-authenticated", async (event) => {
         document.getElementById("userEmail").textContent =
-            "Account: " + event.detail.user.email;
+            "Account: " + (event.detail.user.email || "");
 
+        currentUserUID = event.detail.user.uid;
         document.body.style.visibility = "visible";
 
-        loadVehicles();
+        await Promise.all([
+            loadVehicles(),
+            loadStaff()
+        ]);
     });
 
-    document.getElementById("logoutButton").addEventListener(
-        "click",
-        async () => {
-            try {
-                await logoutUser();
-                window.location.replace("../../login.html");
-            } catch (error) {
-                showMessage(error.message, "error");
-            }
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+        try {
+            await logoutUser();
+            window.location.replace("../../login.html");
+        } catch (error) {
+            showMessage(error.message, "error");
         }
-    );
-
-    // ==========================================
-    // MESSAGE DISPLAY
-    // ==========================================
+    });
 
     function showMessage(message, type) {
         messageBox.textContent = message;
-        messageBox.className = type;
+        messageBox.className = `message ${type}`;
     }
 
     function clearMessage() {
         messageBox.textContent = "";
-        messageBox.className = "";
+        messageBox.className = "message";
     }
 
-    // ==========================================
-    // LOAD VEHICLES
-    // ==========================================
+    // VEHICLE MANAGEMENT
 
     async function loadVehicles() {
         vehicleTableBody.replaceChildren();
 
         const loadingRow = document.createElement("tr");
         const loadingCell = document.createElement("td");
-
         loadingCell.colSpan = 9;
         loadingCell.textContent = "Loading vehicles...";
-
         loadingRow.appendChild(loadingCell);
         vehicleTableBody.appendChild(loadingRow);
 
         try {
             vehicles = await getVehicles();
-
             renderVehicles();
-
         } catch (error) {
             vehicleTableBody.replaceChildren();
-
             const row = document.createElement("tr");
             const cell = document.createElement("td");
-
             cell.colSpan = 9;
             cell.textContent = error.message;
-
             row.appendChild(cell);
             vehicleTableBody.appendChild(row);
 
@@ -477,28 +406,20 @@
         }
     }
 
-    // ==========================================
-    // RENDER VEHICLE TABLE
-    // ==========================================
-
     function renderVehicles() {
         vehicleTableBody.replaceChildren();
 
         const entries = Object.entries(vehicles || {});
-
         document.getElementById("vehicleCount").textContent =
             `Total vehicle records: ${entries.length}`;
 
-        if (entries.length === 0) {
+        if (!entries.length) {
             const row = document.createElement("tr");
             const cell = document.createElement("td");
-
             cell.colSpan = 9;
             cell.textContent = "No vehicle records found.";
-
             row.appendChild(cell);
             vehicleTableBody.appendChild(row);
-
             return;
         }
 
@@ -518,70 +439,49 @@
 
             for (const value of values) {
                 const cell = document.createElement("td");
-
-                cell.textContent =
-                    value === undefined || value === null
-                        ? "-"
-                        : String(value);
-
+                cell.textContent = value == null ? "-" : String(value);
                 row.appendChild(cell);
             }
 
             const actionsCell = document.createElement("td");
             const actions = document.createElement("div");
-
             actions.className = "actions";
 
             if (vehicle.active === true) {
                 const editButton = document.createElement("button");
-
                 editButton.type = "button";
                 editButton.className = "edit";
                 editButton.textContent = "Edit";
                 editButton.dataset.action = "edit";
                 editButton.dataset.cardUid = cardUID;
-
                 actions.appendChild(editButton);
 
                 const deactivateButton = document.createElement("button");
-
                 deactivateButton.type = "button";
                 deactivateButton.className = "danger";
                 deactivateButton.textContent = "Deactivate";
                 deactivateButton.dataset.action = "deactivate";
                 deactivateButton.dataset.cardUid = cardUID;
-
                 actions.appendChild(deactivateButton);
-
             } else {
                 const inactiveLabel = document.createElement("span");
-
                 inactiveLabel.textContent = "Inactive";
-
                 actions.appendChild(inactiveLabel);
             }
 
             actionsCell.appendChild(actions);
             row.appendChild(actionsCell);
-
             vehicleTableBody.appendChild(row);
         }
     }
 
-    // ==========================================
-    // RESET FORM
-    // ==========================================
-
     function resetVehicleForm() {
         vehicleForm.reset();
-
         document.getElementById("originalCardUID").value = "";
-
         document.getElementById("cardUID").disabled = false;
 
         formTitle.textContent = "Register New Vehicle";
         saveButton.textContent = "Register Vehicle";
-
         cancelButton.hidden = true;
         terminalField.hidden = false;
 
@@ -594,20 +494,14 @@
         clearMessage();
     });
 
-    // ==========================================
-    // REGISTER OR UPDATE VEHICLE
-    // ==========================================
-
     vehicleForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-
         clearMessage();
 
         const originalCardUID =
             document.getElementById("originalCardUID").value;
 
-        const cardUID =
-            document.getElementById("cardUID").value.trim();
+        const cardUID = document.getElementById("cardUID").value.trim();
 
         const vehicleData = {
             plate: document.getElementById("plate").value.trim(),
@@ -618,15 +512,8 @@
             seatStatus: document.getElementById("seatStatus").value
         };
 
-        if (
-            !Number.isInteger(vehicleData.capacity) ||
-            vehicleData.capacity <= 0
-        ) {
-            showMessage(
-                "Vehicle capacity must be a positive whole number.",
-                "error"
-            );
-
+        if (!Number.isInteger(vehicleData.capacity) || vehicleData.capacity <= 0) {
+            showMessage("Vehicle capacity must be a positive whole number.", "error");
             return;
         }
 
@@ -635,51 +522,31 @@
         try {
             if (originalCardUID) {
                 await updateVehicle(originalCardUID, vehicleData);
-
-                showMessage(
-                    "Vehicle information updated successfully.",
-                    "success"
-                );
-
+                showMessage("Vehicle information updated successfully.", "success");
             } else {
                 vehicleData.cardUID = cardUID;
-
                 vehicleData.terminalId =
                     document.getElementById("terminalId").value;
 
                 await registerVehicle(vehicleData);
-
-                showMessage(
-                    "Vehicle registered successfully.",
-                    "success"
-                );
+                showMessage("Vehicle registered successfully.", "success");
             }
 
             resetVehicleForm();
             await loadVehicles();
-
         } catch (error) {
             showMessage(error.message, "error");
-
         } finally {
             saveButton.disabled = false;
         }
     });
 
-    // ==========================================
-    // EDIT VEHICLE
-    // ==========================================
-
     vehicleTableBody.addEventListener("click", (event) => {
         const button = event.target.closest("button[data-action]");
-
-        if (!button) {
-            return;
-        }
+        if (!button) return;
 
         const action = button.dataset.action;
         const cardUID = button.dataset.cardUid;
-
         const vehicle = vehicles[cardUID];
 
         if (!vehicle) {
@@ -689,47 +556,30 @@
 
         if (action === "edit") {
             document.getElementById("originalCardUID").value = cardUID;
-
             document.getElementById("cardUID").value = cardUID;
             document.getElementById("cardUID").disabled = true;
 
             document.getElementById("plate").value = vehicle.plate || "";
             document.getElementById("type").value = vehicle.type || "";
             document.getElementById("route").value = vehicle.route || "";
-
-            document.getElementById("capacity").value =
-                vehicle.capacity ?? "";
-
-            document.getElementById("driver").value =
-                vehicle.driver || "";
-
+            document.getElementById("capacity").value = vehicle.capacity ?? "";
+            document.getElementById("driver").value = vehicle.driver || "";
             document.getElementById("seatStatus").value =
                 vehicle.seatStatus || "many";
 
             formTitle.textContent = "Edit Vehicle";
             saveButton.textContent = "Save Changes";
-
             cancelButton.hidden = false;
             terminalField.hidden = true;
 
             clearMessage();
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-            return;
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         if (action === "deactivate") {
             deactivateVehicleRecord(cardUID);
         }
     });
-
-    // ==========================================
-    // DEACTIVATE VEHICLE
-    // ==========================================
 
     async function deactivateVehicleRecord(cardUID) {
         const vehicle = vehicles[cardUID];
@@ -739,40 +589,205 @@
             "It will be removed from the active terminal queue."
         );
 
-        if (!confirmed) {
-            return;
-        }
+        if (!confirmed) return;
 
         clearMessage();
 
         try {
             await deactivateVehicle(cardUID);
-
-            showMessage(
-                "Vehicle deactivated successfully.",
-                "success"
-            );
-
+            showMessage("Vehicle deactivated successfully.", "success");
             await loadVehicles();
-
         } catch (error) {
             showMessage(error.message, "error");
         }
     }
 
-    // ==========================================
-    // REFRESH VEHICLES
-    // ==========================================
+    document.getElementById("refreshButton").addEventListener("click", () => {
+        clearMessage();
+        loadVehicles();
+    });
 
-    document.getElementById("refreshButton").addEventListener(
-        "click",
-        () => {
-            clearMessage();
-            loadVehicles();
+    // STAFF MANAGEMENT
+
+    async function loadStaff() {
+        staffTableBody.replaceChildren();
+
+        const loadingRow = document.createElement("tr");
+        const loadingCell = document.createElement("td");
+        loadingCell.colSpan = 6;
+        loadingCell.textContent = "Loading staff records...";
+        loadingRow.appendChild(loadingCell);
+        staffTableBody.appendChild(loadingRow);
+
+        try {
+            const result = await apiGet("/api/staff");
+
+            staffRecords = Array.isArray(result.staff)
+                ? result.staff
+                : [];
+
+            renderStaff();
+        } catch (error) {
+            staffTableBody.replaceChildren();
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 6;
+            cell.textContent = error.message;
+            row.appendChild(cell);
+            staffTableBody.appendChild(row);
+
+            document.getElementById("staffCount").textContent =
+                "Unable to load staff records.";
+
+            showMessage(error.message, "error");
         }
-    );
+    }
 
+    function renderStaff() {
+        staffTableBody.replaceChildren();
+
+        document.getElementById("staffCount").textContent =
+            `Total staff accounts: ${staffRecords.length}`;
+
+        if (!staffRecords.length) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 6;
+            cell.textContent = "No staff records found.";
+            row.appendChild(cell);
+            staffTableBody.appendChild(row);
+            return;
+        }
+
+        for (const staff of staffRecords) {
+            const row = document.createElement("tr");
+
+            const values = [
+                staff.fullName || "-",
+                staff.email || "-",
+                staff.role || "-",
+                staff.status || "-",
+                staff.uid || "-"
+            ];
+
+            for (const value of values) {
+                const cell = document.createElement("td");
+                cell.textContent = String(value);
+                row.appendChild(cell);
+            }
+
+            const actionsCell = document.createElement("td");
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const statusButton = document.createElement("button");
+            statusButton.type = "button";
+            statusButton.dataset.action = "toggle-staff";
+            statusButton.dataset.uid = staff.uid || "";
+
+            if (staff.uid === currentUserUID) {
+                statusButton.textContent = "Current Account";
+                statusButton.disabled = true;
+                statusButton.className = "secondary";
+            } else if (staff.status === "active") {
+                statusButton.textContent = "Deactivate";
+                statusButton.className = "danger";
+            } else {
+                statusButton.textContent = "Activate";
+                statusButton.className = "primary";
+            }
+
+            actions.appendChild(statusButton);
+            actionsCell.appendChild(actions);
+            row.appendChild(actionsCell);
+            staffTableBody.appendChild(row);
+        }
+    }
+
+    staffForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearMessage();
+
+        const staffData = {
+            fullName: document.getElementById("staffFullName").value.trim(),
+            email: document.getElementById("staffEmail").value.trim(),
+            password: document.getElementById("staffPassword").value,
+            role: document.getElementById("staffRole").value
+        };
+
+        createStaffButton.disabled = true;
+
+        try {
+            const result = await apiPost("/api/staff", staffData);
+
+            showMessage(
+                result.message || "Staff account created successfully.",
+                "success"
+            );
+
+            staffForm.reset();
+            document.getElementById("staffRole").value = "Operator";
+
+            await loadStaff();
+        } catch (error) {
+            showMessage(error.message, "error");
+        } finally {
+            createStaffButton.disabled = false;
+        }
+    });
+
+    staffTableBody.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-action='toggle-staff']");
+        if (!button || button.disabled) return;
+
+        const uid = button.dataset.uid;
+        const staff = staffRecords.find(record => record.uid === uid);
+
+        if (!staff) {
+            showMessage("Staff record not found.", "error");
+            return;
+        }
+
+        if (uid === currentUserUID) {
+            showMessage("You cannot deactivate your own account.", "error");
+            return;
+        }
+
+        const newStatus = staff.status === "active" ? "inactive" : "active";
+
+        const confirmed = window.confirm(
+            `Are you sure you want to ${newStatus === "active" ? "activate" : "deactivate"} ` +
+            `${staff.fullName || staff.email}?`
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+        clearMessage();
+
+        try {
+            const result = await apiPatch(
+                `/api/staff/${encodeURIComponent(uid)}/status`,
+                { status: newStatus }
+            );
+
+            showMessage(
+                result.message || `Staff account ${newStatus} successfully.`,
+                "success"
+            );
+
+            await loadStaff();
+        } catch (error) {
+            showMessage(error.message, "error");
+            button.disabled = false;
+        }
+    });
+
+    document.getElementById("refreshStaffButton").addEventListener("click", () => {
+        clearMessage();
+        loadStaff();
+    });
 </script>
-
 </body>
 </html>
