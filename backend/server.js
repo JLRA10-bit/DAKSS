@@ -117,9 +117,9 @@ app.use((error, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log("================================");
     console.log("DAKSS BACKEND SERVER STARTED");
-    console.log(`Server: http://localhost:${PORT}`);
+    console.log(`Server: http://0.0.0.0:${PORT}`);
     console.log("================================");
 });
