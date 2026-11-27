@@ -5,7 +5,18 @@ import { auth } from "../firebase/firebase-config.js";
 // DAKSS SHARED API CLIENT
 // ==========================================
 
-const API_BASE_URL = "http://localhost:3000";
+// Default backend address
+const DEFAULT_API_BASE_URL = "http://localhost:3000";
+
+// Read the selected backend address from browser configuration.
+// Each laptop can select Render or the local backup server.
+function getApiBaseUrl() {
+    const configuredUrl = window.DAKSS_API_BASE_URL;
+
+    const baseUrl = configuredUrl || DEFAULT_API_BASE_URL;
+
+    return baseUrl.replace(/\/+$/, "");
+}
 
 // ==========================================
 // MAIN API REQUEST FUNCTION
@@ -38,6 +49,8 @@ export async function apiRequest(endpoint, options = {}) {
     let response;
 
     try {
+        const API_BASE_URL = getApiBaseUrl();
+
         response = await fetch(`${API_BASE_URL}${endpoint}`, {
             method,
             headers,
@@ -45,11 +58,12 @@ export async function apiRequest(endpoint, options = {}) {
                 ? JSON.stringify(body)
                 : undefined
         });
+
     } catch (error) {
         console.error("DAKSS API connection error:", error);
 
         throw new Error(
-            "Cannot connect to DAKSS backend. Check whether the server is running."
+            "Cannot connect to DAKSS backend. Check whether the server is running and whether the selected backend address is correct."
         );
     }
 
@@ -58,6 +72,7 @@ export async function apiRequest(endpoint, options = {}) {
     try {
         const responseText = await response.text();
         result = responseText ? JSON.parse(responseText) : null;
+
     } catch {
         throw new Error(
             `Backend returned an invalid response. HTTP ${response.status}.`

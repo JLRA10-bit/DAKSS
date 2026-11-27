@@ -12,15 +12,15 @@ import {
     get
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
 
+import {
+    apiGet
+} from "../../js/api/api-client.js";
 
 /* =========================================
    DAKSS AUTHENTICATION SERVICE
    ========================================= */
 
 const ALLOWED_ROLES = ["Admin", "Operator", "Driver"];
-
-const BACKEND_URL = "http://localhost:3000";
-
 
 /* =========================================
    LOGIN WITH BACKEND VERIFICATION
@@ -39,43 +39,57 @@ export async function loginUser(email, password) {
 
         const user = userCredential.user;
 
-        // Step 2: Get the Firebase ID token
-        const idToken = await user.getIdToken();
+        // Step 2: Ask the shared API client to verify the staff member
+        // The API client automatically obtains the Firebase ID token
+        // and uses the currently selected backend address.
 
-        // Step 3: Ask the backend to verify the logged-in staff member
-        const response = await fetch(`${BACKEND_URL}/api/staff/me`, {
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${idToken}`
-            }
-        });
+        let result;
 
-        const result = await response.json();
+        try {
 
-        // Step 4: Reject unsuccessful backend verification
-        if (!response.ok || !result.success) {
+            result = await apiGet("/api/staff/me");
+
+        } catch (error) {
+
+            // Sign out if backend verification fails
+            await signOut(auth);
+
+            throw error;
+
+        }
+
+        // Step 3: Reject unsuccessful backend verification
+        if (!result || !result.success) {
+
             await signOut(auth);
 
             throw new Error(
-                result.message || "Backend staff verification failed."
+                result?.message || "Backend staff verification failed."
             );
+
         }
 
         const staffData = result.staff;
 
-        // Step 5: Validate the returned staff role
-        if (!ALLOWED_ROLES.includes(staffData.role)) {
+        // Step 4: Validate the returned staff role
+        if (!staffData || !ALLOWED_ROLES.includes(staffData.role)) {
+
             await signOut(auth);
+
             throw new Error("Unauthorized user role.");
+
         }
 
-        // Step 6: Validate account status
+        // Step 5: Validate account status
         if (staffData.status !== "active") {
+
             await signOut(auth);
+
             throw new Error("Your account is inactive.");
+
         }
 
-        // Step 7: Return verified login information
+        // Step 6: Return verified login information
         return {
             success: true,
             user: user,
@@ -86,11 +100,12 @@ export async function loginUser(email, password) {
     } catch (error) {
 
         console.error("Login error:", error);
+
         throw error;
 
     }
-}
 
+}
 
 /* =========================================
    LOGOUT
@@ -107,7 +122,6 @@ export async function logoutUser() {
 
 }
 
-
 /* =========================================
    SESSION MONITOR
    ========================================= */
@@ -118,7 +132,6 @@ export function monitorAuthState(callback) {
 
 }
 
-
 /* =========================================
    GET CURRENT USER
    ========================================= */
@@ -128,7 +141,6 @@ export function getCurrentUser() {
     return auth.currentUser;
 
 }
-
 
 /* =========================================
    GET STAFF PROFILE
@@ -147,7 +159,6 @@ export async function getStaffProfile(uid) {
 
 }
 
-
 /* =========================================
    ROLE VALIDATION
    ========================================= */
@@ -157,7 +168,6 @@ export function hasRole(userRole, requiredRole) {
     return userRole === requiredRole;
 
 }
-
 
 /* =========================================
    DASHBOARD REDIRECTION
