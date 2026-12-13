@@ -70,6 +70,7 @@
         .secondary { background: #64748b; color: white; }
         .danger { background: #c0392b; color: white; }
         .edit { background: #e5a000; color: #222; }
+        .qr-button { background: #0f766e; color: white; }
 
         .actions, .form-actions {
             display: flex;
@@ -103,7 +104,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 850px;
+            min-width: 1000px;
         }
 
         th, td {
@@ -116,6 +117,42 @@
         th { background: #f1f5f9; color: #17365d; }
 
         .muted { color: #64748b; font-size: 13px; }
+
+        dialog {
+            border: none;
+            border-radius: 12px;
+            padding: 25px;
+            width: min(420px, calc(100% - 30px));
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        }
+
+        dialog::backdrop {
+            background: rgba(15, 23, 42, 0.65);
+        }
+
+        .qr-preview {
+            width: 260px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .qr-id {
+            overflow-wrap: anywhere;
+            font-size: 12px;
+            color: #64748b;
+            margin: 12px 0;
+        }
+
+        .qr-dialog-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
 
         @media (max-width: 650px) {
             body { padding: 12px; }
@@ -140,7 +177,6 @@
 
     <div id="message" class="message" role="status" aria-live="polite"></div>
 
-    <!-- VEHICLE MANAGEMENT -->
     <section class="panel">
         <h2 id="formTitle">Register New Vehicle</h2>
         <p class="muted">Enter the vehicle information below. Fields marked with an asterisk are required.</p>
@@ -227,17 +263,17 @@
                         <th>Driver UID</th>
                         <th>Seat Status</th>
                         <th>Status</th>
+                        <th>QR Code</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody id="vehicleTableBody">
-                    <tr><td colspan="9">Loading vehicles...</td></tr>
+                    <tr><td colspan="10">Loading vehicles...</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
 
-    <!-- STAFF MANAGEMENT -->
     <section class="panel">
         <h2>Create Staff Account</h2>
         <p class="muted">Create an account for an Admin, Operator, or Driver.</p>
@@ -267,6 +303,15 @@
                         <option value="Admin">Admin</option>
                     </select>
                 </div>
+
+                <div class="field" id="staffTerminalField">
+                    <label for="staffTerminalId">Assigned Terminal *</label>
+                    <select id="staffTerminalId" required>
+                        <option value="terminalA">Terminal A</option>
+                        <option value="terminalB">Terminal B</option>
+                    </select>
+                    <p class="muted">Each Operator is assigned to exactly one terminal.</p>
+                </div>
             </div>
 
             <div class="form-actions">
@@ -293,13 +338,14 @@
                         <th>Full Name</th>
                         <th>Email</th>
                         <th>Role</th>
+                        <th>Assigned Terminal</th>
                         <th>Status</th>
                         <th>Account ID</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody id="staffTableBody">
-                    <tr><td colspan="6">Loading staff records...</td></tr>
+                    <tr><td colspan="7">Loading staff records...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -307,7 +353,24 @@
 
 </div>
 
-<!-- DAKSS BACKEND CONFIGURATION -->
+<dialog id="qrDialog">
+    <h2>Vehicle QR Code</h2>
+    <p id="qrVehiclePlate" class="muted"></p>
+
+    <img id="qrImage" class="qr-preview" alt="Vehicle QR Code">
+
+    <p id="qrIdentifier" class="qr-id"></p>
+
+    <p class="muted">
+        Keep this QR code visible on the assigned vehicle.
+    </p>
+
+    <div class="qr-dialog-actions">
+        <button type="button" id="printQRButton" class="primary">Print QR Code</button>
+        <button type="button" id="closeQRButton" class="secondary">Close</button>
+    </div>
+</dialog>
+
 <script src="../../js/api/api-config.js"></script>
 
 <script type="module">
@@ -318,7 +381,8 @@
         getVehicles,
         registerVehicle,
         updateVehicle,
-        deactivateVehicle
+        deactivateVehicle,
+        assignVehicleQRCode
     } from "../../js/api/vehicle-service.js";
 
     import {
@@ -339,10 +403,19 @@
     const staffForm = document.getElementById("staffForm");
     const staffTableBody = document.getElementById("staffTableBody");
     const createStaffButton = document.getElementById("createStaffButton");
+    const staffRoleSelect = document.getElementById("staffRole");
+    const staffTerminalField = document.getElementById("staffTerminalField");
+    const staffTerminalSelect = document.getElementById("staffTerminalId");
+
+    const qrDialog = document.getElementById("qrDialog");
+    const qrImage = document.getElementById("qrImage");
+    const qrVehiclePlate = document.getElementById("qrVehiclePlate");
+    const qrIdentifier = document.getElementById("qrIdentifier");
 
     let vehicles = {};
     let staffRecords = [];
     let currentUserUID = null;
+    let currentQRData = null;
 
     protectDashboard("Admin");
 
@@ -378,14 +451,16 @@
         messageBox.className = "message";
     }
 
+    // ==========================================
     // VEHICLE MANAGEMENT
+    // ==========================================
 
     async function loadVehicles() {
         vehicleTableBody.replaceChildren();
 
         const loadingRow = document.createElement("tr");
         const loadingCell = document.createElement("td");
-        loadingCell.colSpan = 9;
+        loadingCell.colSpan = 10;
         loadingCell.textContent = "Loading vehicles...";
         loadingRow.appendChild(loadingCell);
         vehicleTableBody.appendChild(loadingRow);
@@ -395,9 +470,10 @@
             renderVehicles();
         } catch (error) {
             vehicleTableBody.replaceChildren();
+
             const row = document.createElement("tr");
             const cell = document.createElement("td");
-            cell.colSpan = 9;
+            cell.colSpan = 10;
             cell.textContent = error.message;
             row.appendChild(cell);
             vehicleTableBody.appendChild(row);
@@ -413,13 +489,14 @@
         vehicleTableBody.replaceChildren();
 
         const entries = Object.entries(vehicles || {});
+
         document.getElementById("vehicleCount").textContent =
             `Total vehicle records: ${entries.length}`;
 
         if (!entries.length) {
             const row = document.createElement("tr");
             const cell = document.createElement("td");
-            cell.colSpan = 9;
+            cell.colSpan = 10;
             cell.textContent = "No vehicle records found.";
             row.appendChild(cell);
             vehicleTableBody.appendChild(row);
@@ -445,6 +522,31 @@
                 cell.textContent = value == null ? "-" : String(value);
                 row.appendChild(cell);
             }
+
+            const qrCell = document.createElement("td");
+
+            if (vehicle.active === true) {
+                const qrButton = document.createElement("button");
+                qrButton.type = "button";
+                qrButton.className = "qr-button";
+                qrButton.dataset.cardUid = cardUID;
+                qrButton.dataset.action = "qr";
+
+                qrButton.textContent = vehicle.qrCodeId
+                    ? "View / Print QR"
+                    : "Assign QR";
+
+                qrCell.appendChild(qrButton);
+            } else {
+                const inactiveLabel = document.createElement("span");
+                inactiveLabel.textContent = vehicle.qrCodeId
+                    ? "Assigned (Inactive)"
+                    : "Inactive";
+
+                qrCell.appendChild(inactiveLabel);
+            }
+
+            row.appendChild(qrCell);
 
             const actionsCell = document.createElement("td");
             const actions = document.createElement("div");
@@ -474,12 +576,154 @@
 
             actionsCell.appendChild(actions);
             row.appendChild(actionsCell);
+
             vehicleTableBody.appendChild(row);
         }
     }
 
+    // ==========================================
+    // QR CODE ASSIGNMENT AND PREVIEW
+    // ==========================================
+
+    async function handleQRCodeAction(cardUID, button) {
+        const vehicle = vehicles[cardUID];
+
+        if (!vehicle) {
+            showMessage("Vehicle record not found.", "error");
+            return;
+        }
+
+        if (vehicle.active !== true) {
+            showMessage("QR codes can only be retrieved for active vehicles.", "error");
+            return;
+        }
+
+        const originalText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "Loading QR...";
+
+        clearMessage();
+
+        try {
+            const result = await assignVehicleQRCode(cardUID);
+
+            if (!result || result.success !== true || !result.qrCodeDataUrl) {
+                throw new Error(
+                    result?.message || "The backend did not return a QR code image."
+                );
+            }
+
+            currentQRData = {
+                dataUrl: result.qrCodeDataUrl,
+                plate: result.vehicle?.plate || vehicle.plate || cardUID,
+                qrCodeId: result.qrCodeId || ""
+            };
+
+            qrImage.src = currentQRData.dataUrl;
+            qrVehiclePlate.textContent =
+                "Vehicle: " + currentQRData.plate;
+
+            qrIdentifier.textContent =
+                "QR ID: " + currentQRData.qrCodeId;
+
+            if (!qrDialog.open) {
+                qrDialog.showModal();
+            }
+
+            showMessage(
+                result.message || "Vehicle QR code retrieved successfully.",
+                "success"
+            );
+
+            await loadVehicles();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        } finally {
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    }
+
+    document.getElementById("closeQRButton").addEventListener("click", () => {
+        qrDialog.close();
+    });
+
+    // Simplified QR printing handler
+    document.getElementById("printQRButton").addEventListener("click", () => {
+        if (!currentQRData?.dataUrl) {
+            showMessage("No QR code is available to print.", "error");
+            return;
+        }
+
+        const printWindow = window.open("", "_blank");
+
+        if (!printWindow) {
+            showMessage(
+                "The print window was blocked. Allow pop-ups for this site and try again.",
+                "error"
+            );
+            return;
+        }
+
+        const safePlate = String(currentQRData.plate)
+            .replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>DAKSS Vehicle QR Code</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        text-align: center;
+                        padding: 30px;
+                    }
+
+                    img {
+                        width: 320px;
+                        max-width: 90%;
+                        height: auto;
+                    }
+
+                    @media print {
+                        body { padding: 10px; }
+                    }
+                </style>
+            </head>
+            <body>
+                <h2>DAKSS Vehicle Identification</h2>
+                <h3>${safePlate}</h3>
+                <img src="${currentQRData.dataUrl}" alt="Vehicle QR Code">
+                <p>Digital Arrival and Knowledge-Sharing System</p>
+            <\/body>
+            </html>
+        `);
+
+        printWindow.document.close();
+
+        printWindow.onload = () => {
+            printWindow.focus();
+            printWindow.print();
+        };
+    });
+
+    // ==========================================
+    // VEHICLE FORM
+    // ==========================================
+
     function resetVehicleForm() {
         vehicleForm.reset();
+
         document.getElementById("originalCardUID").value = "";
         document.getElementById("cardUID").disabled = false;
 
@@ -537,12 +781,17 @@
 
             resetVehicleForm();
             await loadVehicles();
+
         } catch (error) {
             showMessage(error.message, "error");
         } finally {
             saveButton.disabled = false;
         }
     });
+
+    // ==========================================
+    // VEHICLE TABLE ACTIONS
+    // ==========================================
 
     vehicleTableBody.addEventListener("click", (event) => {
         const button = event.target.closest("button[data-action]");
@@ -554,6 +803,11 @@
 
         if (!vehicle) {
             showMessage("Vehicle record not found.", "error");
+            return;
+        }
+
+        if (action === "qr") {
+            handleQRCodeAction(cardUID, button);
             return;
         }
 
@@ -610,14 +864,16 @@
         loadVehicles();
     });
 
+    // ==========================================
     // STAFF MANAGEMENT
+    // ==========================================
 
     async function loadStaff() {
         staffTableBody.replaceChildren();
 
         const loadingRow = document.createElement("tr");
         const loadingCell = document.createElement("td");
-        loadingCell.colSpan = 6;
+        loadingCell.colSpan = 7;
         loadingCell.textContent = "Loading staff records...";
         loadingRow.appendChild(loadingCell);
         staffTableBody.appendChild(loadingRow);
@@ -630,12 +886,13 @@
                 : [];
 
             renderStaff();
+
         } catch (error) {
             staffTableBody.replaceChildren();
 
             const row = document.createElement("tr");
             const cell = document.createElement("td");
-            cell.colSpan = 6;
+            cell.colSpan = 7;
             cell.textContent = error.message;
             row.appendChild(cell);
             staffTableBody.appendChild(row);
@@ -656,7 +913,7 @@
         if (!staffRecords.length) {
             const row = document.createElement("tr");
             const cell = document.createElement("td");
-            cell.colSpan = 6;
+            cell.colSpan = 7;
             cell.textContent = "No staff records found.";
             row.appendChild(cell);
             staffTableBody.appendChild(row);
@@ -666,10 +923,20 @@
         for (const staff of staffRecords) {
             const row = document.createElement("tr");
 
+            const terminalLabel =
+                staff.role === "Operator"
+                    ? (staff.terminalId === "terminalA"
+                        ? "Terminal A"
+                        : staff.terminalId === "terminalB"
+                            ? "Terminal B"
+                            : "Not assigned")
+                    : "—";
+
             const values = [
                 staff.fullName || "-",
                 staff.email || "-",
                 staff.role || "-",
+                terminalLabel,
                 staff.status || "-",
                 staff.uid || "-"
             ];
@@ -708,15 +975,29 @@
         }
     }
 
+    function updateStaffTerminalVisibility() {
+        const isOperator = staffRoleSelect.value === "Operator";
+        staffTerminalField.hidden = !isOperator;
+        staffTerminalSelect.required = isOperator;
+    }
+
+    staffRoleSelect.addEventListener("change", updateStaffTerminalVisibility);
+    updateStaffTerminalVisibility();
+
     staffForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         clearMessage();
+
+        const selectedRole = staffRoleSelect.value;
 
         const staffData = {
             fullName: document.getElementById("staffFullName").value.trim(),
             email: document.getElementById("staffEmail").value.trim(),
             password: document.getElementById("staffPassword").value,
-            role: document.getElementById("staffRole").value
+            role: selectedRole,
+            terminalId: selectedRole === "Operator"
+                ? staffTerminalSelect.value
+                : null
         };
 
         createStaffButton.disabled = true;
@@ -730,9 +1011,12 @@
             );
 
             staffForm.reset();
-            document.getElementById("staffRole").value = "Operator";
+            staffRoleSelect.value = "Operator";
+            staffTerminalSelect.value = "terminalA";
+            updateStaffTerminalVisibility();
 
             await loadStaff();
+
         } catch (error) {
             showMessage(error.message, "error");
         } finally {
@@ -781,6 +1065,7 @@
             );
 
             await loadStaff();
+
         } catch (error) {
             showMessage(error.message, "error");
             button.disabled = false;

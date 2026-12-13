@@ -1,5 +1,7 @@
 
 const { database } = require("../config/firebase-admin");
+const crypto = require("crypto");
+const QRCode = require("qrcode");
 
 const VALID_TERMINALS = ["terminalA", "terminalB"];
 const VALID_SEAT_STATUSES = ["many", "few", "full"];
@@ -313,6 +315,148 @@ async function registerVehicleRequest(req, res) {
     }
 
     return res.status(201).json(result);
+}
+
+// ==========================================
+// ASSIGN / RETRIEVE VEHICLE QR CODE
+// ==========================================
+
+async function assignVehicleQRCode(req, res) {
+    try {
+        const cardUID =
+            typeof req.params.cardUID === "string"
+                ? req.params.cardUID.trim()
+                : "";
+
+        if (!isValidDatabaseKey(cardUID)) {
+            return res.status(400).json({
+                success: false,
+                message: "A valid RFID card UID is required."
+            });
+        }
+
+        if (
+            typeof req.user?.uid !== "string" ||
+            !req.user.uid.trim()
+        ) {
+            return res.status(401).json({
+                success: false,
+                message: "An authenticated Admin account is required."
+            });
+        }
+
+        // Generate a candidate identifier. An existing identifier
+        // will be retained if this vehicle already has a QR code.
+        const generatedId = crypto.randomUUID();
+
+        let rejectionMessage = "Unable to assign a QR code.";
+        let rejectionStatus = 400;
+        let assignedQRCodeId = null;
+        let assignedPlate = "";
+
+        const result = await runRootTransaction((currentData) => {
+            const data = cloneDatabaseData(currentData);
+
+            data.vehicles = data.vehicles || {};
+
+            const vehicle = data.vehicles[cardUID];
+
+            if (!vehicle) {
+                rejectionMessage = "Vehicle not found.";
+                rejectionStatus = 404;
+                return;
+            }
+
+            if (vehicle.active !== true) {
+                rejectionMessage =
+                    "A QR code cannot be assigned to an inactive vehicle.";
+                rejectionStatus = 400;
+                return;
+            }
+
+            // Keep an existing QR identifier instead of generating
+            // a different one every time the Admin opens this feature.
+            if (
+                typeof vehicle.qrCodeId === "string" &&
+                vehicle.qrCodeId.trim()
+            ) {
+                const existingId = vehicle.qrCodeId.trim();
+
+                const usedByAnotherVehicle = Object.entries(data.vehicles)
+                    .some(([uid, otherVehicle]) =>
+                        uid !== cardUID &&
+                        otherVehicle &&
+                        otherVehicle.qrCodeId === existingId
+                    );
+
+                if (usedByAnotherVehicle) {
+                    rejectionMessage =
+                        "This QR identifier is already assigned to another vehicle. Please contact the system administrator.";
+                    rejectionStatus = 409;
+                    return;
+                }
+
+                assignedQRCodeId = existingId;
+            } else {
+                const generatedIdAlreadyUsed = Object.values(data.vehicles)
+                    .some(otherVehicle =>
+                        otherVehicle &&
+                        otherVehicle.qrCodeId === generatedId
+                    );
+
+                if (generatedIdAlreadyUsed) {
+                    rejectionMessage =
+                        "A QR identifier collision occurred. Please try again.";
+                    rejectionStatus = 409;
+                    return;
+                }
+
+                vehicle.qrCodeId = generatedId;
+                assignedQRCodeId = generatedId;
+            }
+
+            assignedPlate = vehicle.plate || "";
+
+            return data;
+        });
+
+        if (!result.committed || !assignedQRCodeId) {
+            return res.status(rejectionStatus).json({
+                success: false,
+                message: rejectionMessage
+            });
+        }
+
+        // The QR contains an opaque identifier, not the RFID UID.
+        const qrCodeValue = `DAKSS:VEHICLE:${assignedQRCodeId}`;
+
+        const qrCodeDataUrl = await QRCode.toDataURL(qrCodeValue, {
+            errorCorrectionLevel: "H",
+            type: "image/png",
+            width: 500,
+            margin: 2
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Vehicle QR code is ready.",
+            vehicle: {
+                uid: cardUID,
+                plate: assignedPlate
+            },
+            qrCodeId: assignedQRCodeId,
+            qrCodeValue,
+            qrCodeDataUrl
+        });
+
+    } catch (error) {
+        console.error("Vehicle QR assignment error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "An error occurred while assigning the vehicle QR code."
+        });
+    }
 }
 
 // ==========================================
@@ -657,6 +801,7 @@ async function deactivateVehicle(req, res) {
 module.exports = {
     registerVehicle,
     registerVehicleRequest,
+    assignVehicleQRCode,
     updateVehicle,
     deactivateVehicle
 };

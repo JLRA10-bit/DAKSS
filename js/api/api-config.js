@@ -2,16 +2,14 @@
 /*
  * DAKSS SHARED BACKEND CONFIGURATION
  *
- * Change BACKEND_MODE when switching between:
  * "online" = Render backend
  * "local"  = Your laptop's backup backend
  */
 
-const BACKEND_MODE = "local";
+const BACKEND_MODE = "online";
 
-// Replace these values after Render deployment.
 const BACKEND_URLS = {
-    online: "",
+    online: "https://dakss.onrender.com",
     local: "http://localhost:3000"
 };
 
@@ -23,7 +21,6 @@ if (!selectedBackend) {
     );
 }
 
-// Remove trailing slash to avoid duplicate slashes in API requests.
 window.DAKSS_API_BASE_URL = selectedBackend.replace(/\/+$/, "");
 
 console.log(

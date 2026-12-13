@@ -26,6 +26,18 @@ export async function registerVehicle(vehicleData) {
     );
 }
 
+// ASSIGN / RETRIEVE VEHICLE QR CODE
+export async function assignVehicleQRCode(cardUID) {
+    if (!cardUID) {
+        throw new Error("RFID card UID is required.");
+    }
+
+    return await apiPost(
+        `/api/vehicles/${encodeURIComponent(cardUID)}/qr`,
+        {}
+    );
+}
+
 // UPDATE VEHICLE
 export async function updateVehicle(cardUID, vehicleData) {
     if (!cardUID) {

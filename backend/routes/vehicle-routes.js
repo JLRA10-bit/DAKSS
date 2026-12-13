@@ -7,6 +7,7 @@ const { database } = require("../config/firebase-admin");
 
 const {
     registerVehicleRequest,
+    assignVehicleQRCode,
     updateVehicle,
     deactivateVehicle
 } = require("../controllers/vehicle-controller");
@@ -49,6 +50,12 @@ router.get("/", async (req, res) => {
 // ==========================================
 
 router.post("/", registerVehicleRequest);
+
+// ==========================================
+// ASSIGN / RETRIEVE VEHICLE QR CODE
+// ==========================================
+
+router.post("/:cardUID/qr", assignVehicleQRCode);
 
 // ==========================================
 // UPDATE VEHICLE
