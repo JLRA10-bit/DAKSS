@@ -7,7 +7,8 @@ const authorizeRole = require("../middleware/authorize-role");
 const {
     getAllStaff,
     createStaff,
-    updateStaffStatus
+    updateStaffStatus,
+    deleteStaff
 } = require("../controllers/staff-controller");
 
 const router = express.Router();
@@ -57,6 +58,14 @@ router.patch(
     verifyStaff,
     authorizeRole("Admin"),
     updateStaffStatus
+);
+
+// PERMANENTLY DELETE STAFF ACCOUNT (ADMIN ONLY)
+router.delete(
+    "/:uid",
+    verifyStaff,
+    authorizeRole("Admin"),
+    deleteStaff
 );
 
 module.exports = router;

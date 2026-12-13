@@ -8,6 +8,7 @@ const ALLOWED_ROLES = ["Admin", "Operator", "Driver"];
 const ALLOWED_STATUSES = ["active", "inactive"];
 const ALLOWED_TERMINALS = ["terminalA", "terminalB"];
 
+
 // GET ALL STAFF MEMBERS (ADMIN ONLY)
 async function getAllStaff(req, res) {
     try {
@@ -112,7 +113,6 @@ async function createStaff(req, res) {
             });
         }
 
-        // Operators must be assigned to exactly one valid terminal.
         if (
             role === "Operator" &&
             !ALLOWED_TERMINALS.includes(terminalId)
@@ -123,11 +123,9 @@ async function createStaff(req, res) {
             });
         }
 
-        // Drivers and Admins do not receive terminal assignments.
         const assignedTerminalId =
             role === "Operator" ? terminalId : null;
 
-        // Create Firebase Authentication account
         createdUser = await adminAuth.createUser({
             email: cleanEmail,
             password,
@@ -135,7 +133,6 @@ async function createStaff(req, res) {
             disabled: false
         });
 
-        // Create matching Realtime Database staff record
         const staffRecord = {
             createdAt: Date.now(),
             email: cleanEmail,
@@ -159,7 +156,6 @@ async function createStaff(req, res) {
     } catch (error) {
         console.error("Create staff error:", error);
 
-        // Remove the Auth account if its database record could not be saved
         if (createdUser) {
             try {
                 await adminAuth.deleteUser(createdUser.uid);
@@ -221,7 +217,6 @@ async function updateStaffStatus(req, res) {
             });
         }
 
-        // Prevent an Admin from deactivating their own account
         if (uid === req.user.uid && status === "inactive") {
             return res.status(400).json({
                 success: false,
@@ -240,11 +235,8 @@ async function updateStaffStatus(req, res) {
         }
 
         const staff = snapshot.val();
-
-        // Confirm the corresponding Firebase Auth account exists
         const authUser = await adminAuth.getUser(uid);
 
-        // Synchronize Firebase Authentication and Realtime Database
         await adminAuth.updateUser(uid, {
             disabled: status === "inactive"
         });
@@ -252,7 +244,6 @@ async function updateStaffStatus(req, res) {
         try {
             await staffRef.update({ status });
         } catch (databaseError) {
-            // Restore the previous Auth disabled state if the DB update fails
             try {
                 await adminAuth.updateUser(uid, {
                     disabled: authUser.disabled
@@ -295,8 +286,158 @@ async function updateStaffStatus(req, res) {
 }
 
 
+// PERMANENTLY DELETE STAFF ACCOUNT (ADMIN ONLY)
+async function deleteStaff(req, res) {
+    const { uid } = req.params;
+
+    let staffRecord = null;
+    let authUser = null;
+    let staffRecordRemoved = false;
+    let authUserDisabled = false;
+
+    try {
+        if (
+            typeof uid !== "string" ||
+            !uid.trim() ||
+            /[.#$\/\[\]]/.test(uid)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid staff UID."
+            });
+        }
+
+        // Prevent an Admin from deleting their own account.
+        if (uid === req.user.uid) {
+            return res.status(400).json({
+                success: false,
+                message: "You cannot delete your own staff account."
+            });
+        }
+
+        const staffRef = database.ref(`staff/${uid}`);
+        const staffSnapshot = await staffRef.once("value");
+
+        if (!staffSnapshot.exists()) {
+            return res.status(404).json({
+                success: false,
+                message: "Staff account not found."
+            });
+        }
+
+        staffRecord = staffSnapshot.val();
+
+        // Protect the last active Admin account.
+        if (
+            staffRecord.role === "Admin" &&
+            staffRecord.status === "active"
+        ) {
+            const allStaffSnapshot = await database.ref("staff").once("value");
+            const allStaff = allStaffSnapshot.val() || {};
+
+            const activeAdminCount = Object.values(allStaff).filter(
+                member =>
+                    member &&
+                    member.role === "Admin" &&
+                    member.status === "active"
+            ).length;
+
+            if (activeAdminCount <= 1) {
+                return res.status(400).json({
+                    success: false,
+                    message: "The last active Admin account cannot be deleted."
+                });
+            }
+        }
+
+        // Prevent deletion of a Driver assigned to a vehicle.
+        if (staffRecord.role === "Driver") {
+            const vehiclesSnapshot = await database.ref("vehicles").once("value");
+            const vehicles = vehiclesSnapshot.val() || {};
+
+            const assignedVehicle = Object.entries(vehicles).find(
+                ([, vehicle]) =>
+                    vehicle &&
+                    vehicle.driver === uid
+            );
+
+            if (assignedVehicle) {
+                return res.status(409).json({
+                    success: false,
+                    message: "This Driver is still assigned to a vehicle. Reassign the vehicle before deleting this account.",
+                    assignedVehicleId: assignedVehicle[0]
+                });
+            }
+        }
+
+        // Verify the Firebase Authentication account exists.
+        authUser = await adminAuth.getUser(uid);
+
+        // Disable the account before removing its staff record.
+        await adminAuth.updateUser(uid, {
+            disabled: true
+        });
+        authUserDisabled = true;
+
+        // Remove the staff profile.
+        await staffRef.remove();
+        staffRecordRemoved = true;
+
+        // Permanently delete the Firebase Authentication account.
+        await adminAuth.deleteUser(uid);
+
+        return res.status(200).json({
+            success: true,
+            message: "Staff account permanently deleted successfully.",
+            deletedStaff: {
+                uid,
+                fullName: staffRecord.fullName || null,
+                email: staffRecord.email || null,
+                role: staffRecord.role || null
+            }
+        });
+
+    } catch (error) {
+        console.error("Delete staff error:", error);
+
+        // Restore the staff record if Auth deletion failed.
+        if (staffRecordRemoved && staffRecord) {
+            try {
+                await database.ref(`staff/${uid}`).set(staffRecord);
+            } catch (rollbackError) {
+                console.error("Staff record restoration error:", rollbackError);
+            }
+        }
+
+        // Restore the original Auth disabled state if the Auth user still exists.
+        if (authUserDisabled && authUser) {
+            try {
+                await adminAuth.updateUser(uid, {
+                    disabled: authUser.disabled
+                });
+            } catch (rollbackError) {
+                console.error("Auth account restoration error:", rollbackError);
+            }
+        }
+
+        if (error.code === "auth/user-not-found") {
+            return res.status(404).json({
+                success: false,
+                message: "Firebase Authentication account not found."
+            });
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to delete staff account. Please check the server logs."
+        });
+    }
+}
+
+
 module.exports = {
     getAllStaff,
     createStaff,
-    updateStaffStatus
+    updateStaffStatus,
+    deleteStaff
 };

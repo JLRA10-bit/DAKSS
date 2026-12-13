@@ -325,7 +325,7 @@
         <div class="header">
             <div>
                 <h2>Registered Staff</h2>
-                <p class="muted">Manage staff accounts and their access status.</p>
+                <p class="muted">Manage staff accounts and their access status. Permanent deletion cannot be undone.</p>
             </div>
         </div>
 
@@ -390,6 +390,10 @@
         apiPost,
         apiPatch
     } from "../../js/api/api-client.js";
+
+    import {
+        deleteStaffAccount
+    } from "../../js/api/staff-service.js";
 
     const vehicleForm = document.getElementById("vehicleForm");
     const vehicleTableBody = document.getElementById("vehicleTableBody");
@@ -650,7 +654,6 @@
         qrDialog.close();
     });
 
-    // Simplified QR printing handler
     document.getElementById("printQRButton").addEventListener("click", () => {
         if (!currentQRData?.dataUrl) {
             showMessage("No QR code is available to print.", "error");
@@ -951,6 +954,7 @@
             const actions = document.createElement("div");
             actions.className = "actions";
 
+            // EXISTING ACTIVATE / DEACTIVATE BUTTON
             const statusButton = document.createElement("button");
             statusButton.type = "button";
             statusButton.dataset.action = "toggle-staff";
@@ -969,6 +973,22 @@
             }
 
             actions.appendChild(statusButton);
+
+            // NEW PERMANENT DELETE BUTTON
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "danger";
+            deleteButton.textContent = "Delete";
+            deleteButton.dataset.action = "delete-staff";
+            deleteButton.dataset.uid = staff.uid || "";
+
+            if (staff.uid === currentUserUID) {
+                deleteButton.disabled = true;
+                deleteButton.title = "You cannot delete your own account.";
+            }
+
+            actions.appendChild(deleteButton);
+
             actionsCell.appendChild(actions);
             row.appendChild(actionsCell);
             staffTableBody.appendChild(row);
@@ -1024,11 +1044,17 @@
         }
     });
 
+    // ==========================================
+    // STAFF STATUS AND PERMANENT DELETION
+    // ==========================================
+
     staffTableBody.addEventListener("click", async (event) => {
-        const button = event.target.closest("button[data-action='toggle-staff']");
+        const button = event.target.closest("button[data-action]");
         if (!button || button.disabled) return;
 
+        const action = button.dataset.action;
         const uid = button.dataset.uid;
+
         const staff = staffRecords.find(record => record.uid === uid);
 
         if (!staff) {
@@ -1037,38 +1063,79 @@
         }
 
         if (uid === currentUserUID) {
-            showMessage("You cannot deactivate your own account.", "error");
+            showMessage("You cannot modify or delete your own account.", "error");
             return;
         }
 
-        const newStatus = staff.status === "active" ? "inactive" : "active";
+        // ACTIVATE / DEACTIVATE
+        if (action === "toggle-staff") {
+            const newStatus =
+                staff.status === "active" ? "inactive" : "active";
 
-        const confirmed = window.confirm(
-            `Are you sure you want to ${newStatus === "active" ? "activate" : "deactivate"} ` +
-            `${staff.fullName || staff.email}?`
-        );
-
-        if (!confirmed) return;
-
-        button.disabled = true;
-        clearMessage();
-
-        try {
-            const result = await apiPatch(
-                `/api/staff/${encodeURIComponent(uid)}/status`,
-                { status: newStatus }
+            const confirmed = window.confirm(
+                `Are you sure you want to ${newStatus === "active" ? "activate" : "deactivate"} ` +
+                `${staff.fullName || staff.email}?`
             );
 
-            showMessage(
-                result.message || `Staff account ${newStatus} successfully.`,
-                "success"
+            if (!confirmed) return;
+
+            button.disabled = true;
+            clearMessage();
+
+            try {
+                const result = await apiPatch(
+                    `/api/staff/${encodeURIComponent(uid)}/status`,
+                    { status: newStatus }
+                );
+
+                showMessage(
+                    result.message || `Staff account ${newStatus} successfully.`,
+                    "success"
+                );
+
+                await loadStaff();
+
+            } catch (error) {
+                showMessage(error.message, "error");
+                button.disabled = false;
+            }
+
+            return;
+        }
+
+        // PERMANENT DELETE
+        if (action === "delete-staff") {
+            const confirmed = window.confirm(
+                `PERMANENTLY DELETE STAFF ACCOUNT?\n\n` +
+                `Name: ${staff.fullName || "Unknown"}\n` +
+                `Email: ${staff.email || "Unknown"}\n` +
+                `Role: ${staff.role || "Unknown"}\n\n` +
+                "This action cannot be undone. The staff account will be deleted from Firebase Authentication and its staff record will be removed.\n\n" +
+                "Do you want to continue?"
             );
 
-            await loadStaff();
+            if (!confirmed) return;
 
-        } catch (error) {
-            showMessage(error.message, "error");
-            button.disabled = false;
+            button.disabled = true;
+            button.textContent = "Deleting...";
+
+            clearMessage();
+
+            try {
+                const result = await deleteStaffAccount(uid);
+
+                showMessage(
+                    result.message || "Staff account permanently deleted.",
+                    "success"
+                );
+
+                await loadStaff();
+
+            } catch (error) {
+                showMessage(error.message, "error");
+                button.disabled = false;
+                button.textContent = "Delete";
+            }
         }
     });
 
