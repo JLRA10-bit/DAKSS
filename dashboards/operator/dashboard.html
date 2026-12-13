@@ -207,6 +207,46 @@
             background: #06636d;
         }
 
+        /* QR SCANNER */
+
+        .qr-scanner-container {
+            max-width: 650px;
+            margin-top: 18px;
+        }
+
+        #qrReader {
+            width: 100%;
+            max-width: 550px;
+            margin: 15px auto;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #0f172a;
+        }
+
+        #qrReader video {
+            border-radius: 8px;
+        }
+
+        .qr-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .qr-start-button {
+            background: #087e8b;
+        }
+
+        .qr-stop-button {
+            background: #c0392b;
+        }
+
+        .qr-result {
+            word-break: break-word;
+        }
+
         @media (max-width: 750px) {
             body {
                 padding: 12px;
@@ -214,6 +254,14 @@
 
             .terminal-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .qr-controls button {
+                flex: 1;
             }
         }
     </style>
@@ -224,6 +272,7 @@
 <div class="container">
 
     <!-- DASHBOARD HEADER -->
+
     <section class="panel">
         <div class="header">
             <div>
@@ -238,7 +287,64 @@
         </div>
     </section>
 
+    <!-- QR VEHICLE SCANNER -->
+
+    <section class="panel">
+        <h2>Vehicle QR Scanner</h2>
+
+        <p class="muted">
+            Scan the assigned QR code of a registered vehicle to
+            process its arrival or departure at your assigned terminal.
+        </p>
+
+        <p class="form-note">
+            You can use your laptop webcam or smartphone camera.
+            Camera access requires permission from your browser.
+        </p>
+
+        <div class="qr-scanner-container">
+
+            <div id="qrReader"></div>
+
+            <div class="qr-controls">
+
+                <button
+                    type="button"
+                    id="startQRButton"
+                    class="qr-start-button"
+                >
+                    Start Camera
+                </button>
+
+                <button
+                    type="button"
+                    id="stopQRButton"
+                    class="qr-stop-button"
+                    disabled
+                >
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <div
+                id="qrMessage"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+            >
+                Camera is not running. Select Start Camera to begin.
+            </div>
+
+            <p id="qrLastResult" class="muted qr-result">
+                No QR code scanned yet.
+            </p>
+
+        </div>
+    </section>
+
     <!-- MANUAL DISPATCH -->
+
     <section class="panel">
         <h2>Manual Vehicle Dispatch</h2>
 
@@ -312,6 +418,7 @@
     </section>
 
     <!-- REFRESH CONTROLS -->
+
     <section class="panel">
         <div class="header">
             <div>
@@ -333,6 +440,7 @@
     </section>
 
     <!-- QUEUE MONITORING -->
+
     <section class="panel">
         <h2>Terminal Queues</h2>
 
@@ -401,6 +509,7 @@
     </section>
 
     <!-- INCOMING VEHICLES -->
+
     <section class="panel">
         <h2>Incoming Vehicles</h2>
 
@@ -462,6 +571,7 @@
     </section>
 
     <!-- SEAT STATUS FEEDBACK -->
+
     <section class="panel">
         <h2>Seat Status Update</h2>
 
@@ -478,7 +588,12 @@
 </div>
 
 <!-- Shared API configuration -->
+
 <script src="../../js/api/api-config.js"></script>
+
+<!-- QR SCANNER LIBRARY -->
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 <script type="module">
 
@@ -501,6 +616,10 @@
     import {
         updateOperatorSeatStatus
     } from "../../js/api/operator-vehicle-service.js";
+
+    import {
+        processVehicleQRScan
+    } from "../../js/api/qr-scan-service.js";
 
     // ==========================================
     // AUTHENTICATION
@@ -527,6 +646,7 @@
         async () => {
 
             try {
+                await stopQRScanner();
                 await logoutUser();
                 window.location.replace("../../login.html");
 
@@ -586,6 +706,201 @@
 
         return date.toLocaleString();
     }
+
+    // ==========================================
+    // QR SCANNER
+    // ==========================================
+
+    let qrScanner = null;
+    let qrScannerRunning = false;
+    let qrProcessing = false;
+
+    const startQRButton =
+        document.getElementById("startQRButton");
+
+    const stopQRButton =
+        document.getElementById("stopQRButton");
+
+    function showQRMessage(message, type = "") {
+
+        const box = document.getElementById("qrMessage");
+
+        box.textContent = message;
+        box.className = "status-message";
+
+        if (type === "error") {
+            box.classList.add("error");
+        }
+
+        if (type === "success") {
+            box.classList.add("success");
+        }
+    }
+
+    async function startQRScanner() {
+
+        if (qrScannerRunning) {
+            return;
+        }
+
+        if (!window.Html5Qrcode) {
+
+            showQRMessage(
+                "QR scanner library could not be loaded. Check your internet connection and refresh the page.",
+                "error"
+            );
+
+            return;
+        }
+
+        startQRButton.disabled = true;
+
+        showQRMessage(
+            "Starting camera. Please allow camera access when your browser asks."
+        );
+
+        try {
+
+            qrScanner = new Html5Qrcode("qrReader");
+
+            await qrScanner.start(
+                { facingMode: "environment" },
+                {
+                    fps: 10,
+                    qrbox: {
+                        width: 250,
+                        height: 250
+                    },
+                    aspectRatio: 1
+                },
+                handleQRDetection,
+                () => {
+                    // Ignore ordinary frame-by-frame detection failures.
+                }
+            );
+
+            qrScannerRunning = true;
+
+            startQRButton.disabled = true;
+            stopQRButton.disabled = false;
+
+            showQRMessage(
+                "Camera is active. Point it toward a DAKSS vehicle QR code."
+            );
+
+        } catch (error) {
+
+            console.error("QR camera start error:", error);
+
+            qrScanner = null;
+            qrScannerRunning = false;
+
+            startQRButton.disabled = false;
+            stopQRButton.disabled = true;
+
+            showQRMessage(
+                error.message ||
+                "Unable to start the camera. Check camera permission and HTTPS requirements.",
+                "error"
+            );
+        }
+    }
+
+    async function stopQRScanner() {
+
+        if (!qrScanner) {
+
+            qrScannerRunning = false;
+
+            startQRButton.disabled = false;
+            stopQRButton.disabled = true;
+
+            return;
+        }
+
+        try {
+
+            if (qrScannerRunning) {
+                await qrScanner.stop();
+            }
+
+            await qrScanner.clear();
+
+        } catch (error) {
+
+            console.error("QR camera stop error:", error);
+
+        } finally {
+
+            qrScanner = null;
+            qrScannerRunning = false;
+
+            startQRButton.disabled = false;
+            stopQRButton.disabled = true;
+        }
+    }
+
+    async function handleQRDetection(decodedText) {
+
+        if (qrProcessing) {
+            return;
+        }
+
+        qrProcessing = true;
+
+        showQRMessage(
+            "QR code detected. Sending scan to DAKSS backend..."
+        );
+
+        document.getElementById("qrLastResult").textContent =
+            "Detected payload: " + decodedText;
+
+        try {
+
+            const result = await processVehicleQRScan(decodedText);
+
+            showQRMessage(
+                result.message ||
+                "QR scan processed successfully.",
+                "success"
+            );
+
+            document.getElementById("qrLastResult").textContent =
+                result.event
+                    ? `Vehicle: ${result.event.plate} | Event: ${result.event.type} | Method: QR`
+                    : "QR scan completed successfully.";
+
+            await loadMonitoringData();
+
+        } catch (error) {
+
+            console.error("QR processing error:", error);
+
+            showQRMessage(
+                error.message || "QR scan could not be processed.",
+                "error"
+            );
+
+        } finally {
+
+            // Small delay prevents the same visible QR code
+            // from being submitted repeatedly on consecutive frames.
+
+            setTimeout(() => {
+                qrProcessing = false;
+            }, 1500);
+        }
+    }
+
+    startQRButton.addEventListener(
+        "click",
+        startQRScanner
+    );
+
+    stopQRButton.addEventListener(
+        "click",
+        stopQRScanner
+    );
 
     // ==========================================
     // SEAT STATUS MESSAGE

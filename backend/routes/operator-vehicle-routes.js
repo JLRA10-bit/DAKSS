@@ -8,6 +8,10 @@ const {
     updateOperatorSeatStatus
 } = require("../controllers/operator-vehicle-controller");
 
+const {
+    processQRRequest
+} = require("../controllers/rfid-processing-controller");
+
 const router = express.Router();
 
 // ==========================================
@@ -22,5 +26,11 @@ router.use(authorizeRole("Admin", "Operator"));
 // ==========================================
 
 router.patch("/seat-status", updateOperatorSeatStatus);
+
+// ==========================================
+// PROCESS VEHICLE QR SCAN
+// ==========================================
+
+router.post("/qr-scan", processQRRequest);
 
 module.exports = router;

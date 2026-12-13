@@ -4,6 +4,7 @@ const { database } = require("../config/firebase-admin");
 const VALID_TERMINALS = ["terminalA", "terminalB"];
 const DEFAULT_DUPLICATE_TAP_SECONDS = 5;
 const DEFAULT_SEAT_STATUS = "many";
+const QR_PREFIX = "DAKSS:VEHICLE:";
 
 // ==========================================
 // DATABASE OBJECT HELPERS
@@ -57,7 +58,6 @@ function validateRFIDUID(uid) {
 // ==========================================
 
 function getRejectionMessage(data, uid, terminalId) {
-
     if (!isValidObject(data) || !isValidObject(data.vehicles)) {
         return "Database vehicle records are unavailable.";
     }
@@ -94,7 +94,7 @@ function getRejectionMessage(data, uid, terminalId) {
         lastTap > 0 &&
         now - lastTap < duplicateSeconds * 1000
     ) {
-        return "Duplicate RFID scan. Please wait before scanning again.";
+        return "Duplicate scan. Please wait before scanning again.";
     }
 
     const direction =
@@ -103,7 +103,6 @@ function getRejectionMessage(data, uid, terminalId) {
             : "terminalB_to_terminalA";
 
     if (vehicle.status === "at_terminal") {
-
         if (vehicle.currentTerminalId !== terminalId) {
             return "Vehicle is not currently at this terminal.";
         }
@@ -123,7 +122,6 @@ function getRejectionMessage(data, uid, terminalId) {
     }
 
     if (vehicle.status === "in_transit") {
-
         if (vehicle.destinationTerminalId !== terminalId) {
             return "Vehicle has not arrived at this terminal yet.";
         }
@@ -155,12 +153,18 @@ function getRejectionMessage(data, uid, terminalId) {
 }
 
 // ==========================================
-// PROCESS RFID SCAN USING FIREBASE TRANSACTION
+// SHARED RFID / QR TRANSACTION PROCESSOR
 // ==========================================
 
-async function processRFIDScanInternal(uid, terminalId) {
+async function processVehicleScanInternal(
+    uid,
+    terminalId,
+    options = {}
+) {
+    const method = options.method || "rfid";
+    const recordedBy = options.recordedBy || "SYSTEM";
 
-    // 1. Validate and normalize RFID UID.
+    // 1. Validate and normalize vehicle UID.
 
     const uidValidation = validateRFIDUID(uid);
 
@@ -196,7 +200,7 @@ async function processRFIDScanInternal(uid, terminalId) {
 
     // 4. Read existing database before starting transaction.
 
-    console.log("Reading Firebase database before transaction...");
+    console.log(`Reading Firebase database before ${method} transaction...`);
 
     const initialSnapshot = await database.ref().once("value");
     const initialData = initialSnapshot.val();
@@ -239,14 +243,14 @@ async function processRFIDScanInternal(uid, terminalId) {
     // 6. TRANSACTION ON THE DATABASE ROOT
     // ==========================================
 
-    console.log("Starting RFID database transaction...");
-    console.log("RFID UID:", uid);
+    console.log(`Starting ${method} database transaction...`);
+    console.log("Vehicle UID:", uid);
     console.log("Terminal:", terminalId);
     console.log("Destination:", otherTerminal);
+    console.log("Method:", method);
 
     const transaction = await database.ref().transaction(
         (currentData) => {
-
             if (currentData === null) {
                 console.log(
                     "TRANSACTION INITIAL VALUE IS NULL. USING PRE-READ DATABASE DATA."
@@ -289,7 +293,7 @@ async function processRFIDScanInternal(uid, terminalId) {
 
             const now = Date.now();
 
-            // Check duplicate RFID scan window.
+            // Check duplicate scan window.
 
             const configuredDuplicateSeconds = Number(
                 data.settings?.duplicateTapSeconds
@@ -340,7 +344,6 @@ async function processRFIDScanInternal(uid, terminalId) {
             // ==========================================
 
             if (vehicle.status === "at_terminal") {
-
                 if (vehicle.currentTerminalId !== terminalId) {
                     return;
                 }
@@ -395,7 +398,6 @@ async function processRFIDScanInternal(uid, terminalId) {
             // ==========================================
 
             } else if (vehicle.status === "in_transit") {
-
                 if (vehicle.destinationTerminalId !== terminalId) {
                     return;
                 }
@@ -474,7 +476,7 @@ async function processRFIDScanInternal(uid, terminalId) {
             }
 
             // ==========================================
-            // 10. UPDATE LAST RFID TAP
+            // 10. UPDATE LAST SCAN
             // ==========================================
 
             vehicle.lastTap = now;
@@ -513,8 +515,8 @@ async function processRFIDScanInternal(uid, terminalId) {
                 terminalId,
                 type: eventType,
                 timestamp: now,
-                method: "rfid",
-                recordedBy: "SYSTEM"
+                method,
+                recordedBy
             };
 
             // Commit all related database changes together.
@@ -532,7 +534,6 @@ async function processRFIDScanInternal(uid, terminalId) {
     console.log("TRANSACTION COMMITTED:", transaction.committed);
 
     if (!transaction.committed) {
-
         // Read latest database state to determine rejection reason.
 
         const latestSnapshot = await database.ref().once("value");
@@ -548,7 +549,7 @@ async function processRFIDScanInternal(uid, terminalId) {
             success: false,
             message:
                 rejectionMessage ||
-                "RFID processing could not be completed. Please try scanning again."
+                `${method.toUpperCase()} processing could not be completed. Please try scanning again.`
         };
     }
 
@@ -562,7 +563,7 @@ async function processRFIDScanInternal(uid, terminalId) {
 
     if (!committedVehicle) {
         throw new Error(
-            "RFID transaction committed, but the vehicle record could not be retrieved."
+            "Scan transaction committed, but the vehicle record could not be retrieved."
         );
     }
 
@@ -575,7 +576,7 @@ async function processRFIDScanInternal(uid, terminalId) {
 
     if (!eventType) {
         throw new Error(
-            "RFID transaction committed with an unexpected vehicle status."
+            "Scan transaction committed with an unexpected vehicle status."
         );
     }
 
@@ -583,7 +584,8 @@ async function processRFIDScanInternal(uid, terminalId) {
         type: eventType,
         uid,
         terminalId,
-        plate: committedVehicle.plate
+        plate: committedVehicle.plate,
+        method
     };
 
     return {
@@ -598,17 +600,156 @@ async function processRFIDScanInternal(uid, terminalId) {
 // ==========================================
 
 async function processRFIDScan(uid, terminalId) {
-    return processRFIDScanInternal(uid, terminalId);
+    return processVehicleScanInternal(uid, terminalId, {
+        method: "rfid",
+        recordedBy: "SYSTEM"
+    });
 }
 
 // ==========================================
-// EXPRESS API CONTROLLER
+// QR SCAN PROCESSING
+// ==========================================
+
+async function processQRScan(qrCodeValue, staffUID) {
+    // 1. Validate QR payload.
+
+    if (
+        typeof qrCodeValue !== "string" ||
+        !qrCodeValue.trim()
+    ) {
+        return {
+            success: false,
+            message: "QR code value is required."
+        };
+    }
+
+    const normalizedQRValue = qrCodeValue.trim();
+
+    if (!normalizedQRValue.startsWith(QR_PREFIX)) {
+        return {
+            success: false,
+            message: "Invalid DAKSS vehicle QR code."
+        };
+    }
+
+    const qrCodeId = normalizedQRValue.slice(QR_PREFIX.length);
+
+    if (
+        !qrCodeId ||
+        qrCodeId.length > 128 ||
+        /[.#$\/\[\]]/.test(qrCodeId)
+    ) {
+        return {
+            success: false,
+            message: "Invalid vehicle QR code ID."
+        };
+    }
+
+    // 2. Validate authenticated staff identity.
+
+    if (typeof staffUID !== "string" || !staffUID.trim()) {
+        return {
+            success: false,
+            message: "Authenticated staff account is required."
+        };
+    }
+
+    // 3. Read the staff record from Firebase.
+
+    const staffSnapshot = await database
+        .ref(`staff/${staffUID}`)
+        .once("value");
+
+    const staff = staffSnapshot.val();
+
+    if (!isValidObject(staff)) {
+        return {
+            success: false,
+            message: "Staff record was not found."
+        };
+    }
+
+    if (staff.status !== "active") {
+        return {
+            success: false,
+            message: "Your staff account is inactive."
+        };
+    }
+
+    if (!["Admin", "Operator"].includes(staff.role)) {
+        return {
+            success: false,
+            message: "Only Admins and Operators can process QR scans."
+        };
+    }
+
+    // 4. Use the terminal assigned in Firebase.
+    // Never accept a terminal ID from the browser.
+
+    const terminalId = staff.terminalId;
+
+    if (!VALID_TERMINALS.includes(terminalId)) {
+        return {
+            success: false,
+            message: "Your staff account does not have a valid assigned terminal."
+        };
+    }
+
+    // 5. Find the existing vehicle using its QR code ID.
+
+    const vehiclesSnapshot = await database
+        .ref("vehicles")
+        .once("value");
+
+    const vehicles = vehiclesSnapshot.val();
+
+    if (!isValidObject(vehicles)) {
+        return {
+            success: false,
+            message: "Vehicle records are unavailable."
+        };
+    }
+
+    const matchingVehicles = Object.entries(vehicles).filter(
+        ([uid, vehicle]) =>
+            isValidObject(vehicle) &&
+            vehicle.qrCodeId === qrCodeId
+    );
+
+    if (matchingVehicles.length === 0) {
+        return {
+            success: false,
+            message: "This QR code is not assigned to a registered vehicle."
+        };
+    }
+
+    if (matchingVehicles.length > 1) {
+        return {
+            success: false,
+            message: "This QR code is assigned to multiple vehicles. Please contact the Administrator."
+        };
+    }
+
+    const [vehicleUID] = matchingVehicles[0];
+
+    // 6. Process through the same transaction as RFID.
+
+    return processVehicleScanInternal(
+        vehicleUID,
+        terminalId,
+        {
+            method: "qr",
+            recordedBy: staffUID
+        }
+    );
+}
+
+// ==========================================
+// RFID EXPRESS API CONTROLLER
 // ==========================================
 
 async function processRFIDRequest(req, res) {
-
     try {
-
         const { uid, terminalId } = req.body;
 
         const result = await processRFIDScan(uid, terminalId);
@@ -620,14 +761,43 @@ async function processRFIDRequest(req, res) {
         return res.status(200).json(result);
 
     } catch (error) {
-
         console.error("RFID processing error:", error);
 
         return res.status(500).json({
             success: false,
             message: "An error occurred while processing the RFID scan."
         });
+    }
+}
 
+// ==========================================
+// QR EXPRESS API CONTROLLER
+// ==========================================
+
+async function processQRRequest(req, res) {
+    try {
+        const { qrCodeValue } = req.body;
+
+        const staffUID = req.user?.uid;
+
+        const result = await processQRScan(
+            qrCodeValue,
+            staffUID
+        );
+
+        if (!result.success) {
+            return res.status(400).json(result);
+        }
+
+        return res.status(200).json(result);
+
+    } catch (error) {
+        console.error("QR processing error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "An error occurred while processing the QR scan."
+        });
     }
 }
 
@@ -637,5 +807,7 @@ async function processRFIDRequest(req, res) {
 
 module.exports = {
     processRFIDScan,
-    processRFIDRequest
+    processRFIDRequest,
+    processQRScan,
+    processQRRequest
 };

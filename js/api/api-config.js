@@ -9,7 +9,7 @@
 const BACKEND_MODE = "online";
 
 const BACKEND_URLS = {
-    online: "https://dakss.onrender.com",
+    online: "https://dakss-1.onrender.com",
     local: "http://localhost:3000"
 };
 
