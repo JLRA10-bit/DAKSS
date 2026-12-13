@@ -6,6 +6,7 @@ const adminAuth = getAuth(firebaseAdminApp);
 
 const ALLOWED_ROLES = ["Admin", "Operator", "Driver"];
 const ALLOWED_STATUSES = ["active", "inactive"];
+const ALLOWED_TERMINALS = ["terminalA", "terminalB"];
 
 // GET ALL STAFF MEMBERS (ADMIN ONLY)
 async function getAllStaff(req, res) {
@@ -19,7 +20,8 @@ async function getAllStaff(req, res) {
             email: staff.email || null,
             fullName: staff.fullName || null,
             role: staff.role || null,
-            status: staff.status || null
+            status: staff.status || null,
+            terminalId: staff.terminalId || null
         }));
 
         staffMembers.sort((a, b) =>
@@ -49,7 +51,13 @@ async function createStaff(req, res) {
     let createdUser = null;
 
     try {
-        const { fullName, email, password, role } = req.body;
+        const {
+            fullName,
+            email,
+            password,
+            role,
+            terminalId
+        } = req.body;
 
         if (
             typeof fullName !== "string" ||
@@ -104,6 +112,21 @@ async function createStaff(req, res) {
             });
         }
 
+        // Operators must be assigned to exactly one valid terminal.
+        if (
+            role === "Operator" &&
+            !ALLOWED_TERMINALS.includes(terminalId)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Operators must be assigned to Terminal A or Terminal B."
+            });
+        }
+
+        // Drivers and Admins do not receive terminal assignments.
+        const assignedTerminalId =
+            role === "Operator" ? terminalId : null;
+
         // Create Firebase Authentication account
         createdUser = await adminAuth.createUser({
             email: cleanEmail,
@@ -118,7 +141,8 @@ async function createStaff(req, res) {
             email: cleanEmail,
             fullName: cleanFullName,
             role,
-            status: "active"
+            status: "active",
+            terminalId: assignedTerminalId
         };
 
         await database.ref(`staff/${createdUser.uid}`).set(staffRecord);
@@ -248,7 +272,8 @@ async function updateStaffStatus(req, res) {
                 fullName: staff.fullName || null,
                 email: staff.email || null,
                 role: staff.role || null,
-                status
+                status,
+                terminalId: staff.terminalId || null
             }
         });
 
