@@ -7,18 +7,29 @@
 
     <title>DAKSS | Operator Dashboard</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: "General Sans", sans-serif;
+            font-size: 16px;
             background: #eef2f7;
             margin: 0;
             padding: 25px;
             color: #263445;
             visibility: hidden;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
         }
 
         .container {
@@ -42,9 +53,51 @@
             gap: 15px;
         }
 
+        .dashboard-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 20px;
+            padding: 10px;
+            border: 1px solid #d9e4ec;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 3px 14px rgba(16, 42, 67, .07);
+        }
+
+        .dashboard-menu a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 38px;
+            padding: 8px 13px;
+            border-radius: 9px;
+            color: #176b87;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .dashboard-menu a:hover,
+        .dashboard-menu a:focus-visible {
+            outline: 2px solid #176b87;
+            outline-offset: 2px;
+            background: #dff3f7;
+        }
+
+        @media (max-width: 520px) {
+            .dashboard-menu { gap: 5px; padding: 8px; }
+            .dashboard-menu a { min-height: 36px; padding: 7px 9px; font-size: 13px; }
+        }
+
         h1, h2, h3 {
             color: #17365d;
+            font-family: "Manrope", sans-serif;
         }
+
+        h1 { font-size: clamp(28px, 3vw, 34px); }
+        h2 { font-size: 25px; }
+        h3 { font-size: 19px; }
 
         button {
             padding: 11px 17px;
@@ -92,7 +145,7 @@
             padding: 12px 10px;
             border-bottom: 1px solid #e2e8f0;
             text-align: left;
-            font-size: 13px;
+            font-size: 14px;
         }
 
         th {
@@ -102,7 +155,7 @@
 
         .muted {
             color: #64748b;
-            font-size: 13px;
+            font-size: 14px;
         }
 
         .status-message {
@@ -175,7 +228,7 @@
 
         .form-note {
             color: #64748b;
-            font-size: 12px;
+            font-size: 13px;
             margin-top: 6px;
         }
 
@@ -273,7 +326,7 @@
 
     <!-- DASHBOARD HEADER -->
 
-    <section class="panel">
+    <section class="panel" id="operator-top">
         <div class="header">
             <div>
                 <h1>DAKSS Operator Dashboard</h1>
@@ -287,9 +340,19 @@
         </div>
     </section>
 
+    <nav class="dashboard-menu" aria-label="Operator dashboard sections">
+        <a href="#operator-top">Overview</a>
+        <a href="#operator-scanner">QR Scanner</a>
+        <a href="#manual-dispatch">Manual Dispatch</a>
+        <a href="#terminal-monitoring">Monitoring</a>
+        <a href="#terminal-queues">Queues</a>
+        <a href="#incoming-vehicles">Incoming</a>
+        <a href="#seat-status">Seat Status</a>
+    </nav>
+
     <!-- QR VEHICLE SCANNER -->
 
-    <section class="panel">
+    <section class="panel" id="operator-scanner">
         <h2>Vehicle QR Scanner</h2>
 
         <p class="muted">
@@ -345,7 +408,7 @@
 
     <!-- MANUAL DISPATCH -->
 
-    <section class="panel">
+    <section class="panel" id="manual-dispatch">
         <h2>Manual Vehicle Dispatch</h2>
 
         <p class="muted">
@@ -419,7 +482,7 @@
 
     <!-- REFRESH CONTROLS -->
 
-    <section class="panel">
+    <section class="panel" id="terminal-monitoring">
         <div class="header">
             <div>
                 <h2>Terminal Monitoring</h2>
@@ -441,7 +504,7 @@
 
     <!-- QUEUE MONITORING -->
 
-    <section class="panel">
+    <section class="panel" id="terminal-queues">
         <h2>Terminal Queues</h2>
 
         <p class="muted">
@@ -510,7 +573,7 @@
 
     <!-- INCOMING VEHICLES -->
 
-    <section class="panel">
+    <section class="panel" id="incoming-vehicles">
         <h2>Incoming Vehicles</h2>
 
         <div class="terminal-grid">
@@ -572,7 +635,7 @@
 
     <!-- SEAT STATUS FEEDBACK -->
 
-    <section class="panel">
+    <section class="panel" id="seat-status">
         <h2>Seat Status Update</h2>
 
         <div

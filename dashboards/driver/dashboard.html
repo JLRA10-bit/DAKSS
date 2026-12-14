@@ -7,18 +7,29 @@
 
     <title>DAKSS | Driver Dashboard</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: "General Sans", sans-serif;
+            font-size: 16px;
             background: #eef2f7;
             margin: 0;
             padding: 30px;
             visibility: hidden;
             color: #263445;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
         }
 
         .dashboard {
@@ -44,22 +55,30 @@
             flex-wrap: wrap;
         }
 
+        h1, h2, h3 {
+            font-family: "Manrope", sans-serif;
+        }
+
         h1 {
+            font-size: clamp(28px, 3vw, 34px);
             color: #17365d;
             margin: 0 0 10px;
         }
 
         h2 {
+            font-size: 25px;
             color: #17365d;
             margin-top: 0;
         }
 
         h3 {
+            font-size: 19px;
             color: #17365d;
         }
 
         .muted {
             color: #64748b;
+            font-size: 14px;
         }
 
         button {
@@ -95,6 +114,43 @@
             background: #8f1d15;
         }
 
+        .dashboard-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 20px;
+            padding: 10px;
+            border: 1px solid #d9e4ec;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 3px 14px rgba(16, 42, 67, .07);
+        }
+
+        .dashboard-menu a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 38px;
+            padding: 8px 13px;
+            border-radius: 9px;
+            color: #176b87;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .dashboard-menu a:hover,
+        .dashboard-menu a:focus-visible {
+            outline: 2px solid #176b87;
+            outline-offset: 2px;
+            background: #dff3f7;
+        }
+
+        @media (max-width: 520px) {
+            .dashboard-menu { gap: 5px; padding: 8px; }
+            .dashboard-menu a { min-height: 36px; padding: 7px 9px; font-size: 13px; }
+        }
+
         .vehicle-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -112,6 +168,7 @@
 
         .info-row {
             padding: 10px 0;
+            font-size: 16px;
             border-bottom: 1px solid #e5e7eb;
         }
 
@@ -210,7 +267,7 @@
 
 <div class="dashboard">
 
-    <header class="header">
+    <header class="header" id="driver-top">
         <div>
             <h1>DAKSS Driver Dashboard</h1>
             <p class="muted">Welcome, Driver!</p>
@@ -223,7 +280,12 @@
         </div>
     </header>
 
-    <section class="section">
+    <nav class="dashboard-menu" aria-label="Driver dashboard sections">
+        <a href="#driver-top">Dashboard</a>
+        <a href="#assigned-vehicles">My Assigned Vehicles</a>
+    </nav>
+
+    <section class="section" id="assigned-vehicles">
         <h2>My Assigned Vehicles</h2>
 
         <p class="muted">
