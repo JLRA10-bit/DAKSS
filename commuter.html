@@ -2258,6 +2258,10 @@
 
     });
 
+    if (new URLSearchParams(window.location.search).get("view") === "community") {
+        openView("community");
+    }
+
     /* MOBILE SIDEBAR */
 
     const menuToggle = document.getElementById("menuToggle");
