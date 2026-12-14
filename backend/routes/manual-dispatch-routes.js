@@ -13,8 +13,8 @@ const router = express.Router();
 // Require an authenticated staff account.
 router.use(verifyStaff);
 
-// Only Admin and Operator can manually dispatch vehicles.
-router.use(authorizeRole("Admin", "Operator"));
+// Manual dispatch is restricted to Admin accounts only.
+router.use(authorizeRole("Admin"));
 
 // POST /api/manual-dispatch
 router.post("/", manualDispatch);
