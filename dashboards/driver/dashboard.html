@@ -1,210 +1,176 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102A43">
-
     <title>DAKSS | Driver Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 
     <style>
         :root {
             --navy: #102A43;
-            --navy-light: #183F5B;
             --teal: #176B87;
-            --teal-dark: #12566D;
             --cyan: #DFF3F7;
             --background: #F4F8FA;
-            --surface: #FFFFFF;
+            --white: #FFFFFF;
             --text: #243B53;
-            --muted: #8293A3;
-            --border: #E1EAF0;
-            --green: #23865B;
-            --green-bg: #E5F5EC;
-            --red: #D64545;
-            --red-bg: #FCEAEA;
-            --blue-bg: #E8F3F8;
-            --amber: #B7791F;
-            --amber-bg: #FFF4D9;
-            --shadow: 0 8px 25px rgba(16, 42, 67, 0.055);
+            --muted: #627D98;
+            --border: #D9E4EC;
+            --green: #15803D;
+            --green-bg: #DCFCE7;
+            --red: #B42318;
+            --red-bg: #FEE4E2;
+            --amber: #A16207;
+            --amber-bg: #FEF3C7;
+            --shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; }
 
         body {
-            font-family: Arial, sans-serif;
-            font-size: 16px;
-            background: #eef2f7;
             margin: 0;
-            padding: 30px;
-            visibility: hidden;
-            color: #263445;
-        }
-
-        button, input, select, textarea {
-            font: inherit;
-        }
-
-        .dashboard {
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        .header,
-        .section,
-        .vehicle-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        h1, h2, h3 {
+            padding: 28px;
+            background: var(--background);
+            color: var(--text);
             font-family: Arial, sans-serif;
+            visibility: hidden;
         }
 
-        h1 {
-            font-size: clamp(28px, 3vw, 34px);
-            color: #17365d;
-            margin: 0 0 10px;
-        }
-
-        h2 {
-            font-size: 25px;
-            color: #17365d;
-            margin-top: 0;
-        }
-
-        h3 {
-            font-size: 19px;
-            color: #17365d;
-        }
-
-        .muted {
-            color: #64748b;
-            font-size: 14px;
-        }
+        button, input, select { font: inherit; }
 
         button {
-            font-family: inherit;
-        }
-
-        /* HEADER */
-
-        .topbar {
-            background: var(--navy);
-            color: white;
-            padding: 17px 5%;
-        }
-
-        .topbar-inner {
-            max-width: 1350px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-        }
-
-        .brand-icon {
-            width: 45px;
-            height: 45px;
-            display: grid;
-            place-items: center;
-            border-radius: 13px;
-            background: var(--teal);
-            font-size: 23px;
-        }
-
-        .brand h1 {
-            font-family: Arial, sans-serif;
-            font-size: 21px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            line-height: 1.2;
-        }
-
-        .brand p {
-            color: #B8D4DF;
-            font-size: 10px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 17px;
-            border: none;
-            border-radius: 9px;
-            background: var(--teal);
-            color: white;
-            font-size: 12px;
-            font-weight: 800;
             cursor: pointer;
+            border: none;
             transition: 0.2s ease;
         }
 
-        .button:hover {
-            background: var(--teal-dark);
-            transform: translateY(-1px);
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .container { max-width: 1380px; margin: auto; }
+
+        /* ---------- Typography ---------- */
+        h1, h2, h3, h4 {
+            font-family: Arial, sans-serif;
+            color: var(--navy);
+            margin-top: 0;
         }
 
-        .button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
+        h1 { font-size: clamp(27px, 4vw, 36px); font-weight: 800; margin-bottom: 7px; }
+        h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+        h3 { font-size: 17px; font-weight: 800; }
+        p  { line-height: 1.6; }
+
+        .muted { color: var(--muted); font-size: 14px; margin-top: 5px; }
+
+        /* ---------- Panels ---------- */
+        .panel {
+            padding: 27px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,.86);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(241,248,251,.76));
+            box-shadow: 0 14px 36px rgba(16,42,67,.09), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(14px) saturate(145%);
+            -webkit-backdrop-filter: blur(14px) saturate(145%);
         }
 
-        .logout-button {
-            background: #B83B3B;
+        /* ==========================================
+           HERO (matches the Operator and Admin dashboards)
+           ========================================== */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 32px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 20px;
+            color: white;
+            background: linear-gradient(120deg, rgba(16,42,67,.96), rgba(23,107,135,.9));
+            box-shadow: 0 18px 42px rgba(16,42,67,.17), inset 0 1px 0 rgba(255,255,255,.24);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
         }
 
-        .logout-button:hover {
-            background: #922D2D;
+        .hero h1,
+        .hero h2,
+        .hero p { color: white; }
+
+        .hero p { opacity: .88; margin-bottom: 0; }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
         }
 
+        /* Brand fonts, same as the Operator hero */
+        .hero h1 { font-family: "Orbitron", Arial, sans-serif; }
+
+        .eyebrow {
+            display: inline-block;
+            color: #BDECF3;
+            font-family: "Audiowide", Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        /* Floating logo card: normal flex item, not absolutely positioned */
+        .hero-decoration.dakss-brand-art {
+            position: relative;
+            flex: 0 1 auto;
+            width: min(34vw, 360px);
+            height: 230px;
+            overflow: hidden;
+            border: 1px solid rgba(180,237,248,.58);
+            border-radius: 15px;
+            box-shadow: 0 0 8px rgba(111,207,231,.34), 0 0 18px rgba(48,143,204,.16);
+            filter: drop-shadow(0 0 12px rgba(104,206,235,.25));
+            animation: dakss-logo-float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-decoration.dakss-brand-art img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        @keyframes dakss-logo-float {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-9px); }
+        }
+
+        /* ---------- Navigation menu ---------- */
         .dashboard-menu {
+            position: sticky;
+            top: 10px;
+            z-index: 20;
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 8px;
             margin: 0 0 20px;
             padding: 10px;
-            border: 1px solid #d9e4ec;
+            border: 1px solid rgba(255,255,255,.82);
             border-radius: 14px;
-            background: #fff;
-            box-shadow: 0 3px 14px rgba(16, 42, 67, .07);
+            background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(232,246,250,.72));
+            box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
         }
 
         .dashboard-menu a {
@@ -212,46 +178,142 @@
             align-items: center;
             min-height: 38px;
             padding: 8px 13px;
+            border: 1px solid transparent;
             border-radius: 9px;
-            color: #176b87;
+            color: var(--teal);
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
+            transition: .2s ease;
         }
 
         .dashboard-menu a:hover,
         .dashboard-menu a:focus-visible {
-            outline: 2px solid #176b87;
+            outline: 2px solid var(--teal);
             outline-offset: 2px;
-            background: #dff3f7;
+            border-color: rgba(255,255,255,.9);
+            background: rgba(255,255,255,.8);
+            box-shadow: 0 5px 14px rgba(16,42,67,.1), inset 0 1px 0 #fff;
         }
 
-        @media (max-width: 520px) {
-            .dashboard-menu { gap: 5px; padding: 8px; }
-            .dashboard-menu a { min-height: 36px; padding: 7px 9px; font-size: 13px; }
+        /* ---------- Layout helpers ---------- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading p { margin: 0; color: var(--muted); }
+
+        .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+
+        /* ---------- Buttons ---------- */
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            min-height: 41px;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .teal { background: var(--teal); color: white; }
+        .teal:hover { background: #12566D; }
+        .danger { background: var(--red-bg); color: var(--red); }
+        .danger:hover { background: #FECACA; }
+
+        /* ---------- Messages ---------- */
+        .message {
+            display: none;
+            padding: 14px 17px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .message.success { display: block; background: var(--green-bg); color: var(--green); }
+        .message.error   { display: block; background: var(--red-bg);   color: var(--red); }
+
+        .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 0 20px; }
+
+        [hidden] { display: none !important; }
+
+        /* ==========================================
+           DRIVER-SPECIFIC COMPONENTS
+           ========================================== */
+        .account-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .account-info { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+        .account-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--cyan);
+            color: var(--teal);
+            font-size: 21px;
+        }
+
+        .account-info strong { display: block; color: var(--navy); font-size: 16px; margin-bottom: 4px; }
+        .account-info p { margin: 0; overflow-wrap: anywhere; }
+
+        .account-role {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: var(--green-bg);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
         }
 
         .vehicle-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 17px;
         }
 
         .vehicle-card {
             min-width: 0;
             padding: 21px;
-            background: white;
             border: 1px solid var(--border);
-            border-top: 4px solid var(--teal);
             border-radius: 14px;
+            background: rgba(255,255,255,.82);
             box-shadow: var(--shadow);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
 
         .vehicle-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(16,42,67,0.09);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(16,42,67,.10);
         }
 
         .vehicle-top {
@@ -263,19 +325,18 @@
         }
 
         .vehicle-icon {
-            width: 42px;
-            height: 42px;
             display: grid;
             place-items: center;
+            width: 42px;
+            height: 42px;
             border-radius: 11px;
             background: var(--cyan);
             font-size: 21px;
         }
 
         .vehicle-card h3 {
-            margin-top: 12px;
+            margin: 12px 0 0;
             color: var(--navy);
-            font-family: Arial, sans-serif;
             font-size: 18px;
             font-weight: 800;
             overflow-wrap: anywhere;
@@ -284,339 +345,166 @@
         .status {
             display: inline-flex;
             align-items: center;
-            padding: 6px 10px;
+            padding: 7px 11px;
             border-radius: 20px;
-            background: #E2E8F0;
-            color: #334155;
-            font-size: 10px;
+            background: #E9F0F5;
+            color: var(--navy);
+            font-size: 11px;
             font-weight: 800;
             text-align: center;
         }
 
-        .status-active {
-            background: var(--green-bg);
-            color: var(--green);
-        }
+        .status-active   { background: var(--green-bg); color: var(--green); }
+        .status-transit  { background: #E8F3F8; color: #1D4ED8; }
+        .status-inactive { background: var(--red-bg); color: var(--red); }
 
-        .status-transit {
-            background: var(--blue-bg);
-            color: #1D4ED8;
-        }
-
-        .status-inactive {
-            background: var(--red-bg);
-            color: #991B1B;
-        }
-
-        .info-list {
-            border-top: 1px solid var(--border);
-        }
+        .info-list { border-top: 1px solid var(--border); }
 
         .info-row {
-            padding: 10px 0;
-            font-size: 16px;
-            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #E8EFF4;
         }
 
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-label {
-            color: var(--muted);
-            font-size: 11px;
-        }
+        .info-row:last-child { border-bottom: 0; }
+        .info-label { color: var(--muted); font-size: 13px; }
 
         .info-value {
             color: var(--navy);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             text-align: right;
             overflow-wrap: anywhere;
         }
 
-        /* EMPTY STATE */
-
         .empty-state {
-            padding: 35px 20px;
+            padding: 34px 20px;
             border: 1px dashed #C7D9E2;
             border-radius: 13px;
-            background: #FBFDFE;
+            background: rgba(255,255,255,.55);
             color: var(--muted);
             text-align: center;
-            font-size: 13px;
-        }
-
-        .empty-state .empty-icon {
-            display: block;
-            margin-bottom: 10px;
-            font-size: 35px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            padding: 28px 20px;
-            background: var(--navy);
-            color: #C1D5E0;
-            text-align: center;
-        }
-
-        footer strong {
-            display: block;
-            margin-bottom: 5px;
-            color: white;
-            font-family: Arial, sans-serif;
             font-size: 14px;
-            letter-spacing: 0.5px;
+            line-height: 1.6;
         }
 
-        footer p {
-            font-size: 11px;
-        }
+        .empty-icon { display: block; margin-bottom: 10px; font-size: 35px; }
 
-        @media (max-width: 650px) {
-            .topbar {
-                padding: 15px 5%;
-            }
-
-            .topbar-inner {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .header-actions {
-                width: 100%;
-            }
-
-            .header-actions .button {
-                flex: 1;
-            }
-
-            .hero {
-                padding: 37px 6% 48px;
-            }
-
-            .hero-decoration {
-                display: none;
-            }
-
-            main {
-                padding: 0 14px 40px;
-            }
-
-            .account-panel {
-                align-items: flex-start;
-                flex-direction: column;
-                padding: 17px;
-            }
-
-            .vehicle-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-heading h2 {
-                font-size: 18px;
-            }
-
-            .vehicle-card {
-                padding: 17px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                transition: none !important;
-            }
-        }
-        /* Staff side navigation */
-        body { padding-left: 258px; }
-        .dashboard-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 50; width: 258px; padding: 25px 15px; overflow-y: auto; background: #fff; border-right: 1px solid #E1EAF0; box-shadow: 5px 0 22px rgba(16,42,67,.05); transition: transform .22s ease; }
-        .dashboard-sidebar .sidebar-brand { margin: 0 10px 28px; color: #102A43; font-size: 19px; font-weight: 800; }
-        .dashboard-sidebar .sidebar-label { margin: 0 10px 10px; color: #8293A3; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
-        .dashboard-sidebar nav { display: grid; gap: 5px; }
-        .dashboard-sidebar a { display: block; padding: 11px 12px; border-radius: 9px; color: #243B53; text-decoration: none; font-size: 14px; font-weight: 600; }
-        .dashboard-sidebar a:hover, .dashboard-sidebar a:focus-visible { color: #102A43; background: #E8F3F8; outline: none; }
-        .dashboard-menu-toggle, .dashboard-overlay { display: none; }
-        @media (max-width: 900px) {
-            body { padding-left: 0 !important; }
-            .dashboard-sidebar { transform: translateX(-105%); box-shadow: 12px 0 28px rgba(16,42,67,.16); }
-            body.dashboard-sidebar-open .dashboard-sidebar { transform: translateX(0); }
-            body.dashboard-sidebar-open .dashboard-overlay { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(16,42,67,.38); }
-            .dashboard-menu-toggle { display: inline-flex; position: fixed; top: 12px; left: 12px; z-index: 60; width: 42px; height: 42px; align-items: center; justify-content: center; border: 0; border-radius: 10px; color: white; background: #176B87; font-size: 21px; cursor: pointer; }
-            .topbar { padding-left: 66px !important; }
-            body { padding-top: 0 !important; }
-        }
-        /* Horizontal staff section tabs */
-        body { padding-left: 0 !important; }
-        .dashboard-sidebar, .dashboard-overlay, .dashboard-menu-toggle { display: none !important; }
-        .dashboard-tabs { position: sticky; top: 8px; z-index: 30; display: flex; gap: 7px; align-items: center; justify-content: center; overflow-x: auto; white-space: nowrap; padding: 10px 14px; margin: 8px auto 20px; max-width: 1380px; border: 1px solid rgba(255,255,255,.78); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(235,247,251,.58)); box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); scrollbar-width: thin; }
-        .dashboard-tabs a { flex: 0 0 auto; padding: 9px 13px; border: 1px solid rgba(255,255,255,.42); border-radius: 12px; color: #243B53; background: rgba(255,255,255,.22); text-decoration: none; font-size: 13px; font-weight: 700; transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
-        .dashboard-tabs a:hover, .dashboard-tabs a:focus-visible { color: #102A43; border-color: rgba(255,255,255,.92); background: rgba(255,255,255,.82); box-shadow: 0 5px 14px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.98); transform: translateY(-1px); outline: none; }
-        @media (max-width: 900px) { body { padding-left: 0 !important; } .topbar { padding-left: 5% !important; } .dashboard-tabs { margin-left: 12px; margin-right: 12px; justify-content: flex-start; } }
-
-        /* Brand heading typography and supplied logo art */
-        .dakss-brand-art { overflow: hidden; border-radius: 13px; }
-        .dakss-brand-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-        .hero h1, .hero h2, .hero-copy h1, .login-heading h2, h1, h2 { font-family: "Orbitron", Arial, sans-serif; }
-        .brand-name, .brand h1, .brand-tagline, .eyebrow, .hero-tag, .hero-label, .small-label { font-family: "Audiowide", Arial, sans-serif; }        .hero-decoration.dakss-brand-art { width: min(27vw, 300px); height: auto; aspect-ratio: 1.55; transform: none; border: 0; background: transparent; }
-        @media (max-width: 750px) { .hero-decoration.dakss-brand-art { display: grid; width: min(100%, 290px); margin: 16px auto 0; } }
-
-        .dakss-brand-art {
-            border: 1px solid rgba(180, 237, 248, 0.58);
-            box-shadow: 0 0 8px rgba(111, 207, 231, 0.34), 0 0 18px rgba(48, 143, 204, 0.16);
-            animation: dakss-logo-float 6s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        @keyframes dakss-logo-float {
-    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    25% { transform: translate3d(4px, -7px, 0) rotate(0.45deg); }
-    50% { transform: translate3d(0, -12px, 0) rotate(0deg); }
-    75% { transform: translate3d(-4px, -7px, 0) rotate(-0.45deg); }
-}
-
-        @media (prefers-reduced-motion: reduce) {
-            .dakss-brand-art { animation: none; will-change: auto; }
-        }
-            /* Frosted overview surfaces */
-        .hero {
-            border: 1px solid rgba(255,255,255,.28);
+        .vehicle-count {
+            display: inline-block;
+            padding: 7px 11px;
+            background: var(--cyan);
+            color: var(--teal);
             border-radius: 20px;
-            box-shadow: 0 18px 42px rgba(16,42,67,.15), inset 0 1px 0 rgba(255,255,255,.34);
-            backdrop-filter: blur(14px) saturate(150%);
-            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            font-size: 12px;
+            font-weight: 700;
         }
-        .account-panel,
-        .vehicle-card {
-            background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(239,248,251,.72));
-            border-color: rgba(255,255,255,.92);
-            box-shadow: 0 15px 36px rgba(16,42,67,.08), inset 0 1px 0 rgba(255,255,255,.98);
-            backdrop-filter: blur(16px) saturate(155%);
-            -webkit-backdrop-filter: blur(16px) saturate(155%);
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 760px) {
+            body { padding: 13px; }
+            .panel { padding: 19px; border-radius: 14px; }
+            .hero { padding: 25px 21px; }
+            .hero-decoration.dakss-brand-art {
+                width: min(100%, 330px);
+                height: 210px;
+                margin: 12px auto 0;
+            }
+            .section-heading { flex-direction: column; align-items: flex-start; }
+            .account-panel { align-items: flex-start; flex-direction: column; }
+            .vehicle-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .dashboard-menu { justify-content: flex-start; gap: 5px; padding: 8px; }
+            .dashboard-menu a { min-height: 36px; padding: 7px 9px; font-size: 13px; }
+        }
+
+        @media (max-width: 430px) {
+            .header { align-items: flex-start; }
+            .header > button { width: 100%; }
+            .form-actions button { flex: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-decoration.dakss-brand-art { animation: none; }
+            .vehicle-card { transition: none; }
+            *, *::before, *::after { scroll-behavior: auto !important; }
         }
     </style>
 </head>
 
 <body>
+<div class="container">
 
-<header class="topbar">
-    <div class="topbar-inner">
-
-    <header class="header" id="driver-top">
-        <div>
-            <h1>DAKSS Driver Dashboard</h1>
-            <p class="muted">Welcome, Driver!</p>
-            <p id="userEmail"></p>
+    <!-- DRIVER HERO -->
+    <section class="hero" id="driver-top">
+        <div class="hero-content">
+            <span class="eyebrow">DAKSS Driver Portal</span>
+            <h1>Driver Dashboard</h1>
+            <p>View your assigned vehicle information and monitor your vehicle's current terminal status.</p>
         </div>
-
-        <div class="header-actions">
-            <button class="button" id="refreshButton">
-                ↻ Refresh
-            </button>
-
-            <button class="button logout-button" id="logoutButton">
-                Logout
-            </button>
+        <div class="hero-decoration dakss-brand-art" aria-hidden="true">
+            <img src="../../assets/dakss-brand-hero.png" alt="">
         </div>
+    </section>
 
     <nav class="dashboard-menu" aria-label="Driver dashboard sections">
-        <a href="#driver-top">Dashboard</a>
-        <a href="#assigned-vehicles">My Assigned Vehicles</a>
+        <a href="#driver-top">Overview</a>
+        <a href="#account">Account</a>
+        <a href="#vehicles">Assigned Vehicles</a>
     </nav>
 
-    <section class="section" id="assigned-vehicles">
-        <h2>My Assigned Vehicles</h2>
-
-<nav class="dashboard-tabs" aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#account">Account</a><a href="#vehicles">Assigned Vehicles</a></nav>
-<section class="hero" id="overview">
-    <div class="hero-inner">
-
-        <div class="hero-copy">
-
-            <div class="hero-label">
-                <span></span>
-                Driver Portal
-            </div>
-
-            <h2>
-                Welcome to your<br>
-                <span>Driver Dashboard.</span>
-            </h2>
-
-            <p>
-                View your assigned vehicle information and monitor
-                your vehicle's current terminal status.
-                Keep your account information up to date.
-            </p>
-
+    <div class="header panel" style="margin-bottom: 20px;">
+        <div>
+            <h2>Driver Workspace</h2>
+            <p class="muted">Your account and assigned vehicle information.</p>
         </div>
-
-        <div class="hero-decoration dakss-brand-art" aria-hidden="true"><img src="../../assets/dakss-brand-hero.png" alt=""></div>
-
+        <div class="form-actions" style="margin-top: 0;">
+            <button type="button" id="refreshButton" class="button teal">↻ Refresh</button>
+            <button type="button" id="logoutButton" class="button danger">Logout</button>
+        </div>
     </div>
-</section>
 
-<main>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
 
-    <section class="account-panel" id="account">
-
+    <section class="panel account-panel" id="account">
         <div class="account-info">
-            <div class="account-icon">👤</div>
-
+            <div class="account-icon" aria-hidden="true">👤</div>
             <div>
                 <strong>Driver Account</strong>
                 <p id="userEmail">Loading account information...</p>
             </div>
         </div>
-
         <span class="account-role">AUTHORIZED DRIVER</span>
-
     </section>
 
-    <section class="section" id="vehicles">
-
+    <section class="panel" id="vehicles">
         <div class="section-heading">
-
             <div>
                 <h2>My Assigned Vehicles</h2>
-                <p>
-                    View the vehicle or vehicles assigned to your account.
-                </p>
+                <p>View the vehicle or vehicles assigned to your account.</p>
             </div>
-
-            <span class="vehicle-count" id="vehicleCount">
-                0 Vehicles
-            </span>
-
+            <span class="vehicle-count" id="vehicleCount">0 Vehicles</span>
         </div>
-
-        <div id="message" class="message"></div>
-
-        <p id="lastUpdated" class="muted" style="font-size: 11px; margin-bottom: 13px;"></p>
-
+        <p id="lastUpdated" class="muted" style="font-size: 12px; margin: 8px 0 14px;"></p>
         <div id="vehicleContainer">
             <div class="empty-state">
                 <span class="empty-icon">🚌</span>
                 Loading assigned vehicles...
             </div>
         </div>
-
     </section>
 
-</main>
+    <div class="footer">
+        DAKSS · Digital Arrival and Knowledge-Sharing System
+    </div>
 
-<footer>
-    <strong>DAKSS</strong>
-    <p>Digital Arrival and Knowledge-Sharing System</p>
-    <p style="margin-top: 8px; color: #8EADBD; font-size: 10px;">
-        Driver Management Portal
-    </p>
-</footer>
+</div>
 
-<!-- Shared API configuration -->
 <script src="../../js/api/api-config.js"></script>
 
 <script type="module">
@@ -673,18 +561,9 @@
     }
 
     function getStatusClass(status) {
-        if (status === "at_terminal") {
-            return "status-active";
-        }
-
-        if (status === "in_transit") {
-            return "status-transit";
-        }
-
-        if (status === "out_of_service") {
-            return "status-inactive";
-        }
-
+        if (status === "at_terminal") return "status-active";
+        if (status === "in_transit") return "status-transit";
+        if (status === "out_of_service") return "status-inactive";
         return "";
     }
 

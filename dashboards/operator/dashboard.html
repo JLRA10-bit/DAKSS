@@ -717,60 +717,438 @@
         }
         #terminal-overview .stat-card .number { color: #0B2949; }
         #terminal-overview .stat-card .label { color: #0B5267; }
+    
+        /* ==========================================
+           DAKSS APPROVED ADMIN-ALIGNED VISUAL SYSTEM
+           ========================================== */
+        :root {
+            --navy: #102A43;
+            --teal: #176B87;
+            --cyan: #DFF3F7;
+            --background: #F4F8FA;
+            --white: #FFFFFF;
+            --text: #243B53;
+            --muted: #627D98;
+            --border: #D9E4EC;
+            --shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
+        }
+
+        body {
+            margin: 0;
+            padding: 28px;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1380px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--navy);
+            font-family: Arial, sans-serif;
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: clamp(27px, 4vw, 36px);
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        p { line-height: 1.6; }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 32px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 20px;
+            color: white;
+            background: linear-gradient(120deg, rgba(16,42,67,.96), rgba(23,107,135,.9));
+            box-shadow: 0 18px 42px rgba(16,42,67,.17), inset 0 1px 0 rgba(255,255,255,.24);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+        }
+
+        .hero h1, .hero h2, .hero p { color: white; }
+        .hero p { opacity: .88; margin-bottom: 0; }
+        .hero-content { position: relative; z-index: 1; max-width: 760px; }
+        .eyebrow {
+            display: inline-block;
+            color: #BDECF3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-decoration.dakss-brand-art,
+        .hero-illustration.dakss-brand-art {
+            position: relative;
+            flex: 0 1 auto;
+            width: min(34vw, 360px);
+            height: 230px;
+            overflow: hidden;
+            border: 1px solid rgba(180,237,248,.58);
+            border-radius: 15px;
+            box-shadow: 0 0 8px rgba(111,207,231,.34), 0 0 18px rgba(48,143,204,.16);
+            animation: admin-logo-float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px rgba(104,206,235,.25));
+        }
+
+        .dakss-brand-art img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        @keyframes admin-logo-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-9px); }
+        }
+
+        .dashboard-menu {
+            position: sticky;
+            top: 10px;
+            z-index: 20;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 0 20px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,.82);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(232,246,250,.72));
+            box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+        }
+
+        .dashboard-menu a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 38px;
+            padding: 8px 13px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: var(--teal);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: .2s ease;
+        }
+
+        .dashboard-menu a:hover,
+        .dashboard-menu a:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 2px;
+            border-color: rgba(255,255,255,.9);
+            background: rgba(255,255,255,.8);
+            box-shadow: 0 5px 14px rgba(16,42,67,.1), inset 0 1px 0 #fff;
+        }
+
+        .panel,
+        .section,
+        .account-panel,
+        .vehicle-card,
+        .terminal-card,
+        .opposite-card {
+            min-width: 0;
+            padding: 27px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,.86);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(241,248,251,.76));
+            box-shadow: 0 14px 36px rgba(16,42,67,.09), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(14px) saturate(145%);
+            -webkit-backdrop-filter: blur(14px) saturate(145%);
+        }
+
+        .page-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 0 0 20px;
+        }
+
+        .page-actions h2 { margin-bottom: 5px; }
+        .page-actions p { margin: 0; }
+
+        .button, .primary-button, .logout, .logout-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 41px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .button.teal, .primary-button {
+            color: white;
+            background: var(--teal);
+        }
+
+        .button.teal:hover, .primary-button:hover {
+            background: #12566D;
+        }
+
+        .button.danger, .logout, .logout-button {
+            color: white;
+            background: #B42318;
+        }
+
+        .button.danger:hover, .logout:hover, .logout-button:hover {
+            background: #8F1D14;
+        }
+
+        .button.secondary {
+            color: var(--navy);
+            background: #E9F0F5;
+        }
+
+        .button:disabled, .primary-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading p { margin-bottom: 0; }
+        .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 12px;
+            border-radius: 11px;
+            color: var(--teal);
+            background: var(--cyan);
+            font-size: 19px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 4px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(223,243,247,.88), rgba(255,255,255,.62));
+            box-shadow: 0 9px 22px rgba(16,42,67,.08), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(12px) saturate(150%);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+        }
+
+        .stat-card .number {
+            display: block;
+            color: var(--navy);
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-card .label {
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .terminal-badge, .account-role, .count-label {
+            display: inline-block;
+            padding: 7px 11px;
+            border: 1px solid #C8E8EF;
+            border-radius: 20px;
+            color: var(--teal);
+            background: var(--cyan);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 620px; }
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #E8EFF4;
+            text-align: left;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        th { color: var(--navy); background: #EDF5F8; font-weight: 800; white-space: nowrap; }
+        tbody tr:last-child td { border-bottom: 0; }
+        tbody tr:hover { background: #F8FBFC; }
+
+        .status-message {
+            padding: 13px 16px;
+            margin: 14px 0;
+            border-radius: 10px;
+            color: var(--text);
+            background: #F1F6F9;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .status-message.error { color: #991B1B; background: #FEE2E2; }
+        .status-message.success { color: #166534; background: #DCFCE7; }
+        .notice-card {
+            padding: 17px;
+            border: 1px solid #F4D99A;
+            border-radius: 12px;
+            color: #79551B;
+            background: #FFF8E8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .notice-card strong { display: block; margin-bottom: 5px; }
+        .subsection {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #F8FBFC;
+        }
+        .subsection h3 { margin-bottom: 10px; }
+        .feature-list { display: grid; gap: 12px; }
+        .info-line { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5; }
+        .info-line:last-child { border-bottom: 0; }
+        .count-label { margin: 8px 0 14px; }
+        .empty { text-align: center; padding: 18px; color: var(--muted); }
+        .footer {
+            padding: 8px 0 20px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        [hidden] { display: none !important; }
+
+        @media (max-width: 760px) {
+            body { padding: 13px; }
+            .hero { padding: 25px 21px; }
+            .hero-decoration.dakss-brand-art,
+            .hero-illustration.dakss-brand-art {
+                width: min(100%, 330px);
+                height: 210px;
+                margin: 12px auto 0;
+            }
+            .panel, .section, .account-panel, .vehicle-card, .terminal-card { padding: 19px; }
+            .section-heading { flex-direction: column; }
+            .section-heading > button { width: 100%; }
+            .page-actions { align-items: flex-start; flex-direction: column; }
+            .page-actions > button, .header-actions { width: 100%; }
+            .header-actions { display: flex; }
+            .header-actions button { flex: 1; }
+        }
+
+        @media (max-width: 520px) {
+            .dashboard-menu { justify-content: flex-start; gap: 5px; padding: 8px; }
+            .dashboard-menu a { min-height: 36px; padding: 7px 9px; font-size: 13px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dakss-brand-art { animation: none; }
+            *, *::before, *::after { scroll-behavior: auto !important; }
+        }
+
     </style>
 </head>
 
 <body>
-
 <div class="container">
 
-    <!-- DASHBOARD HEADER -->
-
-    <section class="panel" id="operator-top">
-        <div class="header">
-            <div>
-                <h1>DAKSS Operator Dashboard</h1>
-                <p>Terminal Operations Monitoring</p>
-                <p id="userEmail" class="muted"></p>
-            </div>
-
-            <button id="logoutButton" class="logout">
-                Logout
-            </button>
+    <!-- DAKSS HERO: aligned with the approved Admin dashboard -->
+    <section class="hero" id="operator-top">
+        <div class="hero-content">
+            <span class="eyebrow">DAKSS TERMINAL OPERATIONS</span>
+            <h1 id="welcomeTitle">Operator Dashboard</h1>
+            <p id="welcomeDescription">Manage your assigned terminal and monitor incoming vehicles.</p>
+            <p id="userEmail" class="muted"></p>
         </div>
-    </div>
+        <div class="hero-decoration dakss-brand-art" aria-hidden="true">
+            <img src="../../assets/dakss-brand-hero.png" alt="">
+        </div>
+    </section>
 
     <nav class="dashboard-menu" aria-label="Operator dashboard sections">
         <a href="#operator-top">Overview</a>
         <a href="#operator-scanner">QR Scanner</a>
         <a href="#manual-dispatch">Manual Dispatch</a>
         <a href="#terminal-monitoring">Monitoring</a>
-        <a href="#terminal-queues">Queues</a>
+        <a href="#terminal-queues">My Queue</a>
         <a href="#incoming-vehicles">Incoming</a>
+        <a href="#opposite-terminal">Other Terminal</a>
         <a href="#seat-status">Seat Status</a>
     </nav>
 
-    <!-- QR VEHICLE SCANNER -->
-
-    <section class="panel" id="operator-scanner">
-        <h2>Vehicle QR Scanner</h2>
-
-    <section class="hero" id="overview">
+    <div class="header page-actions">
         <div>
-            <span class="hero-tag">OPERATOR WORKSPACE</span>
-            <h2 id="welcomeTitle">Terminal Operations</h2>
-            <p id="welcomeDescription">
-                Manage your assigned terminal and monitor incoming vehicles.
-            </p>
+            <h2>Terminal Operations Center</h2>
+            <p class="muted">Monitor your assigned terminal. Updates are processed through the DAKSS backend.</p>
         </div>
-        <div class="hero-illustration dakss-brand-art" aria-hidden="true"><img src="../../assets/dakss-brand-hero.png" alt=""></div>
-    </section>
+        <button id="logoutButton" class="button danger logout">Logout</button>
+    </div>
 
-    <!-- OWN TERMINAL OVERVIEW -->
+    <div id="monitoringMessage" class="status-message" role="status" aria-live="polite" hidden></div>
 
+    <!-- ASSIGNED TERMINAL OVERVIEW -->
     <section class="panel" id="terminal-overview">
         <div class="section-heading">
             <div>
+                <div class="section-icon">📍</div>
                 <h2 id="ownTerminalHeading">My Terminal Overview</h2>
                 <p class="muted">Your assigned terminal and its current activity.</p>
             </div>
@@ -782,7 +1160,6 @@
                 <span id="ownQueueCount" class="number">--</span>
                 <span class="label">Vehicles Waiting</span>
             </div>
-
             <div class="stat-card">
                 <span id="ownIncomingCount" class="number">--</span>
                 <span class="label">Incoming Vehicles</span>
@@ -791,186 +1168,167 @@
     </section>
 
     <!-- QR SCANNER -->
+    <section class="panel" id="operator-scanner">
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">▦</div>
+                <h2>Vehicle QR Scanner</h2>
+                <p class="muted">Scan a vehicle's assigned QR code. The backend verifies your account and assigned terminal.</p>
+            </div>
+            <span id="qrTerminalBadge" class="terminal-badge">Assigned terminal</span>
+        </div>
 
-    <section class="panel" id="manual-dispatch">
-        <h2>Manual Vehicle Dispatch</h2>
-
-        <div class="notice-card">
-            <strong>Admin authorization required</strong>
-            Manual dispatch for missed RFID scans is handled through the authorized Admin process. Please contact an Admin if a vehicle requires manual dispatch.
+        <div class="qr-layout">
+            <div class="qr-scanner-container">
+                <div id="qrReader" aria-label="Vehicle QR scanner"></div>
+                <div class="qr-controls">
+                    <button type="button" id="startQRButton" class="button teal">Start Camera</button>
+                    <button type="button" id="stopQRButton" class="button secondary" disabled>Stop Camera</button>
+                </div>
+                <div id="qrMessage" class="status-message" role="status" aria-live="polite">
+                    Start the camera and allow browser camera access to scan a vehicle QR code.
+                </div>
+            </div>
+            <div class="subsection">
+                <h3>Scan Result</h3>
+                <p id="qrLastResult" class="qr-result muted">No QR code scanned yet.</p>
+                <p class="form-note">QR scans are validated by the DAKSS backend. Do not manually change the terminal assignment in the browser.</p>
+            </div>
         </div>
     </section>
 
-    <!-- REFRESH AND FEEDBACK -->
-
-    <section class="panel" id="terminal-monitoring">
-        <div class="header">
+    <!-- MANUAL DISPATCH: ADMIN-ONLY -->
+    <section class="panel" id="manual-dispatch">
+        <div class="section-heading">
             <div>
+                <div class="section-icon">🛡️</div>
+                <h2>Manual Vehicle Dispatch</h2>
+                <p class="muted">Manual dispatch is restricted to the Admin role.</p>
+            </div>
+        </div>
+        <div class="notice-card">
+            <strong>Admin authorization required</strong>
+            Manual dispatch for missed RFID scans must be handled through the authorized Admin process. Contact an Admin if a vehicle requires manual dispatch.
+        </div>
+    </section>
+
+    <!-- MONITORING CONTROLS -->
+    <section class="panel" id="terminal-monitoring">
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">↻</div>
                 <h2>Monitoring Controls</h2>
                 <p id="lastUpdated" class="muted">Not yet refreshed.</p>
             </div>
-
-            <button id="refreshButton" class="primary-button">
-                Refresh Monitoring
-            </button>
+            <button id="refreshButton" class="button teal primary-button">Refresh Monitoring</button>
         </div>
-
-        <p id="lastUpdated" class="muted">
-            Not yet refreshed.
-        </p>
     </section>
 
-    <!-- QUEUE MONITORING -->
-
+    <!-- ASSIGNED TERMINAL QUEUE -->
     <section class="panel" id="terminal-queues">
-        <h2>Terminal Queues</h2>
-
-        <p class="muted">
-            Operators can update the seat availability of vehicles
-            currently waiting at a terminal.
-        </p>
-
-        <div class="terminal-grid">
-
-            <div class="terminal-card">
-                <h3>Terminal A Queue</h3>
-                <p id="queueCountA" class="muted">Loading...</p>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Queue No.</th>
-                                <th>Plate</th>
-                                <th>Route</th>
-                                <th>Seat Status</th>
-                                <th>Update Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="queueBodyA">
-                            <tr>
-                                <td colspan="5" class="empty">
-                                    Loading queue...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">☷</div>
+                <h2>Terminal Queue</h2>
+                <p class="muted">You can update seat availability only for vehicles waiting at your assigned terminal.</p>
             </div>
-
-            <div class="terminal-card">
-                <h3>Terminal B Queue</h3>
-                <p id="queueCountB" class="muted">Loading...</p>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Queue No.</th>
-                                <th>Plate</th>
-                                <th>Route</th>
-                                <th>Seat Status</th>
-                                <th>Update Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="queueBodyB">
-                            <tr>
-                                <td colspan="5" class="empty">
-                                    Loading queue...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
         </div>
 
-        <div id="monitoringMessage" class="status-message" role="status" aria-live="polite" hidden></div>
+        <div class="terminal-card">
+            <h3 id="ownQueueHeading">My Terminal Queue</h3>
+            <p class="count-label">Queue records</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Queue No.</th>
+                            <th>Plate</th>
+                            <th>Route</th>
+                            <th>Seat Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ownQueueBody">
+                        <tr><td colspan="5" class="empty">Loading queue...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </section>
 
-</main>
-
+    <!-- ASSIGNED TERMINAL INCOMING VEHICLES -->
     <section class="panel" id="incoming-vehicles">
-        <h2>Incoming Vehicles</h2>
-
-        <div class="terminal-grid">
-
-            <div class="terminal-card">
-                <h3>Arriving at Terminal A</h3>
-                <p id="incomingCountA" class="muted">Loading...</p>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Plate</th>
-                                <th>Origin</th>
-                                <th>Departure</th>
-                                <th>Expected Arrival</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="incomingBodyA">
-                            <tr>
-                                <td colspan="4" class="empty">
-                                    Loading incoming vehicles...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">🚌</div>
+                <h2>Incoming Vehicles</h2>
+                <p class="muted">Vehicles currently expected to arrive at your assigned terminal.</p>
             </div>
+        </div>
 
-            <div class="terminal-card">
-                <h3>Arriving at Terminal B</h3>
-                <p id="incomingCountB" class="muted">Loading...</p>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Plate</th>
-                                <th>Origin</th>
-                                <th>Departure</th>
-                                <th>Expected Arrival</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="incomingBodyB">
-                            <tr>
-                                <td colspan="4" class="empty">
-                                    Loading incoming vehicles...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+        <div class="terminal-card">
+            <h3 id="ownIncomingHeading">Arriving at My Terminal</h3>
+            <p class="count-label">Incoming records</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Plate</th>
+                            <th>Origin</th>
+                            <th>Departure</th>
+                            <th>Expected Arrival</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ownIncomingBody">
+                        <tr><td colspan="4" class="empty">Loading incoming vehicles...</td></tr>
+                    </tbody>
+                </table>
             </div>
+        </div>
+    </section>
 
+    <!-- READ-ONLY OPPOSITE TERMINAL SUMMARY -->
+    <section class="panel" id="opposite-terminal">
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">⇄</div>
+                <h2 id="otherTerminalHeading">Other Terminal Overview</h2>
+                <p class="muted">Read-only summary of activity at the opposite terminal.</p>
+            </div>
+            <span id="otherTerminalName" class="terminal-badge">Other terminal</span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span id="otherQueueCount" class="number">--</span>
+                <span class="label">Vehicles Waiting</span>
+            </div>
+            <div class="stat-card">
+                <span id="otherIncomingCount" class="number">--</span>
+                <span class="label">Incoming Vehicles</span>
+            </div>
+        </div>
+        <div id="otherIncomingSummary" class="feature-list">
+            <p class="muted">Loading other-terminal summary...</p>
         </div>
     </section>
 
     <!-- SEAT STATUS FEEDBACK -->
-
     <section class="panel" id="seat-status">
-        <h2>Seat Status Update</h2>
-
-        <div
-            id="seatStatusMessage"
-            class="status-message"
-            role="status"
-            aria-live="polite"
-        >
-            Select a vehicle from either terminal queue to update its seat status.
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">💺</div>
+                <h2>Seat Status Update</h2>
+                <p class="muted">Available values: Many, Few, or Full.</p>
+            </div>
+        </div>
+        <div id="seatStatusMessage" class="status-message" role="status" aria-live="polite">
+            Select a vehicle from your assigned terminal queue to update its seat status.
         </div>
     </section>
 
+    <div class="footer">DAKSS · Digital Arrival and Knowledge-Sharing System</div>
 </div>
-
-<!-- Shared API configuration -->
 
 <script src="../../js/api/api-config.js"></script>
 

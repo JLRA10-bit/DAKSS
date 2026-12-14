@@ -1,14 +1,13 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAKSS | Admin Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -29,9 +28,7 @@
             --shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -42,9 +39,7 @@
             visibility: hidden;
         }
 
-        button, input, select {
-            font: inherit;
-        }
+        button, input, select { font: inherit; }
 
         button {
             cursor: pointer;
@@ -52,123 +47,63 @@
             transition: 0.2s ease;
         }
 
-        button:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-        .container {
-            max-width: 1380px;
-            margin: auto;
-        }
+        .container { max-width: 1380px; margin: auto; }
 
-        .panel {
-            background: var(--white);
-            padding: 27px;
-            margin-bottom: 22px;
-            border: 1px solid #E8EFF4;
-            border-radius: 18px;
-            box-shadow: var(--shadow);
-        }
-
+        /* ---------- Typography ---------- */
         h1, h2, h3, h4 {
             font-family: Arial, sans-serif;
             color: var(--navy);
             margin-top: 0;
         }
 
-        h1 {
-            font-size: clamp(27px, 4vw, 36px);
-            font-weight: 800;
-            margin-bottom: 7px;
+        h1 { font-size: clamp(27px, 4vw, 36px); font-weight: 800; margin-bottom: 7px; }
+        h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+        h3 { font-size: 17px; font-weight: 800; }
+        p  { line-height: 1.6; }
+
+        .muted { color: var(--muted); font-size: 14px; margin-top: 5px; }
+
+        /* ---------- Panels ---------- */
+        .panel {
+            padding: 27px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,.86);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(241,248,251,.76));
+            box-shadow: 0 14px 36px rgba(16,42,67,.09), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(14px) saturate(145%);
+            -webkit-backdrop-filter: blur(14px) saturate(145%);
         }
 
-        h2 {
-            font-size: 22px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        h3 {
-            font-size: 17px;
-            font-weight: 800;
-        }
-
-        p {
-            line-height: 1.6;
-        }
-
-        .muted {
-            color: var(--muted);
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .dashboard-menu {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 0 0 20px;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: var(--white);
-            box-shadow: var(--shadow);
-        }
-
-        .dashboard-menu a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 38px;
-            padding: 8px 13px;
-            border-radius: 9px;
-            color: var(--teal);
-            font-size: 14px;
-            font-weight: 700;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .dashboard-menu a:hover,
-        .dashboard-menu a:focus-visible {
-            outline: 2px solid var(--teal);
-            outline-offset: 2px;
-            background: var(--cyan);
-        }
-
-        @media (max-width: 520px) {
-            .dashboard-menu { gap: 5px; padding: 8px; }
-            .dashboard-menu a { min-height: 36px; padding: 7px 9px; font-size: 13px; }
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
+        /* ==========================================
+           HERO (matches the Operator dashboard)
+           ========================================== */
         .hero {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(120deg, var(--navy), #176B87);
-            color: white;
-            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
             padding: 32px;
             margin-bottom: 22px;
-            box-shadow: 0 10px 25px rgba(16, 42, 67, 0.13);
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 20px;
+            color: white;
+            background: linear-gradient(120deg, rgba(16,42,67,.96), rgba(23,107,135,.9));
+            box-shadow: 0 18px 42px rgba(16,42,67,.17), inset 0 1px 0 rgba(255,255,255,.24);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
         }
 
         .hero h1,
-        .hero p {
-            color: white;
-        }
+        .hero h2,
+        .hero p { color: white; }
 
-        .hero p {
-            opacity: 0.85;
-            margin-bottom: 0;
-        }
+        .hero p { opacity: .88; margin-bottom: 0; }
 
         .hero-content {
             position: relative;
@@ -176,54 +111,33 @@
             max-width: 760px;
         }
 
-        .hero-decoration {
-            position: absolute;
-            right: 45px;
-            bottom: -35px;
-            font-size: 145px;
-            opacity: 0.10;
-            transform: rotate(-10deg);
-            pointer-events: none;
+        /* Brand fonts, same as the Operator hero */
+        .hero h1 { font-family: "Orbitron", Arial, sans-serif; }
+
+        .eyebrow {
+            display: inline-block;
+            color: #BDECF3;
+            font-family: "Audiowide", Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
         }
 
-        /* Keep admin controls readable while giving large surfaces a glass finish. */
-        .dashboard-menu {
-            position: sticky;
-            top: 10px;
-            z-index: 20;
-            justify-content: center;
-            border: 1px solid rgba(255, 255, 255, 0.82);
-            background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(232,246,250,.72));
-            box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.96);
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
-        }
-
-        .dashboard-menu a { border: 1px solid transparent; transition: .2s ease; }
-        .dashboard-menu a:hover, .dashboard-menu a:focus-visible {
-            border-color: rgba(255,255,255,.9);
-            background: rgba(255,255,255,.8);
-            box-shadow: 0 5px 14px rgba(16,42,67,.1), inset 0 1px 0 #fff;
-        }
-
-        .panel {
-            border-color: rgba(255,255,255,.86);
-            background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(241,248,251,.76));
-            box-shadow: 0 14px 36px rgba(16,42,67,.09), inset 0 1px 0 rgba(255,255,255,.96);
-            backdrop-filter: blur(14px) saturate(145%);
-            -webkit-backdrop-filter: blur(14px) saturate(145%);
-        }
-
+        /* Floating logo card: normal flex item, not absolutely positioned */
         .hero-decoration.dakss-brand-art {
-            right: 16px;
-            bottom: -4px;
+            position: relative;
+            flex: 0 1 auto;
             width: min(34vw, 360px);
             height: 230px;
-            opacity: 1;
-            transform: none;
+            overflow: hidden;
+            border: 1px solid rgba(180,237,248,.58);
             border-radius: 15px;
-            filter: drop-shadow(0 0 12px rgba(104,206,235,.35));
+            box-shadow: 0 0 8px rgba(111,207,231,.34), 0 0 18px rgba(48,143,204,.16);
+            filter: drop-shadow(0 0 12px rgba(104,206,235,.25));
             animation: admin-logo-float 6s ease-in-out infinite;
+            pointer-events: none;
         }
 
         .hero-decoration.dakss-brand-art img {
@@ -234,41 +148,63 @@
             object-position: center top;
         }
 
-        .hero {
-            border: 1px solid rgba(255,255,255,.3);
-            background: linear-gradient(120deg, rgba(16,42,67,.96), rgba(23,107,135,.9));
-            box-shadow: 0 18px 42px rgba(16,42,67,.17), inset 0 1px 0 rgba(255,255,255,.24);
-            backdrop-filter: blur(14px) saturate(150%);
-            -webkit-backdrop-filter: blur(14px) saturate(150%);
-        }
-
         @keyframes admin-logo-float {
-            0%, 100% { translate: 0 0; }
-            50% { translate: 0 -9px; }
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-9px); }
         }
 
-        @media (max-width: 720px) {
-            .hero-decoration.dakss-brand-art { position: relative; inset: auto; display: block; width: min(100%, 330px); height: 210px; margin: 14px auto 0; }
+        /* ---------- Navigation menu ---------- */
+        .dashboard-menu {
+            position: sticky;
+            top: 10px;
+            z-index: 20;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 0 20px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,.82);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(232,246,250,.72));
+            box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .hero-decoration.dakss-brand-art { animation: none; }
-        }
-
-        .eyebrow {
-            display: inline-block;
-            color: #BDECF3;
-            font-size: 11px;
+        .dashboard-menu a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 38px;
+            padding: 8px 13px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: var(--teal);
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: .2s ease;
         }
 
-        .feature-list { display: grid; gap: 12px; }
-        .feature-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fff; }
-        .feature-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
-        .feature-card select { padding: 8px; margin-right: 8px; }
+        .dashboard-menu a:hover,
+        .dashboard-menu a:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 2px;
+            border-color: rgba(255,255,255,.9);
+            background: rgba(255,255,255,.8);
+            box-shadow: 0 5px 14px rgba(16,42,67,.1), inset 0 1px 0 #fff;
+        }
+
+        /* ---------- Layout helpers ---------- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
         .section-heading {
             display: flex;
             justify-content: space-between;
@@ -278,10 +214,14 @@
             margin-bottom: 20px;
         }
 
-        .section-heading p {
-            margin-bottom: 0;
-        }
+        .section-heading p { margin-bottom: 0; }
 
+        .feature-list { display: grid; gap: 12px; }
+        .feature-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fff; }
+        .feature-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .feature-card select { padding: 8px; margin-right: 8px; width: auto; }
+
+        /* ---------- Forms ---------- */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -295,11 +235,7 @@
             min-width: 0;
         }
 
-        label {
-            color: var(--navy);
-            font-weight: 700;
-            font-size: 13px;
-        }
+        label { color: var(--navy); font-weight: 700; font-size: 13px; }
 
         input, select {
             width: 100%;
@@ -319,18 +255,11 @@
             box-shadow: 0 0 0 3px rgba(23, 107, 135, 0.12);
         }
 
-        input:disabled {
-            background: #EDF2F6;
-            color: var(--muted);
-        }
+        input:disabled { background: #EDF2F6; color: var(--muted); }
 
-        .form-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 23px;
-        }
+        .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
 
+        /* ---------- Buttons ---------- */
         .button {
             display: inline-flex;
             justify-content: center;
@@ -343,73 +272,23 @@
             font-weight: 700;
         }
 
-        .primary {
-            background: var(--navy);
-            color: white;
-        }
+        .primary { background: var(--navy); color: white; }
+        .primary:hover { background: #1B4965; }
+        .teal { background: var(--teal); color: white; }
+        .teal:hover { background: #12566D; }
+        .secondary { background: #E9F0F5; color: var(--navy); }
+        .secondary:hover { background: #DCE7EF; }
+        .danger { background: var(--red-bg); color: var(--red); }
+        .danger:hover { background: #FECACA; }
+        .edit { background: var(--amber-bg); color: var(--amber); }
+        .edit:hover { background: #FDE68A; }
+        .qr-button { background: var(--cyan); color: var(--teal); }
+        .qr-button:hover { background: #C8EAF0; }
 
-        .primary:hover {
-            background: #1B4965;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 7px; }
+        .actions button { padding: 8px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; }
 
-        .teal {
-            background: var(--teal);
-            color: white;
-        }
-
-        .teal:hover {
-            background: #12566D;
-        }
-
-        .secondary {
-            background: #E9F0F5;
-            color: var(--navy);
-        }
-
-        .secondary:hover {
-            background: #DCE7EF;
-        }
-
-        .danger {
-            background: var(--red-bg);
-            color: var(--red);
-        }
-
-        .danger:hover {
-            background: #FECACA;
-        }
-
-        .edit {
-            background: var(--amber-bg);
-            color: var(--amber);
-        }
-
-        .edit:hover {
-            background: #FDE68A;
-        }
-
-        .qr-button {
-            background: var(--cyan);
-            color: var(--teal);
-        }
-
-        .qr-button:hover {
-            background: #C8EAF0;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        .actions button {
-            padding: 8px 11px;
-            border-radius: 7px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
+        /* ---------- Messages ---------- */
         .message {
             display: none;
             padding: 14px 17px;
@@ -420,18 +299,10 @@
             line-height: 1.5;
         }
 
-        .message.success {
-            display: block;
-            background: var(--green-bg);
-            color: var(--green);
-        }
+        .message.success { display: block; background: var(--green-bg); color: var(--green); }
+        .message.error   { display: block; background: var(--red-bg);   color: var(--red); }
 
-        .message.error {
-            display: block;
-            background: var(--red-bg);
-            color: var(--red);
-        }
-
+        /* ---------- Tables ---------- */
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -439,11 +310,7 @@
             border-radius: 11px;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 1000px;
-        }
+        table { width: 100%; border-collapse: collapse; min-width: 1000px; }
 
         th, td {
             padding: 14px 13px;
@@ -453,24 +320,10 @@
             vertical-align: middle;
         }
 
-        th {
-            background: #EDF5F8;
-            color: var(--navy);
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        td {
-            color: var(--text);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        tbody tr:hover {
-            background: #F8FBFC;
-        }
+        th { background: #EDF5F8; color: var(--navy); font-weight: 800; white-space: nowrap; }
+        td { color: var(--text); }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: #F8FBFC; }
 
         .count-label {
             display: inline-block;
@@ -483,29 +336,9 @@
             margin: 8px 0 14px;
         }
 
-        .table-empty {
-            text-align: center;
-            color: var(--muted);
-            padding: 25px;
-        }
+        .table-empty { text-align: center; color: var(--muted); padding: 25px; }
 
-        .form-note {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        .subsection {
-            padding: 18px;
-            background: #F8FBFC;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-        }
-
-        .subsection + .subsection {
-            margin-top: 18px;
-        }
+        .form-note { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
 
         .section-icon {
             display: inline-flex;
@@ -520,12 +353,7 @@
             margin-bottom: 12px;
         }
 
-        .section-divider {
-            height: 1px;
-            background: var(--border);
-            margin: 23px 0;
-        }
-
+        /* ---------- QR dialog ---------- */
         dialog {
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -535,14 +363,8 @@
             box-shadow: 0 15px 50px rgba(16, 42, 67, 0.25);
         }
 
-        dialog::backdrop {
-            background: rgba(16, 42, 67, 0.68);
-            backdrop-filter: blur(3px);
-        }
-
-        dialog h2 {
-            margin-bottom: 7px;
-        }
+        dialog::backdrop { background: rgba(16, 42, 67, 0.68); backdrop-filter: blur(3px); }
+        dialog h2 { margin-bottom: 7px; }
 
         .qr-preview {
             width: 260px;
@@ -566,73 +388,42 @@
             border-radius: 8px;
         }
 
-        .qr-dialog-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-        }
+        .qr-dialog-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
-        .footer {
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            padding: 8px 0 20px;
-        }
+        .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 0 20px; }
 
-        [hidden] {
-            display: none !important;
-        }
+        [hidden] { display: none !important; }
 
+        /* ---------- Responsive ---------- */
         @media (max-width: 760px) {
-            body {
-                padding: 13px;
+            body { padding: 13px; }
+            .panel { padding: 19px; border-radius: 14px; }
+            .hero { padding: 25px 21px; }
+            .hero-decoration.dakss-brand-art {
+                width: min(100%, 330px);
+                height: 210px;
+                margin: 12px auto 0;
             }
+            .form-grid { grid-template-columns: 1fr; }
+            .section-heading { flex-direction: column; }
+            .section-heading > button { width: 100%; }
+        }
 
-            .panel {
-                padding: 19px;
-                border-radius: 14px;
-            }
-
-            .hero {
-                padding: 25px 21px;
-            }
-
-            .hero-decoration {
-                right: 5px;
-                font-size: 100px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-heading {
-                flex-direction: column;
-            }
-
-            .section-heading > button {
-                width: 100%;
-            }
+        @media (max-width: 520px) {
+            .dashboard-menu { justify-content: flex-start; gap: 5px; padding: 8px; }
+            .dashboard-menu a { min-height: 36px; padding: 7px 9px; font-size: 13px; }
         }
 
         @media (max-width: 430px) {
-            .header {
-                align-items: flex-start;
-            }
+            .header { align-items: flex-start; }
+            .header > button { width: 100%; }
+            .form-actions button { flex: 1; }
+            .qr-dialog-actions button { width: 100%; }
+        }
 
-            .header > button {
-                width: 100%;
-            }
-
-            .form-actions button {
-                flex: 1;
-            }
-
-            .qr-dialog-actions button {
-                width: 100%;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-decoration.dakss-brand-art { animation: none; }
+            *, *::before, *::after { scroll-behavior: auto !important; }
         }
     </style>
 </head>
@@ -641,7 +432,6 @@
 <div class="container">
 
     <!-- DASHBOARD HERO -->
-
     <section class="hero" id="admin-top">
         <div class="hero-content">
             <span class="eyebrow">DAKSS Administration</span>
@@ -649,7 +439,9 @@
             <p>Manage vehicles, staff accounts, and terminal operations in one place.</p>
             <p id="userEmail" class="muted"></p>
         </div>
-        <div class="hero-decoration dakss-brand-art" aria-hidden="true"><img src="../../assets/dakss-brand-hero.png" alt=""></div>
+        <div class="hero-decoration dakss-brand-art" aria-hidden="true">
+            <img src="../../assets/dakss-brand-hero.png" alt="">
+        </div>
     </section>
 
     <nav class="dashboard-menu" aria-label="Admin dashboard sections">
@@ -673,7 +465,6 @@
     <div id="message" class="message" role="status" aria-live="polite"></div>
 
     <!-- VEHICLE REGISTRATION -->
-
     <section class="panel" id="register-vehicle">
         <div class="section-heading">
             <div>
@@ -744,7 +535,6 @@
     </section>
 
     <!-- REGISTERED VEHICLES -->
-
     <section class="panel" id="registered-vehicles">
         <div class="section-heading">
             <div>
@@ -782,7 +572,6 @@
     </section>
 
     <!-- STAFF ACCOUNT CREATION -->
-
     <section class="panel" id="create-staff">
         <div class="section-heading">
             <div>
@@ -836,7 +625,6 @@
     </section>
 
     <!-- REGISTERED STAFF -->
-
     <section class="panel" id="registered-staff">
         <div class="section-heading">
             <div>
@@ -869,8 +657,36 @@
         </div>
     </section>
 
-    <section class="panel" id="reportsPanel"><div class="section-heading"><div><div class="section-icon">??</div><h2>Private Commuter Reports</h2><p class="muted">Visible to Admin accounts only.</p></div><button id="refreshReportsButton" class="button teal">Refresh reports</button></div><div id="reportsList" class="feature-list"><p class="table-empty">Loading private reports?</p></div></section>
-    <section class="panel" id="ratingsPanel"><div class="section-heading"><div><div class="section-icon">?</div><h2>Private Driver Ratings</h2><p class="muted">Ratings and comments are visible to Admin accounts only.</p></div><button id="refreshRatingsButton" class="button teal">Refresh ratings</button></div><div id="ratingsList" class="feature-list"><p class="table-empty">Loading private ratings?</p></div></section>
+    <!-- PRIVATE COMMUTER REPORTS -->
+    <section class="panel" id="reportsPanel">
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">📨</div>
+                <h2>Private Commuter Reports</h2>
+                <p class="muted">Visible to Admin accounts only.</p>
+            </div>
+            <button id="refreshReportsButton" class="button teal">↻ Refresh Reports</button>
+        </div>
+        <div id="reportsList" class="feature-list">
+            <p class="table-empty">Loading private reports...</p>
+        </div>
+    </section>
+
+    <!-- PRIVATE DRIVER RATINGS -->
+    <section class="panel" id="ratingsPanel">
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">⭐</div>
+                <h2>Private Driver Ratings</h2>
+                <p class="muted">Ratings and comments are visible to Admin accounts only.</p>
+            </div>
+            <button id="refreshRatingsButton" class="button teal">↻ Refresh Ratings</button>
+        </div>
+        <div id="ratingsList" class="feature-list">
+            <p class="table-empty">Loading private ratings...</p>
+        </div>
+    </section>
+
     <div class="footer">
         DAKSS · Digital Arrival and Knowledge-Sharing System
     </div>
@@ -878,7 +694,6 @@
 </div>
 
 <!-- QR CODE DIALOG -->
-
 <dialog id="qrDialog">
     <h2>Vehicle QR Code</h2>
     <p id="qrVehiclePlate" class="muted"></p>
@@ -958,7 +773,8 @@
 
         await Promise.all([
             loadVehicles(),
-            loadStaff()
+            loadStaff(),
+            loadPrivateInbox()
         ]);
     });
 
@@ -982,39 +798,135 @@
     }
 
     // ==========================================
-    // VEHICLE MANAGEMENT
+    // PRIVATE REPORTS AND RATINGS
     // ==========================================
 
+    async function loadPrivateInbox() {
+        await Promise.all([loadPrivateReports(), loadPrivateRatings()]);
+    }
 
-    async function loadPrivateInbox() { await Promise.all([loadPrivateReports(), loadPrivateRatings()]); }
     async function loadPrivateReports() {
-        const container=document.getElementById("reportsList"); container.replaceChildren();
+        const container = document.getElementById("reportsList");
+        container.replaceChildren();
+
         try {
-            const result=await apiGet("/api/reports/admin");
-            if(!result.reports.length){container.textContent="No commuter reports have been submitted.";return;}
-            for(const report of result.reports){
-                const card=document.createElement("article");card.className="feature-card";
-                const heading=document.createElement("h3");heading.textContent=report.type+": "+report.title;
-                const identity=document.createElement("p");identity.textContent="From "+report.commuter.name+" ("+report.commuter.email+") ? "+new Date(report.createdAt).toLocaleString()+" ? Ref "+report.id;
-                const details=document.createElement("p");details.textContent=report.description;
-                const item=document.createElement("p");item.textContent=report.itemDescription?"Lost item: "+report.itemDescription:"";
-                const context=document.createElement("p");context.textContent=[report.plate&&"Vehicle: "+report.plate,report.contact&&"Contact: "+report.contact].filter(Boolean).join(" ? ");
-                const status=document.createElement("select");for(const value of ["open","in-review","resolved","closed"]){const option=document.createElement("option");option.value=value;option.textContent=value;option.selected=report.status===value;status.append(option);}
-                const update=document.createElement("button");update.className="button primary";update.textContent="Update status";
-                update.addEventListener("click",async()=>{update.disabled=true;try{await apiPatch("/api/reports/admin/"+encodeURIComponent(report.id),{status:status.value});showMessage("Report status updated.","success");await loadPrivateReports();}catch(error){showMessage(error.message,"error");update.disabled=false;}});
-                card.append(heading,identity,details,item,context,status,update);container.append(card);
+            const result = await apiGet("/api/reports/admin");
+
+            if (!result.reports.length) {
+                const empty = document.createElement("p");
+                empty.className = "table-empty";
+                empty.textContent = "No commuter reports have been submitted.";
+                container.appendChild(empty);
+                return;
             }
-        }catch(error){container.textContent=error.message;}
+
+            for (const report of result.reports) {
+                const card = document.createElement("article");
+                card.className = "feature-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = report.type + ": " + report.title;
+
+                const identity = document.createElement("p");
+                identity.textContent =
+                    "From " + report.commuter.name + " (" + report.commuter.email + ") · " +
+                    new Date(report.createdAt).toLocaleString() + " · Ref " + report.id;
+
+                const details = document.createElement("p");
+                details.textContent = report.description;
+
+                const item = document.createElement("p");
+                item.textContent = report.itemDescription
+                    ? "Lost item: " + report.itemDescription
+                    : "";
+
+                const context = document.createElement("p");
+                context.textContent = [
+                    report.plate && "Vehicle: " + report.plate,
+                    report.contact && "Contact: " + report.contact
+                ].filter(Boolean).join(" · ");
+
+                const status = document.createElement("select");
+                for (const value of ["open", "in-review", "resolved", "closed"]) {
+                    const option = document.createElement("option");
+                    option.value = value;
+                    option.textContent = value;
+                    option.selected = report.status === value;
+                    status.append(option);
+                }
+
+                const update = document.createElement("button");
+                update.className = "button primary";
+                update.textContent = "Update status";
+
+                update.addEventListener("click", async () => {
+                    update.disabled = true;
+                    try {
+                        await apiPatch(
+                            "/api/reports/admin/" + encodeURIComponent(report.id),
+                            { status: status.value }
+                        );
+                        showMessage("Report status updated.", "success");
+                        await loadPrivateReports();
+                    } catch (error) {
+                        showMessage(error.message, "error");
+                        update.disabled = false;
+                    }
+                });
+
+                card.append(heading, identity, details, item, context, status, update);
+                container.append(card);
+            }
+        } catch (error) {
+            container.textContent = error.message;
+        }
     }
+
     async function loadPrivateRatings() {
-        const container=document.getElementById("ratingsList");container.replaceChildren();
+        const container = document.getElementById("ratingsList");
+        container.replaceChildren();
+
         try {
-            const result=await apiGet("/api/ratings/admin");if(!result.ratings.length){container.textContent="No driver ratings have been submitted.";return;}
-            for(const rating of result.ratings){const card=document.createElement("article");card.className="feature-card";const heading=document.createElement("h3");heading.textContent=rating.driverName+" ? "+rating.stars+"/5 stars";const details=document.createElement("p");details.textContent="Vehicle "+rating.plate+" ? "+new Date(rating.departureTime).toLocaleString()+" ? Trip "+rating.tripId;const comment=document.createElement("p");comment.textContent=rating.comment||"No comment";card.append(heading,details,comment);container.append(card);}
-        }catch(error){container.textContent=error.message;}
+            const result = await apiGet("/api/ratings/admin");
+
+            if (!result.ratings.length) {
+                const empty = document.createElement("p");
+                empty.className = "table-empty";
+                empty.textContent = "No driver ratings have been submitted.";
+                container.appendChild(empty);
+                return;
+            }
+
+            for (const rating of result.ratings) {
+                const card = document.createElement("article");
+                card.className = "feature-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = rating.driverName + " · " + rating.stars + "/5 stars";
+
+                const details = document.createElement("p");
+                details.textContent =
+                    "Vehicle " + rating.plate + " · " +
+                    new Date(rating.departureTime).toLocaleString() +
+                    " · Trip " + rating.tripId;
+
+                const comment = document.createElement("p");
+                comment.textContent = rating.comment || "No comment";
+
+                card.append(heading, details, comment);
+                container.append(card);
+            }
+        } catch (error) {
+            container.textContent = error.message;
+        }
     }
-    document.getElementById("refreshReportsButton").addEventListener("click",loadPrivateReports);
-    document.getElementById("refreshRatingsButton").addEventListener("click",loadPrivateRatings);
+
+    document.getElementById("refreshReportsButton").addEventListener("click", loadPrivateReports);
+    document.getElementById("refreshRatingsButton").addEventListener("click", loadPrivateRatings);
+
+    // ==========================================
+    // VEHICLE MANAGEMENT
+    // ==========================================
 
     async function loadVehicles() {
         vehicleTableBody.replaceChildren();
@@ -1183,11 +1095,8 @@
             };
 
             qrImage.src = currentQRData.dataUrl;
-            qrVehiclePlate.textContent =
-                "Vehicle: " + currentQRData.plate;
-
-            qrIdentifier.textContent =
-                "QR ID: " + currentQRData.qrCodeId;
+            qrVehiclePlate.textContent = "Vehicle: " + currentQRData.plate;
+            qrIdentifier.textContent = "QR ID: " + currentQRData.qrCodeId;
 
             if (!qrDialog.open) {
                 qrDialog.showModal();
@@ -1259,39 +1168,7 @@
                     @media print {
                         body { padding: 10px; }
                     }
-                    /* Horizontal staff section tabs */
-        body { padding-left: 0 !important; }
-        .dashboard-sidebar, .dashboard-overlay, .dashboard-menu-toggle { display: none !important; }
-        .dashboard-tabs { position: sticky; top: 8px; z-index: 30; display: flex; gap: 7px; align-items: center; justify-content: center; overflow-x: auto; white-space: nowrap; padding: 10px 14px; margin: 8px auto 20px; max-width: 1380px; border: 1px solid rgba(255,255,255,.78); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(235,247,251,.58)); box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); scrollbar-width: thin; }
-        .dashboard-tabs a { flex: 0 0 auto; padding: 9px 13px; border: 1px solid rgba(255,255,255,.42); border-radius: 12px; color: #243B53; background: rgba(255,255,255,.22); text-decoration: none; font-size: 13px; font-weight: 700; transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
-        .dashboard-tabs a:hover, .dashboard-tabs a:focus-visible { color: #102A43; border-color: rgba(255,255,255,.92); background: rgba(255,255,255,.82); box-shadow: 0 5px 14px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.98); transform: translateY(-1px); outline: none; }
-        @media (max-width: 900px) { body { padding-left: 0 !important; } .topbar { padding-left: 5% !important; } .dashboard-tabs { margin-left: 12px; margin-right: 12px; justify-content: flex-start; } }
-
-        /* Brand heading typography and supplied logo art */
-        .dakss-brand-art { overflow: hidden; border-radius: 13px; }
-        .dakss-brand-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-        .hero h1, .hero h2, .hero-copy h1, .login-heading h2, h1, h2 { font-family: "Orbitron", Arial, sans-serif; }
-        .brand-name, .brand h1, .brand-tagline, .eyebrow, .hero-tag, .hero-label, .small-label { font-family: "Audiowide", Arial, sans-serif; }        .hero-decoration.dakss-brand-art { right: 24px; bottom: 14px; width: min(27vw, 300px); height: auto; aspect-ratio: 1.55; opacity: 1; transform: none; }
-        @media (max-width: 760px) { .hero-decoration.dakss-brand-art { display: block; position: relative; inset: auto; width: min(100%, 290px); margin: 16px auto 0; } }
-
-        .dakss-brand-art {
-            border: 1px solid rgba(180, 237, 248, 0.58);
-            box-shadow: 0 0 8px rgba(111, 207, 231, 0.34), 0 0 18px rgba(48, 143, 204, 0.16);
-            animation: dakss-logo-float 6s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        @keyframes dakss-logo-float {
-    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    25% { transform: translate3d(4px, -7px, 0) rotate(0.45deg); }
-    50% { transform: translate3d(0, -12px, 0) rotate(0deg); }
-    75% { transform: translate3d(-4px, -7px, 0) rotate(-0.45deg); }
-}
-
-        @media (prefers-reduced-motion: reduce) {
-            .dakss-brand-art { animation: none; will-change: auto; }
-        }
-    </style>
+                </style>
             </head>
             <body>
                 <h2>DAKSS Vehicle Identification</h2>
@@ -1545,7 +1422,7 @@
             const actions = document.createElement("div");
             actions.className = "actions";
 
-            // EXISTING ACTIVATE / DEACTIVATE BUTTON
+            // ACTIVATE / DEACTIVATE BUTTON
             const statusButton = document.createElement("button");
             statusButton.type = "button";
             statusButton.dataset.action = "toggle-staff";
@@ -1565,7 +1442,7 @@
 
             actions.appendChild(statusButton);
 
-            // NEW PERMANENT DELETE BUTTON
+            // PERMANENT DELETE BUTTON
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.className = "danger";
