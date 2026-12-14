@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAKSS | Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 
 
     <style>
@@ -1187,7 +1190,39 @@
                     @media print {
                         body { padding: 10px; }
                     }
-                </style>
+                    /* Horizontal staff section tabs */
+        body { padding-left: 0 !important; }
+        .dashboard-sidebar, .dashboard-overlay, .dashboard-menu-toggle { display: none !important; }
+        .dashboard-tabs { position: sticky; top: 8px; z-index: 30; display: flex; gap: 7px; align-items: center; justify-content: center; overflow-x: auto; white-space: nowrap; padding: 10px 14px; margin: 8px auto 20px; max-width: 1380px; border: 1px solid rgba(255,255,255,.78); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(235,247,251,.58)); box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); scrollbar-width: thin; }
+        .dashboard-tabs a { flex: 0 0 auto; padding: 9px 13px; border: 1px solid rgba(255,255,255,.42); border-radius: 12px; color: #243B53; background: rgba(255,255,255,.22); text-decoration: none; font-size: 13px; font-weight: 700; transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+        .dashboard-tabs a:hover, .dashboard-tabs a:focus-visible { color: #102A43; border-color: rgba(255,255,255,.92); background: rgba(255,255,255,.82); box-shadow: 0 5px 14px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.98); transform: translateY(-1px); outline: none; }
+        @media (max-width: 900px) { body { padding-left: 0 !important; } .topbar { padding-left: 5% !important; } .dashboard-tabs { margin-left: 12px; margin-right: 12px; justify-content: flex-start; } }
+
+        /* Brand heading typography and supplied logo art */
+        .dakss-brand-art { overflow: hidden; border-radius: 13px; }
+        .dakss-brand-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .hero h1, .hero h2, .hero-copy h1, .login-heading h2, h1, h2 { font-family: "Orbitron", Arial, sans-serif; }
+        .brand-name, .brand h1, .brand-tagline, .eyebrow, .hero-tag, .hero-label, .small-label { font-family: "Audiowide", Arial, sans-serif; }        .hero-decoration.dakss-brand-art { right: 24px; bottom: 14px; width: min(27vw, 300px); height: auto; aspect-ratio: 1.55; opacity: 1; transform: none; }
+        @media (max-width: 760px) { .hero-decoration.dakss-brand-art { display: block; position: relative; inset: auto; width: min(100%, 290px); margin: 16px auto 0; } }
+
+        .dakss-brand-art {
+            border: 1px solid rgba(180, 237, 248, 0.58);
+            box-shadow: 0 0 8px rgba(111, 207, 231, 0.34), 0 0 18px rgba(48, 143, 204, 0.16);
+            animation: dakss-logo-float 6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes dakss-logo-float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    25% { transform: translate3d(4px, -7px, 0) rotate(0.45deg); }
+    50% { transform: translate3d(0, -12px, 0) rotate(0deg); }
+    75% { transform: translate3d(-4px, -7px, 0) rotate(-0.45deg); }
+}
+
+        @media (prefers-reduced-motion: reduce) {
+            .dakss-brand-art { animation: none; will-change: auto; }
+        }
+    </style>
             </head>
             <body>
                 <h2>DAKSS Vehicle Identification</h2>
