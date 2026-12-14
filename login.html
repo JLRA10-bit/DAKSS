@@ -189,10 +189,31 @@
         .transport-illustration {
             position: relative;
             margin-top: 45px;
-            height: 175px;
+            min-height: 205px;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .login-brand-art {
+            display: block;
+            width: min(100%, 380px);
+            aspect-ratio: 1.56;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 14px;
+            filter: drop-shadow(0 0 12px rgba(114,201,216,.34)) drop-shadow(0 12px 18px rgba(0,0,0,.18));
+            animation: login-logo-float 5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes login-logo-float {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -9px, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .login-brand-art { animation: none; will-change: auto; }
         }
 
         .road {
@@ -630,25 +651,7 @@
                 </div>
 
                 <div class="transport-illustration">
-
-                    <div class="road"></div>
-
-                    <div class="bus">
-                        <div class="bus-front"></div>
-
-                        <div class="bus-windows">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div class="bus-stripe"></div>
-                        <div class="bus-light"></div>
-
-                        <div class="wheel left"></div>
-                        <div class="wheel right"></div>
-                    </div>
-
+                    <img class="login-brand-art" src="assets/dakss-brand-hero.png" alt="DAKSS — Ride, Connect, Explore">
                 </div>
 
             </div>
