@@ -186,6 +186,75 @@
             pointer-events: none;
         }
 
+        /* Keep admin controls readable while giving large surfaces a glass finish. */
+        .dashboard-menu {
+            position: sticky;
+            top: 10px;
+            z-index: 20;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(232,246,250,.72));
+            box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+        }
+
+        .dashboard-menu a { border: 1px solid transparent; transition: .2s ease; }
+        .dashboard-menu a:hover, .dashboard-menu a:focus-visible {
+            border-color: rgba(255,255,255,.9);
+            background: rgba(255,255,255,.8);
+            box-shadow: 0 5px 14px rgba(16,42,67,.1), inset 0 1px 0 #fff;
+        }
+
+        .panel {
+            border-color: rgba(255,255,255,.86);
+            background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(241,248,251,.76));
+            box-shadow: 0 14px 36px rgba(16,42,67,.09), inset 0 1px 0 rgba(255,255,255,.96);
+            backdrop-filter: blur(14px) saturate(145%);
+            -webkit-backdrop-filter: blur(14px) saturate(145%);
+        }
+
+        .hero-decoration.dakss-brand-art {
+            right: 16px;
+            bottom: -4px;
+            width: min(34vw, 360px);
+            height: 230px;
+            opacity: 1;
+            transform: none;
+            border-radius: 15px;
+            filter: drop-shadow(0 0 12px rgba(104,206,235,.35));
+            animation: admin-logo-float 6s ease-in-out infinite;
+        }
+
+        .hero-decoration.dakss-brand-art img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .hero {
+            border: 1px solid rgba(255,255,255,.3);
+            background: linear-gradient(120deg, rgba(16,42,67,.96), rgba(23,107,135,.9));
+            box-shadow: 0 18px 42px rgba(16,42,67,.17), inset 0 1px 0 rgba(255,255,255,.24);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+        }
+
+        @keyframes admin-logo-float {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -9px; }
+        }
+
+        @media (max-width: 720px) {
+            .hero-decoration.dakss-brand-art { position: relative; inset: auto; display: block; width: min(100%, 330px); height: 210px; margin: 14px auto 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-decoration.dakss-brand-art { animation: none; }
+        }
+
         .eyebrow {
             display: inline-block;
             color: #BDECF3;
@@ -580,7 +649,7 @@
             <p>Manage vehicles, staff accounts, and terminal operations in one place.</p>
             <p id="userEmail" class="muted"></p>
         </div>
-        <div class="hero-decoration" aria-hidden="true">🚌</div>
+        <div class="hero-decoration dakss-brand-art" aria-hidden="true"><img src="../../assets/dakss-brand-hero.png" alt=""></div>
     </section>
 
     <nav class="dashboard-menu" aria-label="Admin dashboard sections">
