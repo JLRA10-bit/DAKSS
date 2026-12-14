@@ -26,20 +26,23 @@ export async function apiRequest(endpoint, options = {}) {
     const {
         method = "GET",
         body = undefined,
-        authRequired = true
+        authRequired = true,
+        authOptional = false
     } = options;
 
     const headers = {};
 
-    if (authRequired) {
+    if (authRequired || authOptional) {
         const user = auth.currentUser;
 
-        if (!user) {
+        if (!user && authRequired) {
             throw new Error("You must log in first.");
         }
 
-        const idToken = await user.getIdToken();
-        headers.Authorization = `Bearer ${idToken}`;
+        if (user) {
+            const idToken = await user.getIdToken();
+            headers.Authorization = `Bearer ${idToken}`;
+        }
     }
 
     if (body !== undefined) {

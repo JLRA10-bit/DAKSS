@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,100 +6,332 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAKSS | Admin Dashboard</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        * { box-sizing: border-box; }
+        :root {
+            --navy: #102A43;
+            --teal: #176B87;
+            --cyan: #DFF3F7;
+            --background: #F4F8FA;
+            --white: #FFFFFF;
+            --text: #243B53;
+            --muted: #627D98;
+            --border: #D9E4EC;
+            --green: #15803D;
+            --green-bg: #DCFCE7;
+            --red: #B42318;
+            --red-bg: #FEE4E2;
+            --amber: #A16207;
+            --amber-bg: #FEF3C7;
+            --shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #eef2f7;
             margin: 0;
-            padding: 30px;
-            color: #263445;
+            padding: 28px;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
             visibility: hidden;
         }
 
-        .container { max-width: 1200px; margin: auto; }
-
-        .panel {
-            background: white;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        button, input, select {
+            font: inherit;
         }
 
-        h1, h2 { color: #17365d; }
+        button {
+            cursor: pointer;
+            border: none;
+            transition: 0.2s ease;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .container {
+            max-width: 1380px;
+            margin: auto;
+        }
+
+        .panel {
+            background: var(--white);
+            padding: 27px;
+            margin-bottom: 22px;
+            border: 1px solid #E8EFF4;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Manrope", sans-serif;
+            color: var(--navy);
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: clamp(25px, 4vw, 34px);
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        h2 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, var(--navy), #176B87);
+            color: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 25px rgba(16, 42, 67, 0.13);
+        }
+
+        .hero h1,
+        .hero p {
+            color: white;
+        }
+
+        .hero p {
+            opacity: 0.85;
+            margin-bottom: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: 45px;
+            bottom: -35px;
+            font-size: 145px;
+            opacity: 0.10;
+            transform: rotate(-10deg);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #BDECF3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .feature-list { display: grid; gap: 12px; }
+        .feature-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fff; }
+        .feature-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .feature-card select { padding: 8px; margin-right: 8px; }
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
             gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading p {
+            margin-bottom: 0;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 15px;
+            gap: 19px;
         }
 
-        .field { display: flex; flex-direction: column; gap: 7px; }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
 
-        label { font-weight: bold; font-size: 14px; }
+        label {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 13px;
+        }
 
         input, select {
             width: 100%;
-            padding: 11px;
-            border: 1px solid #ccd5df;
-            border-radius: 6px;
+            min-height: 45px;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #FBFDFE;
+            color: var(--text);
             font-size: 14px;
+            outline: none;
+            transition: 0.2s ease;
         }
 
-        button {
-            padding: 11px 17px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
+        input:focus, select:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(23, 107, 135, 0.12);
         }
 
-        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        input:disabled {
+            background: #EDF2F6;
+            color: var(--muted);
+        }
 
-        .primary { background: #17365d; color: white; }
-        .secondary { background: #64748b; color: white; }
-        .danger { background: #c0392b; color: white; }
-        .edit { background: #e5a000; color: #222; }
-        .qr-button { background: #0f766e; color: white; }
-
-        .actions, .form-actions {
+        .form-actions {
             display: flex;
-            gap: 8px;
             flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 23px;
         }
 
-        .form-actions { margin-top: 20px; }
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            min-height: 41px;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .primary:hover {
+            background: #1B4965;
+        }
+
+        .teal {
+            background: var(--teal);
+            color: white;
+        }
+
+        .teal:hover {
+            background: #12566D;
+        }
+
+        .secondary {
+            background: #E9F0F5;
+            color: var(--navy);
+        }
+
+        .secondary:hover {
+            background: #DCE7EF;
+        }
+
+        .danger {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .danger:hover {
+            background: #FECACA;
+        }
+
+        .edit {
+            background: var(--amber-bg);
+            color: var(--amber);
+        }
+
+        .edit:hover {
+            background: #FDE68A;
+        }
+
+        .qr-button {
+            background: var(--cyan);
+            color: var(--teal);
+        }
+
+        .qr-button:hover {
+            background: #C8EAF0;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .actions button {
+            padding: 8px 11px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
 
         .message {
             display: none;
-            padding: 12px;
-            border-radius: 6px;
+            padding: 14px 17px;
+            border-radius: 10px;
             margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
         }
 
         .message.success {
             display: block;
-            background: #dcfce7;
-            color: #166534;
+            background: var(--green-bg);
+            color: var(--green);
         }
 
         .message.error {
             display: block;
-            background: #fee2e2;
-            color: #991b1b;
+            background: var(--red-bg);
+            color: var(--red);
         }
 
-        .table-wrapper { overflow-x: auto; }
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
 
         table {
             width: 100%;
@@ -108,27 +340,102 @@
         }
 
         th, td {
-            padding: 13px;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 13px;
+            border-bottom: 1px solid #E8EFF4;
             text-align: left;
-            font-size: 13px;
+            font-size: 12px;
+            vertical-align: middle;
         }
 
-        th { background: #f1f5f9; color: #17365d; }
+        th {
+            background: #EDF5F8;
+            color: var(--navy);
+            font-weight: 800;
+            white-space: nowrap;
+        }
 
-        .muted { color: #64748b; font-size: 13px; }
+        td {
+            color: var(--text);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #F8FBFC;
+        }
+
+        .count-label {
+            display: inline-block;
+            padding: 7px 11px;
+            background: var(--cyan);
+            color: var(--teal);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 8px 0 14px;
+        }
+
+        .table-empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+        }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .subsection {
+            padding: 18px;
+            background: #F8FBFC;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .subsection + .subsection {
+            margin-top: 18px;
+        }
+
+        .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--cyan);
+            color: var(--teal);
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 23px 0;
+        }
 
         dialog {
-            border: none;
-            border-radius: 12px;
-            padding: 25px;
-            width: min(420px, calc(100% - 30px));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            width: min(440px, calc(100% - 30px));
             text-align: center;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+            box-shadow: 0 15px 50px rgba(16, 42, 67, 0.25);
         }
 
         dialog::backdrop {
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(16, 42, 67, 0.68);
+            backdrop-filter: blur(3px);
+        }
+
+        dialog h2 {
+            margin-bottom: 7px;
         }
 
         .qr-preview {
@@ -137,13 +444,20 @@
             height: auto;
             display: block;
             margin: 20px auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            background: white;
         }
 
         .qr-id {
             overflow-wrap: anywhere;
             font-size: 12px;
-            color: #64748b;
+            color: var(--muted);
             margin: 12px 0;
+            padding: 10px;
+            background: #F4F8FA;
+            border-radius: 8px;
         }
 
         .qr-dialog-actions {
@@ -154,9 +468,65 @@
             margin-top: 20px;
         }
 
-        @media (max-width: 650px) {
-            body { padding: 12px; }
-            .form-grid { grid-template-columns: 1fr; }
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 8px 0 20px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 13px;
+            }
+
+            .panel {
+                padding: 19px;
+                border-radius: 14px;
+            }
+
+            .hero {
+                padding: 25px 21px;
+            }
+
+            .hero-decoration {
+                right: 5px;
+                font-size: 100px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                flex-direction: column;
+            }
+
+            .section-heading > button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .header {
+                align-items: flex-start;
+            }
+
+            .header > button {
+                width: 100%;
+            }
+
+            .form-actions button {
+                flex: 1;
+            }
+
+            .qr-dialog-actions button {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -164,22 +534,38 @@
 <body>
 <div class="container">
 
-    <section class="panel">
-        <div class="header">
-            <div>
-                <h1>DAKSS Admin Dashboard</h1>
-                <p>Vehicle and Staff Management</p>
-                <p id="userEmail" class="muted"></p>
-            </div>
-            <button id="logoutButton" class="danger">Logout</button>
+    <!-- DASHBOARD HERO -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">DAKSS Administration</span>
+            <h1>Admin Dashboard</h1>
+            <p>Manage vehicles, staff accounts, and terminal operations in one place.</p>
+            <p id="userEmail" class="muted"></p>
         </div>
+        <div class="hero-decoration" aria-hidden="true">🚌</div>
     </section>
+
+    <div class="header" style="margin-bottom: 20px;">
+        <div>
+            <h2>System Management</h2>
+            <p class="muted">Administrative control center · Terminal A and Terminal B</p>
+        </div>
+        <button id="logoutButton" class="button danger">Logout</button>
+    </div>
 
     <div id="message" class="message" role="status" aria-live="polite"></div>
 
+    <!-- VEHICLE REGISTRATION -->
+
     <section class="panel">
-        <h2 id="formTitle">Register New Vehicle</h2>
-        <p class="muted">Enter the vehicle information below. Fields marked with an asterisk are required.</p>
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">🚌</div>
+                <h2 id="formTitle">Register New Vehicle</h2>
+                <p class="muted">Add a vehicle to the DAKSS system. Fields marked with an asterisk are required.</p>
+            </div>
+        </div>
 
         <form id="vehicleForm">
             <input type="hidden" id="originalCardUID">
@@ -207,12 +593,13 @@
 
                 <div class="field">
                     <label for="capacity">Vehicle Capacity *</label>
-                    <input type="number" id="capacity" min="1" step="1" required>
+                    <input type="number" id="capacity" min="1" step="1" required placeholder="Enter passenger capacity">
                 </div>
 
                 <div class="field">
                     <label for="driver">Driver Firebase UID</label>
                     <input type="text" id="driver" placeholder="Leave blank if unassigned">
+                    <p class="form-note">Optional. Assign an existing Driver account.</p>
                 </div>
 
                 <div class="field">
@@ -234,22 +621,25 @@
             </div>
 
             <div class="form-actions">
-                <button type="submit" id="saveButton" class="primary">Register Vehicle</button>
-                <button type="button" id="cancelButton" class="secondary" hidden>Cancel Editing</button>
+                <button type="submit" id="saveButton" class="button primary">Register Vehicle</button>
+                <button type="button" id="cancelButton" class="button secondary" hidden>Cancel Editing</button>
             </div>
         </form>
     </section>
 
+    <!-- REGISTERED VEHICLES -->
+
     <section class="panel">
-        <div class="header">
+        <div class="section-heading">
             <div>
+                <div class="section-icon">📋</div>
                 <h2>Registered Vehicles</h2>
-                <p class="muted">Vehicle records retrieved from the DAKSS backend.</p>
+                <p class="muted">View and manage vehicle records retrieved from the DAKSS backend.</p>
             </div>
-            <button id="refreshButton" class="primary">Refresh Vehicles</button>
+            <button id="refreshButton" class="button teal">↻ Refresh Vehicles</button>
         </div>
 
-        <p id="vehicleCount" class="muted">Loading vehicles...</p>
+        <p id="vehicleCount" class="count-label">Loading vehicles...</p>
 
         <div class="table-wrapper">
             <table>
@@ -268,31 +658,39 @@
                     </tr>
                 </thead>
                 <tbody id="vehicleTableBody">
-                    <tr><td colspan="10">Loading vehicles...</td></tr>
+                    <tr><td colspan="10" class="table-empty">Loading vehicles...</td></tr>
                 </tbody>
             </table>
         </div>
+        <p class="form-note" style="margin-top: 12px;">Tip: On smaller screens, swipe horizontally to view all table columns.</p>
     </section>
 
+    <!-- STAFF ACCOUNT CREATION -->
+
     <section class="panel">
-        <h2>Create Staff Account</h2>
-        <p class="muted">Create an account for an Admin, Operator, or Driver.</p>
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">👥</div>
+                <h2>Create Staff Account</h2>
+                <p class="muted">Create an account for an Admin, Operator, or Driver.</p>
+            </div>
+        </div>
 
         <form id="staffForm">
             <div class="form-grid">
                 <div class="field">
                     <label for="staffFullName">Full Name *</label>
-                    <input type="text" id="staffFullName" required>
+                    <input type="text" id="staffFullName" required placeholder="Enter full name">
                 </div>
 
                 <div class="field">
                     <label for="staffEmail">Email Address *</label>
-                    <input type="email" id="staffEmail" required>
+                    <input type="email" id="staffEmail" required placeholder="staff@example.com">
                 </div>
 
                 <div class="field">
                     <label for="staffPassword">Temporary Password *</label>
-                    <input type="password" id="staffPassword" minlength="6" required>
+                    <input type="password" id="staffPassword" minlength="6" required placeholder="At least 6 characters">
                 </div>
 
                 <div class="field">
@@ -310,26 +708,30 @@
                         <option value="terminalA">Terminal A</option>
                         <option value="terminalB">Terminal B</option>
                     </select>
-                    <p class="muted">Each Operator is assigned to exactly one terminal.</p>
+                    <p class="form-note">Each Operator is assigned to exactly one terminal.</p>
                 </div>
             </div>
 
             <div class="form-actions">
-                <button type="submit" id="createStaffButton" class="primary">Create Staff Account</button>
-                <button type="button" id="refreshStaffButton" class="secondary">Refresh Staff</button>
+                <button type="submit" id="createStaffButton" class="button primary">+ Create Staff Account</button>
+                <button type="button" id="refreshStaffButton" class="button secondary">↻ Refresh Staff</button>
             </div>
         </form>
     </section>
 
+    <!-- REGISTERED STAFF -->
+
     <section class="panel">
-        <div class="header">
+        <div class="section-heading">
             <div>
+                <div class="section-icon">🪪</div>
                 <h2>Registered Staff</h2>
-                <p class="muted">Manage staff accounts and their access status. Permanent deletion cannot be undone.</p>
+                <p class="muted">Manage staff accounts, assigned terminals, and account access.</p>
+                <p class="form-note">Permanent deletion cannot be undone.</p>
             </div>
         </div>
 
-        <p id="staffCount" class="muted">Loading staff records...</p>
+        <p id="staffCount" class="count-label">Loading staff records...</p>
 
         <div class="table-wrapper">
             <table>
@@ -345,13 +747,21 @@
                     </tr>
                 </thead>
                 <tbody id="staffTableBody">
-                    <tr><td colspan="7">Loading staff records...</td></tr>
+                    <tr><td colspan="7" class="table-empty">Loading staff records...</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
 
+    <section class="panel" id="reportsPanel"><div class="section-heading"><div><div class="section-icon">??</div><h2>Private Commuter Reports</h2><p class="muted">Visible to Admin accounts only.</p></div><button id="refreshReportsButton" class="button teal">Refresh reports</button></div><div id="reportsList" class="feature-list"><p class="table-empty">Loading private reports?</p></div></section>
+    <section class="panel" id="ratingsPanel"><div class="section-heading"><div><div class="section-icon">?</div><h2>Private Driver Ratings</h2><p class="muted">Ratings and comments are visible to Admin accounts only.</p></div><button id="refreshRatingsButton" class="button teal">Refresh ratings</button></div><div id="ratingsList" class="feature-list"><p class="table-empty">Loading private ratings?</p></div></section>
+    <div class="footer">
+        DAKSS · Digital Arrival and Knowledge-Sharing System
+    </div>
+
 </div>
+
+<!-- QR CODE DIALOG -->
 
 <dialog id="qrDialog">
     <h2>Vehicle QR Code</h2>
@@ -366,8 +776,8 @@
     </p>
 
     <div class="qr-dialog-actions">
-        <button type="button" id="printQRButton" class="primary">Print QR Code</button>
-        <button type="button" id="closeQRButton" class="secondary">Close</button>
+        <button type="button" id="printQRButton" class="button primary">Print QR Code</button>
+        <button type="button" id="closeQRButton" class="button secondary">Close</button>
     </div>
 </dialog>
 
@@ -459,6 +869,37 @@
     // VEHICLE MANAGEMENT
     // ==========================================
 
+
+    async function loadPrivateInbox() { await Promise.all([loadPrivateReports(), loadPrivateRatings()]); }
+    async function loadPrivateReports() {
+        const container=document.getElementById("reportsList"); container.replaceChildren();
+        try {
+            const result=await apiGet("/api/reports/admin");
+            if(!result.reports.length){container.textContent="No commuter reports have been submitted.";return;}
+            for(const report of result.reports){
+                const card=document.createElement("article");card.className="feature-card";
+                const heading=document.createElement("h3");heading.textContent=report.type+": "+report.title;
+                const identity=document.createElement("p");identity.textContent="From "+report.commuter.name+" ("+report.commuter.email+") ? "+new Date(report.createdAt).toLocaleString()+" ? Ref "+report.id;
+                const details=document.createElement("p");details.textContent=report.description;
+                const item=document.createElement("p");item.textContent=report.itemDescription?"Lost item: "+report.itemDescription:"";
+                const context=document.createElement("p");context.textContent=[report.plate&&"Vehicle: "+report.plate,report.contact&&"Contact: "+report.contact].filter(Boolean).join(" ? ");
+                const status=document.createElement("select");for(const value of ["open","in-review","resolved","closed"]){const option=document.createElement("option");option.value=value;option.textContent=value;option.selected=report.status===value;status.append(option);}
+                const update=document.createElement("button");update.className="button primary";update.textContent="Update status";
+                update.addEventListener("click",async()=>{update.disabled=true;try{await apiPatch("/api/reports/admin/"+encodeURIComponent(report.id),{status:status.value});showMessage("Report status updated.","success");await loadPrivateReports();}catch(error){showMessage(error.message,"error");update.disabled=false;}});
+                card.append(heading,identity,details,item,context,status,update);container.append(card);
+            }
+        }catch(error){container.textContent=error.message;}
+    }
+    async function loadPrivateRatings() {
+        const container=document.getElementById("ratingsList");container.replaceChildren();
+        try {
+            const result=await apiGet("/api/ratings/admin");if(!result.ratings.length){container.textContent="No driver ratings have been submitted.";return;}
+            for(const rating of result.ratings){const card=document.createElement("article");card.className="feature-card";const heading=document.createElement("h3");heading.textContent=rating.driverName+" ? "+rating.stars+"/5 stars";const details=document.createElement("p");details.textContent="Vehicle "+rating.plate+" ? "+new Date(rating.departureTime).toLocaleString()+" ? Trip "+rating.tripId;const comment=document.createElement("p");comment.textContent=rating.comment||"No comment";card.append(heading,details,comment);container.append(card);}
+        }catch(error){container.textContent=error.message;}
+    }
+    document.getElementById("refreshReportsButton").addEventListener("click",loadPrivateReports);
+    document.getElementById("refreshRatingsButton").addEventListener("click",loadPrivateRatings);
+
     async function loadVehicles() {
         vehicleTableBody.replaceChildren();
 
@@ -502,6 +943,7 @@
             const cell = document.createElement("td");
             cell.colSpan = 10;
             cell.textContent = "No vehicle records found.";
+            cell.className = "table-empty";
             row.appendChild(cell);
             vehicleTableBody.appendChild(row);
             return;
@@ -918,6 +1360,7 @@
             const cell = document.createElement("td");
             cell.colSpan = 7;
             cell.textContent = "No staff records found.";
+            cell.className = "table-empty";
             row.appendChild(cell);
             staffTableBody.appendChild(row);
             return;

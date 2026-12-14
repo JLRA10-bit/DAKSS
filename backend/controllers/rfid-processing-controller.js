@@ -234,8 +234,9 @@ async function processVehicleScanInternal(
     ).push().key;
 
     const logKey = database.ref("logs").push().key;
+    const tripKey = database.ref("logs").push().key;
 
-    if (!queueKey || !incomingKey || !logKey) {
+    if (!queueKey || !incomingKey || !logKey || !tripKey) {
         throw new Error("Unable to generate Firebase record keys.");
     }
 
@@ -360,6 +361,7 @@ async function processVehicleScanInternal(
                 }
 
                 eventType = "departure";
+                vehicle.activeTripId = tripKey;
 
                 const expectedArrival =
                     now + travelMinutes * 60 * 1000;
@@ -403,6 +405,7 @@ async function processVehicleScanInternal(
                 }
 
                 eventType = "arrival";
+                if (!vehicle.activeTripId) return;
 
                 // Find active incoming records for this vehicle.
 
@@ -514,10 +517,13 @@ async function processVehicleScanInternal(
                 plate: vehicle.plate,
                 terminalId,
                 type: eventType,
+                tripId: vehicle.activeTripId,
+                driverUID: vehicle.driver || null,
                 timestamp: now,
                 method,
                 recordedBy
             };
+            if (eventType === "arrival") vehicle.activeTripId = null;
 
             // Commit all related database changes together.
 

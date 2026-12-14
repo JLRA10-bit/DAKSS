@@ -1,0 +1,10 @@
+const express = require("express");
+const verifyCommuter = require("../middleware/verify-commuter");
+const optionalCommuter = require("../middleware/optional-commuter");
+const { listPosts, createPost, toggleLike, addComment } = require("../controllers/community-controller");
+const router = express.Router();
+router.get("/posts", optionalCommuter, listPosts);
+router.post("/posts", verifyCommuter, createPost);
+router.post("/posts/:postId/like", verifyCommuter, toggleLike);
+router.post("/posts/:postId/comments", verifyCommuter, addComment);
+module.exports = router;

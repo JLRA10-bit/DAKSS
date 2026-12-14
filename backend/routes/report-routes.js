@@ -1,0 +1,10 @@
+const express = require("express");
+const verifyCommuter = require("../middleware/verify-commuter");
+const verifyStaff = require("../middleware/verify-staff");
+const authorizeRole = require("../middleware/authorize-role");
+const { createReport, listReports, updateReport } = require("../controllers/report-controller");
+const router = express.Router();
+router.post("/", verifyCommuter, createReport);
+router.get("/admin", verifyStaff, authorizeRole("Admin"), listReports);
+router.patch("/admin/:reportId", verifyStaff, authorizeRole("Admin"), updateReport);
+module.exports = router;

@@ -1,0 +1,10 @@
+const express = require("express");
+const verifyCommuter = require("../middleware/verify-commuter");
+const verifyStaff = require("../middleware/verify-staff");
+const authorizeRole = require("../middleware/authorize-role");
+const { eligibleTrips, submitRating, listRatings } = require("../controllers/rating-controller");
+const router = express.Router();
+router.get("/eligible-trips", verifyCommuter, eligibleTrips);
+router.post("/:tripId", verifyCommuter, submitRating);
+router.get("/admin", verifyStaff, authorizeRole("Admin"), listRatings);
+module.exports = router;
