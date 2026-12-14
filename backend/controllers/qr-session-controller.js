@@ -1,5 +1,6 @@
 const { randomBytes } = require("crypto");
 const { database } = require("../config/firebase-admin");
+const QRCode = require("qrcode");
 
 const VALID_TERMINALS = ["terminalA", "terminalB"];
 const SESSION_LIFETIME_MS = 10 * 60 * 1000;
@@ -52,12 +53,20 @@ async function createQRSession(req, res) {
 
         await database.ref(`qrScanSessions/${sessionId}`).set(session);
 
+        const pairingURL = `${process.env.PUBLIC_APP_URL || "http://127.0.0.1:5500"}/qr-scanner.html?sessionId=${sessionId}`;
+        const qrCodeDataUrl = await QRCode.toDataURL(pairingURL, {
+            width: 280,
+            margin: 2,
+            errorCorrectionLevel: "H"
+        });
+
         return res.status(201).json({
             success: true,
             message: "QR scanning session created.",
             sessionId,
             terminalId,
-            expiresAt: session.expiresAt
+            expiresAt: session.expiresAt,
+            qrCodeDataUrl
         });
     } catch (error) {
         console.error("Create QR session error:", error);
