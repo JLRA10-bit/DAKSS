@@ -6,27 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>DAKSS | Operator Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 
 
     <style>
-        :root {
-            --navy: #102A43;
-            --teal: #176B87;
-            --cyan: #DFF3F7;
-            --background: #F4F8FA;
-            --white: #FFFFFF;
-            --text: #263B50;
-            --muted: #718096;
-            --border: #E2EAF0;
-            --success: #16845B;
-            --danger: #C0392B;
-            --warning: #B7791F;
-            --shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
-        }
-
         * {
             box-sizing: border-box;
         }
@@ -36,9 +18,8 @@
             font-size: 16px;
             background: #eef2f7;
             margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: Arial, sans-serif;
+            padding: 25px;
+            color: #263445;
             visibility: hidden;
         }
 
@@ -114,262 +95,50 @@
         h3 { font-size: 19px; }
 
         button {
-            border: none;
-            cursor: pointer;
-            font-weight: 700;
-            border-radius: 9px;
             padding: 11px 17px;
-            transition: 0.2s ease;
+            background: #17365d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
         }
 
         button:disabled {
-            opacity: 0.55;
+            opacity: 0.6;
             cursor: not-allowed;
         }
 
-        .topbar {
-            background: var(--navy);
-            color: white;
-            padding: 19px 5%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-icon {
-            width: 43px;
-            height: 43px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
-            background: var(--teal);
-            font-size: 22px;
-        }
-
-        .brand h1 {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            font-size: 20px;
-            font-weight: 800;
-        }
-
-        .brand p {
-            margin: 2px 0 0;
-            font-size: 12px;
-            color: #C7D9E8;
-        }
-
-        .topbar-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .account-label {
-            font-size: 13px;
-            color: #D8E5EF;
-        }
-
         .logout {
-            background: #C0392B;
-            color: white;
+            background: #c0392b;
         }
 
-        .logout:hover {
-            background: #A93226;
-        }
-
-        .container {
-            max-width: 1250px;
-            padding: 30px 22px 55px;
-            margin: auto;
-        }
-
-        .hero {
-            background: linear-gradient(120deg, #102A43, #176B87);
-            color: white;
-            border-radius: 18px;
-            padding: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .terminal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
-            flex-wrap: wrap;
-            box-shadow: var(--shadow);
-            margin-bottom: 24px;
         }
 
-        .hero h2 {
-            margin: 8px 0;
-            font-family: Arial, sans-serif;
-            font-size: clamp(25px, 4vw, 34px);
-        }
-
-        .hero p {
-            margin: 0;
-            color: #D7EAF2;
-            line-height: 1.6;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 30px;
-            background: rgba(255,255,255,0.15);
-            color: white;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .hero-illustration {
-            font-size: 65px;
-            opacity: 0.9;
-        }
-
-        .panel {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 23px;
-            margin-bottom: 22px;
-            box-shadow: var(--shadow);
+        .terminal-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 16px;
             min-width: 0;
         }
 
-        .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 17px;
-        }
-
-        h2, h3 {
-            font-family: Arial, sans-serif;
-            color: var(--navy);
-        }
-
-        h2 {
-            font-size: 19px;
-            margin: 0;
-        }
-
-        h3 {
-            font-size: 16px;
-            margin: 0;
-        }
-
-        .muted {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .terminal-badge {
-            background: var(--cyan);
-            color: var(--teal);
-            padding: 7px 12px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 15px;
-            margin-bottom: 22px;
-        }
-
-        .stat-card {
-            padding: 20px;
-            background: var(--cyan);
-            border: 1px solid #C8E8EF;
-            border-radius: 13px;
-        }
-
-        .stat-card .number {
-            display: block;
-            color: var(--navy);
-            font-family: Arial, sans-serif;
-            font-size: 30px;
-            font-weight: 800;
-        }
-
-        .stat-card .label {
-            color: var(--teal);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .opposite-card {
-            background: #F8FAFC;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 20px;
-        }
-
-        .opposite-card .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .summary-item {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 13px;
-        }
-
-        .summary-item strong {
-            display: block;
-            font-size: 23px;
-            color: var(--navy);
-            font-family: Arial, sans-serif;
-        }
-
-        .summary-item span {
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        .info-line {
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .info-line:last-child {
-            border-bottom: none;
-        }
-
         .table-wrapper {
-            width: 100%;
             overflow-x: auto;
         }
 
         table {
             width: 100%;
-            min-width: 620px;
             border-collapse: collapse;
+            min-width: 560px;
         }
 
         th, td {
-            padding: 13px 11px;
-            border-bottom: 1px solid var(--border);
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
             text-align: left;
             font-size: 14px;
         }
@@ -404,6 +173,7 @@
         }
 
         .empty {
+            color: #64748b;
             text-align: center;
             padding: 18px;
         }
@@ -459,7 +229,7 @@
 
         .seat-status-controls {
             display: flex;
-            gap: 7px;
+            gap: 6px;
             align-items: center;
             min-width: 190px;
         }
@@ -467,50 +237,29 @@
         .seat-status-controls select {
             min-width: 95px;
             padding: 8px;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        .seat-status-controls button {
+            padding: 8px 10px;
+            font-size: 12px;
+            white-space: nowrap;
         }
 
         .seat-status-button {
-            background: var(--teal);
-            color: white;
-            padding: 8px 11px;
-            font-size: 12px;
+            background: #087e8b;
         }
 
         .seat-status-button:hover {
-            background: var(--navy);
+            background: #06636d;
         }
 
-        .primary-button {
-            background: var(--teal);
-            color: white;
-        }
-
-        .primary-button:hover {
-            background: var(--navy);
-        }
-
-        .secondary-button {
-            background: #E9F0F5;
-            color: var(--navy);
-        }
-
-        .danger-button {
-            background: var(--danger);
-            color: white;
-        }
-
-        .qr-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
-            gap: 25px;
-            align-items: start;
-        }
+        /* QR SCANNER */
 
         .qr-scanner-container {
-            min-width: 0;
+            max-width: 650px;
+            margin-top: 18px;
         }
 
         #qrReader {
@@ -518,205 +267,51 @@
             max-width: 550px;
             margin: 15px auto;
             overflow: hidden;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: #0F172A;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #0f172a;
         }
 
         #qrReader video {
-            border-radius: 10px;
+            border-radius: 8px;
         }
 
         .qr-controls {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .qr-start-button {
+            background: #087e8b;
+        }
+
+        .qr-stop-button {
+            background: #c0392b;
         }
 
         .qr-result {
-            overflow-wrap: anywhere;
-        }
-
-        .status-message {
-            padding: 13px;
-            border-radius: 9px;
-            background: #F1F6F9;
-            color: var(--text);
-            font-size: 13px;
-            margin-top: 14px;
-            line-height: 1.5;
-        }
-
-        .success {
-            background: #DCFCE7;
-            color: #166534;
-        }
-
-        .error {
-            background: #FEE2E2;
-            color: #991B1B;
-        }
-
-        .warning {
-            background: #FEF3C7;
-            color: #92400E;
-        }
-
-        .notice-card {
-            padding: 17px;
-            border-radius: 12px;
-            background: #FFF8E8;
-            border: 1px solid #F4D99A;
-            color: #79551B;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .notice-card strong {
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .form-note {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 7px;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 20px;
-            color: var(--muted);
-            font-size: 12px;
+            word-break: break-word;
         }
 
         @media (max-width: 750px) {
-            .container {
-                padding: 18px 13px 40px;
+            body {
+                padding: 12px;
             }
 
-            .hero {
-                padding: 23px;
-            }
-
-            .hero-illustration {
-                display: none;
+            .terminal-grid {
+                grid-template-columns: 1fr;
             }
 
             .panel {
                 padding: 17px;
             }
 
-            .qr-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-grid {
-                gap: 10px;
-            }
-
-            .stat-card {
-                padding: 15px;
-            }
-
-            .stat-card .number {
-                font-size: 25px;
+            .qr-controls button {
+                flex: 1;
             }
         }
-        /* Staff side navigation */
-        body { padding-left: 258px; }
-        .dashboard-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 50; width: 258px; padding: 25px 15px; overflow-y: auto; background: #fff; border-right: 1px solid #E1EAF0; box-shadow: 5px 0 22px rgba(16,42,67,.05); transition: transform .22s ease; }
-        .dashboard-sidebar .sidebar-brand { margin: 0 10px 28px; color: #102A43; font-size: 19px; font-weight: 800; }
-        .dashboard-sidebar .sidebar-label { margin: 0 10px 10px; color: #8293A3; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
-        .dashboard-sidebar nav { display: grid; gap: 5px; }
-        .dashboard-sidebar a { display: block; padding: 11px 12px; border-radius: 9px; color: #243B53; text-decoration: none; font-size: 14px; font-weight: 600; }
-        .dashboard-sidebar a:hover, .dashboard-sidebar a:focus-visible { color: #102A43; background: #E8F3F8; outline: none; }
-        .dashboard-menu-toggle, .dashboard-overlay { display: none; }
-        @media (max-width: 900px) {
-            body { padding-left: 0 !important; }
-            .dashboard-sidebar { transform: translateX(-105%); box-shadow: 12px 0 28px rgba(16,42,67,.16); }
-            body.dashboard-sidebar-open .dashboard-sidebar { transform: translateX(0); }
-            body.dashboard-sidebar-open .dashboard-overlay { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(16,42,67,.38); }
-            .dashboard-menu-toggle { display: inline-flex; position: fixed; top: 12px; left: 12px; z-index: 60; width: 42px; height: 42px; align-items: center; justify-content: center; border: 0; border-radius: 10px; color: white; background: #176B87; font-size: 21px; cursor: pointer; }
-            .topbar { padding-left: 66px !important; }
-            body { padding-top: 0 !important; }
-        }
-        /* Horizontal staff section tabs */
-        body { padding-left: 0 !important; }
-        .dashboard-sidebar, .dashboard-overlay, .dashboard-menu-toggle { display: none !important; }
-        .dashboard-tabs { position: sticky; top: 8px; z-index: 30; display: flex; gap: 7px; align-items: center; justify-content: center; overflow-x: auto; white-space: nowrap; padding: 10px 14px; margin: 8px auto 20px; max-width: 1380px; border: 1px solid rgba(255,255,255,.78); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(235,247,251,.58)); box-shadow: 0 14px 34px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); scrollbar-width: thin; }
-        .dashboard-tabs a { flex: 0 0 auto; padding: 9px 13px; border: 1px solid rgba(255,255,255,.42); border-radius: 12px; color: #243B53; background: rgba(255,255,255,.22); text-decoration: none; font-size: 13px; font-weight: 700; transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
-        .dashboard-tabs a:hover, .dashboard-tabs a:focus-visible { color: #102A43; border-color: rgba(255,255,255,.92); background: rgba(255,255,255,.82); box-shadow: 0 5px 14px rgba(16,42,67,.12), inset 0 1px 0 rgba(255,255,255,.98); transform: translateY(-1px); outline: none; }
-        @media (max-width: 900px) { body { padding-left: 0 !important; } .topbar { padding-left: 5% !important; } .dashboard-tabs { margin-left: 12px; margin-right: 12px; justify-content: flex-start; } }
-
-        /* Brand heading typography and supplied logo art */
-        .dakss-brand-art { overflow: hidden; border-radius: 13px; }
-        .dakss-brand-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-        .hero h1, .hero h2, .hero-copy h1, .login-heading h2, h1, h2 { font-family: "Orbitron", Arial, sans-serif; }
-        .brand-name, .brand h1, .brand-tagline, .eyebrow, .hero-tag, .hero-label, .small-label { font-family: "Audiowide", Arial, sans-serif; }        .hero-illustration.dakss-brand-art { width: min(27vw, 300px); height: auto; aspect-ratio: 1.55; flex: 0 0 auto; opacity: 1; font-size: 0; }
-        @media (max-width: 750px) { .hero-illustration.dakss-brand-art { display: block; width: min(100%, 290px); margin: 16px auto 0; } }
-
-        .dakss-brand-art {
-            border: 1px solid rgba(180, 237, 248, 0.58);
-            box-shadow: 0 0 8px rgba(111, 207, 231, 0.34), 0 0 18px rgba(48, 143, 204, 0.16);
-            animation: dakss-logo-float 6s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        @keyframes dakss-logo-float {
-    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    25% { transform: translate3d(4px, -7px, 0) rotate(0.45deg); }
-    50% { transform: translate3d(0, -12px, 0) rotate(0deg); }
-    75% { transform: translate3d(-4px, -7px, 0) rotate(-0.45deg); }
-}
-
-        @media (prefers-reduced-motion: reduce) {
-            .dakss-brand-art { animation: none; will-change: auto; }
-        }
-            /* Frosted overview surfaces */
-        .hero {
-            border: 1px solid rgba(255,255,255,.28);
-            box-shadow: 0 18px 42px rgba(16,42,67,.15), inset 0 1px 0 rgba(255,255,255,.34);
-            backdrop-filter: blur(14px) saturate(150%);
-            -webkit-backdrop-filter: blur(14px) saturate(150%);
-        }
-        .panel {
-            background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(239,248,251,.72));
-            border-color: rgba(255,255,255,.92);
-            box-shadow: 0 15px 36px rgba(16,42,67,.08), inset 0 1px 0 rgba(255,255,255,.98);
-            backdrop-filter: blur(16px) saturate(155%);
-            -webkit-backdrop-filter: blur(16px) saturate(155%);
-        }
-        .stat-card {
-            background: linear-gradient(135deg, rgba(223,243,247,.88), rgba(255,255,255,.62));
-            border-color: rgba(255,255,255,.9);
-            box-shadow: 0 9px 22px rgba(16,42,67,.08), inset 0 1px 0 rgba(255,255,255,.96);
-            backdrop-filter: blur(12px) saturate(150%);
-            -webkit-backdrop-filter: blur(12px) saturate(150%);
-        }
-            /* Higher contrast for the assigned-terminal overview */
-        #terminal-overview {
-            border-left: 5px solid #176B87;
-            background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(229,245,249,.84));
-        }
-        #terminal-overview .section-heading h2 {
-            color: #0B2949;
-            font-size: 22px;
-            font-weight: 900;
-        }
-        #terminal-overview .section-heading p { color: #435F73; }
-        #terminal-overview .terminal-badge {
-            border: 1px solid #75B9C8;
-            background: #D8F1F4;
-            color: #0B5267;
-            font-weight: 800;
-        }
-        #terminal-overview .stat-card {
-            border-color: #9BCBD6;
-            background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(220,242,247,.9));
-        }
-        #terminal-overview .stat-card .number { color: #0B2949; }
-        #terminal-overview .stat-card .label { color: #0B5267; }
     </style>
 </head>
 
@@ -738,7 +333,7 @@
                 Logout
             </button>
         </div>
-    </div>
+    </section>
 
     <nav class="dashboard-menu" aria-label="Operator dashboard sections">
         <a href="#operator-top">Overview</a>
@@ -755,62 +350,144 @@
     <section class="panel" id="operator-scanner">
         <h2>Vehicle QR Scanner</h2>
 
-    <section class="hero" id="overview">
-        <div>
-            <span class="hero-tag">OPERATOR WORKSPACE</span>
-            <h2 id="welcomeTitle">Terminal Operations</h2>
-            <p id="welcomeDescription">
-                Manage your assigned terminal and monitor incoming vehicles.
+        <p class="muted">
+            Scan the assigned QR code of a registered vehicle to
+            process its arrival or departure at your assigned terminal.
+        </p>
+
+        <p class="form-note">
+            You can use your laptop webcam or smartphone camera.
+            Camera access requires permission from your browser.
+        </p>
+
+        <div class="qr-scanner-container">
+
+            <div id="qrReader"></div>
+
+            <div class="qr-controls">
+
+                <button
+                    type="button"
+                    id="startQRButton"
+                    class="qr-start-button"
+                >
+                    Start Camera
+                </button>
+
+                <button
+                    type="button"
+                    id="stopQRButton"
+                    class="qr-stop-button"
+                    disabled
+                >
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <div
+                id="qrMessage"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+            >
+                Camera is not running. Select Start Camera to begin.
+            </div>
+
+            <p id="qrLastResult" class="muted qr-result">
+                No QR code scanned yet.
             </p>
-        </div>
-        <div class="hero-illustration dakss-brand-art" aria-hidden="true"><img src="../../assets/dakss-brand-hero.png" alt=""></div>
-    </section>
 
-    <!-- OWN TERMINAL OVERVIEW -->
-
-    <section class="panel" id="terminal-overview">
-        <div class="section-heading">
-            <div>
-                <h2 id="ownTerminalHeading">My Terminal Overview</h2>
-                <p class="muted">Your assigned terminal and its current activity.</p>
-            </div>
-            <span id="ownTerminalBadge" class="terminal-badge">Assigned terminal</span>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <span id="ownQueueCount" class="number">--</span>
-                <span class="label">Vehicles Waiting</span>
-            </div>
-
-            <div class="stat-card">
-                <span id="ownIncomingCount" class="number">--</span>
-                <span class="label">Incoming Vehicles</span>
-            </div>
         </div>
     </section>
 
-    <!-- QR SCANNER -->
+    <!-- MANUAL DISPATCH -->
 
     <section class="panel" id="manual-dispatch">
         <h2>Manual Vehicle Dispatch</h2>
 
-        <div class="notice-card">
-            <strong>Admin authorization required</strong>
-            Manual dispatch for missed RFID scans is handled through the authorized Admin process. Please contact an Admin if a vehicle requires manual dispatch.
-        </div>
+        <p class="muted">
+            Use this feature when a vehicle needs to depart without
+            an RFID departure scan.
+        </p>
+
+        <form id="manualDispatchForm">
+
+            <div class="form-group">
+                <label for="dispatchUID">Vehicle RFID UID</label>
+
+                <input
+                    type="text"
+                    id="dispatchUID"
+                    placeholder="Enter or scan vehicle RFID UID"
+                    autocomplete="off"
+                    required
+                >
+
+                <p class="form-note">
+                    Enter the registered vehicle's RFID card UID.
+                    A compatible keyboard-emulating RFID reader can
+                    also enter the value here.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="dispatchTerminal">Current Terminal</label>
+
+                <select id="dispatchTerminal" required>
+                    <option value="">Select terminal</option>
+                    <option value="terminalA">Terminal A</option>
+                    <option value="terminalB">Terminal B</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dispatchReason">Reason for Manual Dispatch</label>
+
+                <textarea
+                    id="dispatchReason"
+                    maxlength="500"
+                    placeholder="Explain why the vehicle is being manually dispatched..."
+                    required
+                ></textarea>
+
+                <p class="form-note">
+                    Maximum 500 characters.
+                </p>
+            </div>
+
+            <button
+                type="submit"
+                id="dispatchButton"
+                class="dispatch-button"
+            >
+                Dispatch Vehicle
+            </button>
+
+        </form>
+
+        <div
+            id="dispatchMessage"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
     </section>
 
-    <!-- REFRESH AND FEEDBACK -->
+    <!-- REFRESH CONTROLS -->
 
     <section class="panel" id="terminal-monitoring">
         <div class="header">
             <div>
-                <h2>Monitoring Controls</h2>
-                <p id="lastUpdated" class="muted">Not yet refreshed.</p>
+                <h2>Terminal Monitoring</h2>
+                <p class="muted">
+                    Monitor waiting vehicles and incoming vehicles
+                    at both terminals.
+                </p>
             </div>
 
-            <button id="refreshButton" class="primary-button">
+            <button id="refreshButton">
                 Refresh Monitoring
             </button>
         </div>
@@ -887,11 +564,9 @@
             </div>
 
         </div>
-
-        <div id="monitoringMessage" class="status-message" role="status" aria-live="polite" hidden></div>
     </section>
 
-</main>
+    <!-- INCOMING VEHICLES -->
 
     <section class="panel" id="incoming-vehicles">
         <h2>Incoming Vehicles</h2>
@@ -974,6 +649,8 @@
 
 <script src="../../js/api/api-config.js"></script>
 
+<!-- QR SCANNER LIBRARY -->
+
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 <script type="module">
@@ -991,6 +668,10 @@
     } from "../../js/api/api-client.js";
 
     import {
+        manualDispatch
+    } from "../../js/api/manual-dispatch-service.js";
+
+    import {
         updateOperatorSeatStatus
     } from "../../js/api/operator-vehicle-service.js";
 
@@ -999,129 +680,44 @@
     } from "../../js/api/qr-scan-service.js";
 
     // ==========================================
-    // TERMINAL ASSIGNMENT
-    // ==========================================
-
-    let assignedTerminalId = null;
-    let oppositeTerminalId = null;
-    let assignedTerminalName = "";
-    let oppositeTerminalName = "";
-
-    let authenticationReady = false;
-    let monitoringLoading = false;
-
-    function getTerminalName(terminalId) {
-        return terminalId === "terminalA"
-            ? "Terminal A"
-            : "Terminal B";
-    }
-
-    function configureOperatorDashboard(staff) {
-
-        const terminalId = staff?.terminalId;
-
-        if (!["terminalA", "terminalB"].includes(terminalId)) {
-            throw new Error(
-                "Your account does not have a valid terminal assignment. Please contact the administrator."
-            );
-        }
-
-        assignedTerminalId = terminalId;
-
-        oppositeTerminalId =
-            terminalId === "terminalA"
-                ? "terminalB"
-                : "terminalA";
-
-        assignedTerminalName = getTerminalName(assignedTerminalId);
-        oppositeTerminalName = getTerminalName(oppositeTerminalId);
-
-        document.getElementById("welcomeTitle").textContent =
-            `${assignedTerminalName} Operations`;
-
-        document.getElementById("welcomeDescription").textContent =
-            `You are assigned to ${assignedTerminalName}. Manage your terminal and monitor incoming vehicles.`;
-
-        document.getElementById("ownTerminalHeading").textContent =
-            `${assignedTerminalName} Overview`;
-
-        document.getElementById("ownTerminalBadge").textContent =
-            assignedTerminalName;
-
-        document.getElementById("qrTerminalBadge").textContent =
-            `Scanning at ${assignedTerminalName}`;
-
-        document.getElementById("ownQueueHeading").textContent =
-            `${assignedTerminalName} Queue`;
-
-        document.getElementById("ownIncomingHeading").textContent =
-            `Arriving at ${assignedTerminalName}`;
-
-        document.getElementById("otherTerminalHeading").textContent =
-            `${oppositeTerminalName} Overview`;
-
-        document.getElementById("otherTerminalName").textContent =
-            oppositeTerminalName;
-    }
-
-    // ==========================================
     // AUTHENTICATION
     // ==========================================
 
     protectDashboard("Operator");
 
-    document.addEventListener("dakss-authenticated", async (event) => {
+    document.addEventListener("dakss-authenticated", (event) => {
 
-        if (authenticationReady) {
-            return;
-        }
+        document.getElementById("userEmail").textContent =
+            "Account: " + event.detail.user.email;
 
-        try {
+        document.body.style.visibility = "visible";
 
-            const user = event.detail.user;
-            const staff = event.detail.staff;
-
-            configureOperatorDashboard(staff);
-
-            document.getElementById("userEmail").textContent =
-                `${user.email} | ${assignedTerminalName}`;
-
-            authenticationReady = true;
-
-            document.body.style.visibility = "visible";
-
-            await loadMonitoringData();
-
-        } catch (error) {
-
-            console.error("Operator dashboard initialization error:", error);
-
-            document.body.style.visibility = "visible";
-
-            document.querySelector(".container").innerHTML = `
-                <section class="panel">
-                    <h2>Terminal Assignment Error</h2>
-                    <p class="muted">${escapeHTML(error.message)}</p>
-                    <p class="muted">Please contact your system administrator.</p>
-                </section>
-            `;
-        }
+        loadMonitoringData();
     });
 
     // ==========================================
-    // SAFE HTML HELPERS
+    // LOGOUT
     // ==========================================
 
-    function escapeHTML(value) {
+    document.getElementById("logoutButton").addEventListener(
+        "click",
+        async () => {
 
-        return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[character]);
-    }
+            try {
+                await stopQRScanner();
+                await logoutUser();
+                window.location.replace("../../login.html");
+
+            } catch (error) {
+                alert(error.message);
+            }
+
+        }
+    );
+
+    // ==========================================
+    // SAFE TABLE HELPERS
+    // ==========================================
 
     function addCell(row, value) {
 
@@ -1169,46 +765,6 @@
         return date.toLocaleString();
     }
 
-    function showMonitoringMessage(message, type = "") {
-
-        const box = document.getElementById("monitoringMessage");
-
-        box.textContent = message;
-        box.className = "status-message";
-
-        if (type === "error") {
-            box.classList.add("error");
-        }
-
-        if (type === "success") {
-            box.classList.add("success");
-        }
-
-        box.hidden = false;
-    }
-
-    // ==========================================
-    // LOGOUT
-    // ==========================================
-
-    document.getElementById("logoutButton").addEventListener(
-        "click",
-        async () => {
-
-            try {
-
-                await stopQRScanner();
-                await logoutUser();
-
-                window.location.replace("../../login.html");
-
-            } catch (error) {
-
-                alert(error.message);
-            }
-        }
-    );
-
     // ==========================================
     // QR SCANNER
     // ==========================================
@@ -1241,14 +797,6 @@
 
     async function startQRScanner() {
 
-        if (!assignedTerminalId) {
-            showQRMessage(
-                "Your terminal assignment could not be verified.",
-                "error"
-            );
-            return;
-        }
-
         if (qrScannerRunning) {
             return;
         }
@@ -1256,7 +804,7 @@
         if (!window.Html5Qrcode) {
 
             showQRMessage(
-                "QR scanner library could not be loaded. Check your internet connection.",
+                "QR scanner library could not be loaded. Check your internet connection and refresh the page.",
                 "error"
             );
 
@@ -1266,7 +814,7 @@
         startQRButton.disabled = true;
 
         showQRMessage(
-            `Starting camera for ${assignedTerminalName}. Please allow camera access.`
+            "Starting camera. Please allow camera access when your browser asks."
         );
 
         try {
@@ -1295,7 +843,7 @@
             stopQRButton.disabled = false;
 
             showQRMessage(
-                `Camera is active. Scanning for ${assignedTerminalName}.`
+                "Camera is active. Point it toward a DAKSS vehicle QR code."
             );
 
         } catch (error) {
@@ -1310,7 +858,7 @@
 
             showQRMessage(
                 error.message ||
-                "Unable to start the camera. Check camera permissions and HTTPS requirements.",
+                "Unable to start the camera. Check camera permission and HTTPS requirements.",
                 "error"
             );
         }
@@ -1352,14 +900,14 @@
 
     async function handleQRDetection(decodedText) {
 
-        if (qrProcessing || !assignedTerminalId) {
+        if (qrProcessing) {
             return;
         }
 
         qrProcessing = true;
 
         showQRMessage(
-            `QR detected. Processing through the ${assignedTerminalName} authorization...`
+            "QR code detected. Sending scan to DAKSS backend..."
         );
 
         document.getElementById("qrLastResult").textContent =
@@ -1367,19 +915,17 @@
 
         try {
 
-            // The backend derives the Operator's assigned terminal
-            // from the authenticated staff account.
-
             const result = await processVehicleQRScan(decodedText);
 
             showQRMessage(
-                result.message || "QR scan processed successfully.",
+                result.message ||
+                "QR scan processed successfully.",
                 "success"
             );
 
             document.getElementById("qrLastResult").textContent =
                 result.event
-                    ? `Vehicle: ${result.event.plate || "-"} | Event: ${result.event.type || "-"} | Method: QR`
+                    ? `Vehicle: ${result.event.plate} | Event: ${result.event.type} | Method: QR`
                     : "QR scan completed successfully.";
 
             await loadMonitoringData();
@@ -1395,17 +941,27 @@
 
         } finally {
 
+            // Small delay prevents the same visible QR code
+            // from being submitted repeatedly on consecutive frames.
+
             setTimeout(() => {
                 qrProcessing = false;
             }, 1500);
         }
     }
 
-    startQRButton.addEventListener("click", startQRScanner);
-    stopQRButton.addEventListener("click", stopQRScanner);
+    startQRButton.addEventListener(
+        "click",
+        startQRScanner
+    );
+
+    stopQRButton.addEventListener(
+        "click",
+        stopQRScanner
+    );
 
     // ==========================================
-    // SEAT STATUS FEEDBACK
+    // SEAT STATUS MESSAGE
     // ==========================================
 
     function showSeatStatusMessage(message, type = "") {
@@ -1425,7 +981,7 @@
     }
 
     // ==========================================
-    // SEAT STATUS CONTROLS
+    // CREATE SEAT STATUS CONTROLS
     // ==========================================
 
     function createSeatStatusControls(vehicle) {
@@ -1481,7 +1037,7 @@
             }
 
             const confirmed = window.confirm(
-                `Update ${vehicle.plate} seat status from "${oldStatus}" to "${newStatus}" at ${assignedTerminalName}?`
+                `Update ${vehicle.plate} seat status from "${oldStatus}" to "${newStatus}"?`
             );
 
             if (!confirmed) {
@@ -1518,6 +1074,7 @@
                 select.disabled = false;
                 button.textContent = "Save";
             }
+
         });
 
         wrapper.appendChild(select);
@@ -1527,17 +1084,18 @@
     }
 
     // ==========================================
-    // LOAD ASSIGNED TERMINAL QUEUE
+    // LOAD QUEUE
     // ==========================================
 
-    async function loadOwnQueue() {
+    async function loadQueue(terminalId, tableId, countId) {
 
-        const body = document.getElementById("ownQueueBody");
+        const body = document.getElementById(tableId);
+        const count = document.getElementById(countId);
 
         try {
 
             const result = await apiGet(
-                `/api/public/queue/${assignedTerminalId}`,
+                `/api/public/queue/${terminalId}`,
                 { authRequired: false }
             );
 
@@ -1549,15 +1107,15 @@
                     (Number(b.queueNumber) || 0)
             );
 
-            document.getElementById("ownQueueCount").textContent =
-                records.length;
-
             body.replaceChildren();
+
+            count.textContent =
+                `Vehicles waiting: ${records.length}`;
 
             if (records.length === 0) {
 
                 showTableMessage(
-                    "ownQueueBody",
+                    tableId,
                     5,
                     "No vehicles currently waiting."
                 );
@@ -1592,30 +1150,29 @@
 
         } catch (error) {
 
-            document.getElementById("ownQueueCount").textContent = "--";
+            count.textContent = "Unable to load queue.";
 
             showTableMessage(
-                "ownQueueBody",
+                tableId,
                 5,
-                error.message || "Unable to load your terminal queue."
+                error.message
             );
-
-            throw error;
         }
     }
 
     // ==========================================
-    // LOAD ASSIGNED TERMINAL INCOMING VEHICLES
+    // LOAD INCOMING VEHICLES
     // ==========================================
 
-    async function loadOwnIncoming() {
+    async function loadIncoming(terminalId, tableId, countId) {
 
-        const body = document.getElementById("ownIncomingBody");
+        const body = document.getElementById(tableId);
+        const count = document.getElementById(countId);
 
         try {
 
             const result = await apiGet(
-                `/api/public/incoming/${assignedTerminalId}`,
+                `/api/public/incoming/${terminalId}`,
                 { authRequired: false }
             );
 
@@ -1623,15 +1180,15 @@
 
             const records = Object.values(incoming);
 
-            document.getElementById("ownIncomingCount").textContent =
-                records.length;
-
             body.replaceChildren();
+
+            count.textContent =
+                `Incoming vehicles: ${records.length}`;
 
             if (records.length === 0) {
 
                 showTableMessage(
-                    "ownIncomingBody",
+                    tableId,
                     4,
                     "No incoming vehicles currently recorded."
                 );
@@ -1661,126 +1218,21 @@
 
         } catch (error) {
 
-            document.getElementById("ownIncomingCount").textContent = "--";
+            count.textContent = "Unable to load incoming vehicles.";
 
             showTableMessage(
-                "ownIncomingBody",
+                tableId,
                 4,
-                error.message || "Unable to load incoming vehicles."
+                error.message
             );
-
-            throw error;
         }
     }
 
     // ==========================================
-    // LOAD OPPOSITE TERMINAL READ-ONLY SUMMARY
-    // ==========================================
-
-    async function loadOppositeTerminalSummary() {
-
-        const summary =
-            document.getElementById("otherIncomingSummary");
-
-        const queueCount =
-            document.getElementById("otherQueueCount");
-
-        const incomingCount =
-            document.getElementById("otherIncomingCount");
-
-        try {
-
-            const [queueResult, incomingResult] = await Promise.all([
-
-                apiGet(
-                    `/api/public/queue/${oppositeTerminalId}`,
-                    { authRequired: false }
-                ),
-
-                apiGet(
-                    `/api/public/incoming/${oppositeTerminalId}`,
-                    { authRequired: false }
-                )
-
-            ]);
-
-            const queueRecords = Object.values(
-                queueResult.queue || {}
-            );
-
-            const incomingRecords = Object.values(
-                incomingResult.incoming || {}
-            );
-
-            queueCount.textContent = queueRecords.length;
-            incomingCount.textContent = incomingRecords.length;
-
-            summary.replaceChildren();
-
-            if (incomingRecords.length === 0) {
-
-                const message = document.createElement("p");
-
-                message.className = "muted";
-                message.textContent =
-                    `No incoming vehicles currently recorded for ${oppositeTerminalName}.`;
-
-                summary.appendChild(message);
-
-                return;
-            }
-
-            const latestVehicles = incomingRecords.slice(0, 5);
-
-            for (const vehicle of latestVehicles) {
-
-                const line = document.createElement("div");
-
-                line.className = "info-line";
-
-                const plate = document.createElement("strong");
-                plate.textContent = vehicle.plate || "Unknown vehicle";
-
-                const details = document.createElement("div");
-
-                details.className = "muted";
-
-                details.textContent =
-                    `Origin: ${vehicle.fromTerminal || "-"} | Expected arrival: ${formatTimestamp(vehicle.expectedArrival)}`;
-
-                line.appendChild(plate);
-                line.appendChild(details);
-
-                summary.appendChild(line);
-            }
-
-        } catch (error) {
-
-            queueCount.textContent = "--";
-            incomingCount.textContent = "--";
-
-            summary.textContent =
-                error.message || "Unable to load opposite terminal information.";
-
-            throw error;
-        }
-    }
-
-    // ==========================================
-    // REFRESH MONITORING DATA
+    // REFRESH ALL MONITORING DATA
     // ==========================================
 
     async function loadMonitoringData() {
-
-        if (!assignedTerminalId || !oppositeTerminalId) {
-            return;
-        }
-
-        if (monitoringLoading) {
-            return;
-        }
-
-        monitoringLoading = true;
 
         const refreshButton =
             document.getElementById("refreshButton");
@@ -1788,40 +1240,150 @@
         refreshButton.disabled = true;
         refreshButton.textContent = "Refreshing...";
 
-        const results = await Promise.allSettled([
+        try {
 
-            loadOwnQueue(),
+            await Promise.all([
 
-            loadOwnIncoming(),
+                loadQueue(
+                    "terminalA",
+                    "queueBodyA",
+                    "queueCountA"
+                ),
 
-            loadOppositeTerminalSummary()
+                loadQueue(
+                    "terminalB",
+                    "queueBodyB",
+                    "queueCountB"
+                ),
 
-        ]);
+                loadIncoming(
+                    "terminalA",
+                    "incomingBodyA",
+                    "incomingCountA"
+                ),
 
-        const failedRequests = results.filter(
-            result => result.status === "rejected"
-        );
+                loadIncoming(
+                    "terminalB",
+                    "incomingBodyB",
+                    "incomingCountB"
+                )
 
-        document.getElementById("lastUpdated").textContent =
-            "Last updated: " + new Date().toLocaleString();
+            ]);
 
-        if (failedRequests.length > 0) {
+            document.getElementById("lastUpdated").textContent =
+                "Last updated: " + new Date().toLocaleString();
 
-            showMonitoringMessage(
-                `${failedRequests.length} monitoring request(s) could not be completed. Some information may be unavailable. Please refresh.`,
-                "error"
-            );
+        } finally {
 
-        } else {
+            refreshButton.disabled = false;
+            refreshButton.textContent = "Refresh Monitoring";
+        }
+    }
 
-            document.getElementById("monitoringMessage").hidden = true;
+    // ==========================================
+    // MANUAL DISPATCH MESSAGE
+    // ==========================================
+
+    function showDispatchMessage(message, type) {
+
+        const messageBox =
+            document.getElementById("dispatchMessage");
+
+        messageBox.textContent = message;
+        messageBox.className = "status-message";
+
+        if (type === "error") {
+            messageBox.classList.add("error");
         }
 
-        refreshButton.disabled = false;
-        refreshButton.textContent = "Refresh Monitoring";
+        if (type === "success") {
+            messageBox.classList.add("success");
+        }
 
-        monitoringLoading = false;
+        messageBox.hidden = false;
     }
+
+    // ==========================================
+    // MANUAL DISPATCH FORM
+    // ==========================================
+
+    document.getElementById("manualDispatchForm").addEventListener(
+        "submit",
+        async (event) => {
+
+            event.preventDefault();
+
+            const uid =
+                document.getElementById("dispatchUID").value.trim();
+
+            const terminalId =
+                document.getElementById("dispatchTerminal").value;
+
+            const reason =
+                document.getElementById("dispatchReason").value.trim();
+
+            const dispatchButton =
+                document.getElementById("dispatchButton");
+
+            if (!uid || !terminalId || !reason) {
+
+                showDispatchMessage(
+                    "Please complete all dispatch fields.",
+                    "error"
+                );
+
+                return;
+            }
+
+            const terminalName =
+                terminalId === "terminalA"
+                    ? "Terminal A"
+                    : "Terminal B";
+
+            const confirmed = window.confirm(
+                `Are you sure you want to dispatch vehicle ${uid} from ${terminalName}?`
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            dispatchButton.disabled = true;
+            dispatchButton.textContent = "Dispatching...";
+
+            try {
+
+                const result = await manualDispatch(
+                    uid,
+                    terminalId,
+                    reason
+                );
+
+                showDispatchMessage(
+                    result.message ||
+                    "Vehicle manually dispatched successfully.",
+                    "success"
+                );
+
+                document.getElementById("manualDispatchForm").reset();
+
+                await loadMonitoringData();
+
+            } catch (error) {
+
+                showDispatchMessage(
+                    error.message || "Manual dispatch failed.",
+                    "error"
+                );
+
+            } finally {
+
+                dispatchButton.disabled = false;
+                dispatchButton.textContent = "Dispatch Vehicle";
+            }
+
+        }
+    );
 
     // ==========================================
     // MANUAL REFRESH
