@@ -616,7 +616,7 @@ async function processRFIDScan(uid, terminalId) {
 // QR SCAN PROCESSING
 // ==========================================
 
-async function processQRScan(qrCodeValue, staffUID) {
+async function processQRScan(qrCodeValue, staffUID, authorizedTerminalId = null) {
     // 1. Validate QR payload.
 
     if (
@@ -689,15 +689,42 @@ async function processQRScan(qrCodeValue, staffUID) {
         };
     }
 
-    // 4. Use the terminal assigned in Firebase.
-    // Never accept a terminal ID from the browser.
+    // 4. Resolve the terminal from the authenticated scanning session.
+    // Operators are always restricted to their assigned terminal.
+    // Admin terminal selection is trusted only after the session controller
+    // has verified the active session belongs to this authenticated account.
 
-    const terminalId = staff.terminalId;
+    let terminalId;
 
-    if (!VALID_TERMINALS.includes(terminalId)) {
+    if (staff.role === "Operator") {
+        terminalId = staff.terminalId;
+
+        if (!VALID_TERMINALS.includes(terminalId)) {
+            return {
+                success: false,
+                message: "Your staff account does not have a valid assigned terminal."
+            };
+        }
+
+        if (authorizedTerminalId && authorizedTerminalId !== terminalId) {
+            return {
+                success: false,
+                message: "Your scanning session does not match your assigned terminal."
+            };
+        }
+    } else if (staff.role === "Admin") {
+        terminalId = authorizedTerminalId;
+
+        if (!VALID_TERMINALS.includes(terminalId)) {
+            return {
+                success: false,
+                message: "A valid Admin scanning session and terminal selection are required."
+            };
+        }
+    } else {
         return {
             success: false,
-            message: "Your staff account does not have a valid assigned terminal."
+            message: "Only Admins and Operators can process QR scans."
         };
     }
 
@@ -781,15 +808,64 @@ async function processRFIDRequest(req, res) {
 // ==========================================
 
 async function processQRRequest(req, res) {
-    try {
-        const { qrCodeValue } = req.body;
+    let sessionRef = null;
 
+    try {
+        const { qrCodeValue, sessionId } = req.body || {};
         const staffUID = req.user?.uid;
+
+        if (typeof sessionId !== "string" || !/^[a-f0-9]{64}$/.test(sessionId)) {
+            return res.status(400).json({
+                success: false,
+                message: "A valid laptop scanning session is required."
+            });
+        }
+
+        sessionRef = database.ref(`qrScanSessions/${sessionId}`);
+        const sessionSnapshot = await sessionRef.once("value");
+        const session = sessionSnapshot.val();
+
+        if (!isValidObject(session)) {
+            return res.status(404).json({
+                success: false,
+                message: "Laptop scanning session was not found."
+            });
+        }
+
+        if (session.ownerUid !== staffUID) {
+            return res.status(403).json({
+                success: false,
+                message: "This phone is not authorized for the laptop scanning session."
+            });
+        }
+
+        if (session.status !== "waiting" || session.expiresAt <= Date.now()) {
+            return res.status(403).json({
+                success: false,
+                message: "The laptop scanning session has expired or ended."
+            });
+        }
+
+        if (session.phoneConnected !== true) {
+            return res.status(403).json({
+                success: false,
+                message: "Connect this phone to the laptop session before scanning."
+            });
+        }
 
         const result = await processQRScan(
             qrCodeValue,
-            staffUID
+            staffUID,
+            session.terminalId
         );
+
+        // Publish both successful and rejected scans for the laptop display.
+        await sessionRef.update({
+            lastResult: {
+                ...result,
+                scannedAt: Date.now()
+            }
+        });
 
         if (!result.success) {
             return res.status(400).json(result);
@@ -799,6 +875,20 @@ async function processQRRequest(req, res) {
 
     } catch (error) {
         console.error("QR processing error:", error);
+
+        if (sessionRef) {
+            try {
+                await sessionRef.update({
+                    lastResult: {
+                        success: false,
+                        message: "An error occurred while processing the QR scan.",
+                        scannedAt: Date.now()
+                    }
+                });
+            } catch (sessionError) {
+                console.error("Unable to publish QR scan failure:", sessionError);
+            }
+        }
 
         return res.status(500).json({
             success: false,
