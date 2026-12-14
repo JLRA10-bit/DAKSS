@@ -672,6 +672,44 @@
 
     <div id="message" class="message" role="status" aria-live="polite"></div>
 
+
+    <!-- PHONE QR SCANNING / LAPTOP CONFIRMATION -->
+    <section class="panel" id="qrScannerPanel">
+        <div class="section-heading">
+            <div>
+                <div class="section-icon">📱</div>
+                <h2>Phone QR Scanner</h2>
+                <p class="muted">Pair a phone with this laptop. Scan vehicle QR codes using the phone's rear camera; results appear here automatically.</p>
+            </div>
+        </div>
+        <div class="form-grid">
+            <div class="field">
+                <label for="qrSessionTerminal">Scanning Terminal</label>
+                <select id="qrSessionTerminal">
+                    <option value="terminalA">Terminal A</option>
+                    <option value="terminalB">Terminal B</option>
+                </select>
+                <p class="form-note">Admin selects the terminal for this temporary scanning session.</p>
+            </div>
+            <div class="field">
+                <label>Session status</label>
+                <p id="qrSessionStatus" class="form-note">No active phone scanning session.</p>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="button" id="startQRSessionButton" class="button teal">Start Phone Pairing</button>
+            <button type="button" id="endQRSessionButton" class="button danger" disabled>End Session</button>
+        </div>
+        <div id="qrPairingArea" hidden style="margin-top:20px;text-align:center;">
+            <p><strong>Scan this pairing QR code with the phone camera app.</strong></p>
+            <img id="qrPairingImage" class="qr-preview" alt="Phone pairing QR code">
+            <p id="qrPairingLink" class="qr-id"></p>
+            <p class="form-note">The phone must open this link and sign in using the same staff account as this laptop.</p>
+        </div>
+        <div id="qrLaptopResult" class="message" role="status" aria-live="polite" style="margin-top:18px;">Waiting for phone connection...</div>
+    </section>
+
+
     <!-- VEHICLE REGISTRATION -->
 
     <section class="panel" id="register-vehicle">
@@ -898,10 +936,13 @@
 </dialog>
 
 <script src="../../js/api/api-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
 
 <script type="module">
     import { protectDashboard } from "../../modules/auth/auth-guard.js";
     import { logoutUser } from "../../modules/auth/auth-service.js";
+    import { db } from "../../js/firebase/firebase-config.js";
+    import { ref, onValue, off } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
 
     import {
         getVehicles,
@@ -946,6 +987,123 @@
     let staffRecords = [];
     let currentUserUID = null;
     let currentQRData = null;
+
+    let activeQRSessionId = null;
+    let stopQRSessionListener = null;
+
+    const qrSessionTerminal = document.getElementById("qrSessionTerminal");
+    const qrSessionStatus = document.getElementById("qrSessionStatus");
+    const qrPairingArea = document.getElementById("qrPairingArea");
+    const qrPairingImage = document.getElementById("qrPairingImage");
+    const qrPairingLink = document.getElementById("qrPairingLink");
+    const qrLaptopResult = document.getElementById("qrLaptopResult");
+    const startQRSessionButton = document.getElementById("startQRSessionButton");
+    const endQRSessionButton = document.getElementById("endQRSessionButton");
+
+    function showLaptopQRResult(message, type = "") {
+        qrLaptopResult.textContent = message;
+        qrLaptopResult.className = type ? "message " + type : "message";
+        qrLaptopResult.style.display = "block";
+    }
+
+    async function startPhonePairingSession() {
+        startQRSessionButton.disabled = true;
+        try {
+            const result = await apiPost("/api/qr-sessions", {
+                terminalId: qrSessionTerminal.value
+            });
+            activeQRSessionId = result.sessionId;
+
+            const phoneURL = new URL("../../qr-scanner.html", window.location.href);
+            phoneURL.searchParams.set("sessionId", activeQRSessionId);
+            const pairingURL = phoneURL.toString();
+
+            if (!window.QRCode || typeof window.QRCode.toDataURL !== "function") {
+                throw new Error("Pairing QR generator did not load. Refresh the page and try again.");
+            }
+
+            qrPairingImage.src = await window.QRCode.toDataURL(pairingURL, {
+                width: 280, margin: 2, errorCorrectionLevel: "H"
+            });
+            qrPairingLink.textContent = pairingURL;
+            qrPairingArea.hidden = false;
+            qrSessionTerminal.disabled = true;
+            endQRSessionButton.disabled = false;
+            qrSessionStatus.textContent = "Session active · " +
+                (result.terminalId === "terminalA" ? "Terminal A" : "Terminal B") +
+                " · Expires " + new Date(result.expiresAt).toLocaleTimeString();
+
+            showLaptopQRResult("Pairing QR ready. Waiting for the phone to connect.", "");
+
+            const sessionRef = ref(db, "qrScanSessions/" + activeQRSessionId);
+            const listener = onValue(sessionRef, snapshot => {
+                const session = snapshot.val();
+                if (!session) {
+                    showLaptopQRResult("The scanning session could not be found.", "error");
+                    return;
+                }
+                if (session.phoneConnected) {
+                    qrSessionStatus.textContent = "Phone connected · " +
+                        (session.terminalId === "terminalA" ? "Terminal A" : "Terminal B");
+                    showLaptopQRResult("Phone connected. Ready to receive vehicle scans.", "success");
+                }
+                if (session.lastResult) {
+                    const result = session.lastResult;
+                    const timestamp = result.scannedAt
+                        ? new Date(result.scannedAt).toLocaleTimeString()
+                        : "";
+                    const event = result.event;
+                    const details = event
+                        ? "\n" + (event.plate || "Vehicle") + " · " +
+                          (event.type === "departure" ? "DEPARTURE" : "ARRIVAL") +
+                          " · " + (event.terminalId === "terminalA" ? "Terminal A" : "Terminal B")
+                        : "";
+                    showLaptopQRResult(
+                        (result.success ? "SCAN SUCCESS" : "SCAN REJECTED") +
+                        "\n" + result.message + details +
+                        (timestamp ? "\nScanned at " + timestamp : ""),
+                        result.success ? "success" : "error"
+                    );
+                }
+                if (session.status === "ended" || session.expiresAt <= Date.now()) {
+                    qrSessionStatus.textContent = "Session ended or expired.";
+                    showLaptopQRResult("This phone scanning session has ended. Start a new session to continue.", "error");
+                    endQRSessionButton.disabled = true;
+                    startQRSessionButton.disabled = false;
+                    qrSessionTerminal.disabled = false;
+                }
+            }, error => {
+                showLaptopQRResult("Unable to listen for scan results: " + error.message, "error");
+            });
+            stopQRSessionListener = () => off(sessionRef, "value", listener);
+        } catch (error) {
+            showLaptopQRResult(error.message, "error");
+            startQRSessionButton.disabled = false;
+            activeQRSessionId = null;
+        }
+    }
+
+    async function endPhonePairingSession() {
+        if (!activeQRSessionId) return;
+        endQRSessionButton.disabled = true;
+        try {
+            await apiPost("/api/qr-sessions/" + encodeURIComponent(activeQRSessionId) + "/end", {});
+            if (stopQRSessionListener) stopQRSessionListener();
+            activeQRSessionId = null;
+            qrPairingArea.hidden = true;
+            qrSessionStatus.textContent = "No active phone scanning session.";
+            qrSessionTerminal.disabled = false;
+            startQRSessionButton.disabled = false;
+            showLaptopQRResult("Scanning session ended.", "");
+        } catch (error) {
+            showLaptopQRResult(error.message, "error");
+            endQRSessionButton.disabled = false;
+        }
+    }
+
+    startQRSessionButton.addEventListener("click", startPhonePairingSession);
+    endQRSessionButton.addEventListener("click", endPhonePairingSession);
+
 
     protectDashboard("Admin");
 
