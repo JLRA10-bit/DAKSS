@@ -18,6 +18,10 @@ const announcementRoutes = require("./routes/announcement-routes");
 const settingsRoutes = require("./routes/settings-routes");
 const manualDispatchRoutes = require("./routes/manual-dispatch-routes");
 const driverRoutes = require("./routes/driver-routes");
+const commuterRoutes = require("./routes/commuter-routes");
+const communityRoutes = require("./routes/community-routes");
+const ratingRoutes = require("./routes/rating-routes");
+const reportRoutes = require("./routes/report-routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -91,6 +95,10 @@ app.use("/api/announcements", announcementRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/manual-dispatch", manualDispatchRoutes);
 app.use("/api/driver", driverRoutes);
+app.use("/api/commuters", commuterRoutes);
+app.use("/api/community", communityRoutes);
+app.use("/api/ratings", ratingRoutes);
+app.use("/api/reports", reportRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {

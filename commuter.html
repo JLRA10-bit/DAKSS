@@ -6,18 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAKSS | Commuter Portal</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary: #123b67;
-            --primary-dark: #0b2949;
-            --accent: #e7a832;
-            --background: #f3f6fa;
-            --surface: #ffffff;
-            --text: #172b42;
-            --muted: #718096;
-            --border: #e2e8f0;
-            --green: #16845b;
-            --red: #c44545;
+            --navy: #102A43;
+            --navy-light: #183F5B;
+            --teal: #176B87;
+            --teal-dark: #12566D;
+            --cyan: #DFF3F7;
+            --background: #F4F8FA;
+            --surface: #FFFFFF;
+            --text: #243B53;
+            --muted: #8293A3;
+            --border: #E1EAF0;
+            --green: #23865B;
+            --green-bg: #E5F5EC;
+            --red: #D64545;
+            --red-bg: #FCEAEA;
+            --blue-bg: #E8F3F8;
+            --shadow: 0 8px 25px rgba(16, 42, 67, 0.055);
+            --sidebar-width: 258px;
         }
 
         * {
@@ -27,179 +38,626 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
             background: var(--background);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 20px 6%;
+        button {
+            font: inherit;
         }
 
-        .header-content {
-            max-width: 1250px;
-            margin: auto;
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #77C9D8;
+            outline-offset: 3px;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            height: 76px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 18px;
+            padding: 0 30px;
+            color: white;
+            background: var(--navy);
+            box-shadow: 0 4px 18px rgba(16,42,67,.13);
+        }
+
+        .topbar-left,
+        .topbar-right,
+        .brand,
+        .connection {
+            display: flex;
+            align-items: center;
+        }
+
+        .topbar-left {
+            gap: 16px;
+        }
+
+        .brand {
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--teal);
+            font-size: 22px;
         }
 
         .brand h1 {
-            font-size: 25px;
-            letter-spacing: 1px;
+            font: 800 20px/1.15 "Manrope", sans-serif;
+            letter-spacing: .8px;
         }
 
         .brand p {
-            color: #d5e2f0;
-            font-size: 13px;
+            color: #B8D4DF;
+            font-size: 10px;
+            letter-spacing: .25px;
+        }
+
+        .topbar-right {
+            gap: 18px;
         }
 
         .connection {
-            font-size: 13px;
-            color: #d5e2f0;
+            gap: 9px;
+            color: #C8E2EA;
+            font-size: 12px;
+            font-weight: 700;
         }
 
-        .hero {
-            background: linear-gradient(120deg, var(--primary-dark), #205b8e);
+        .connection::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #E5B85C;
+            box-shadow: 0 0 0 4px rgba(229,184,92,.13);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 11px;
             color: white;
-            padding: 45px 6%;
+            background: rgba(255,255,255,.08);
+            cursor: pointer;
+            font-size: 21px;
+        }
+
+        /* SIDEBAR */
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 76px);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 76px;
+            bottom: 0;
+            left: 0;
+            z-index: 25;
+            width: var(--sidebar-width);
+            padding: 25px 16px 22px;
+            overflow-y: auto;
+            background: white;
+            border-right: 1px solid var(--border);
+            transition: transform .25s ease;
+        }
+
+        .sidebar-label {
+            margin: 0 12px 12px;
+            color: #9AAAB7;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.25px;
+            text-transform: uppercase;
+        }
+
+        .nav-list {
+            display: grid;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-link {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
+            border: 0;
+            border-radius: 11px;
+            color: #607789;
+            background: transparent;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .18s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--teal);
+            background: #F1F8FA;
+        }
+
+        .nav-link.active {
+            color: var(--teal);
+            background: var(--cyan);
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .nav-divider {
+            height: 1px;
+            margin: 19px 9px;
+            background: var(--border);
+        }
+
+        .sidebar-note {
+            margin: 24px 5px 0;
+            padding: 15px;
+            border-radius: 13px;
+            color: #557184;
+            background: #F3F8FA;
+            font-size: 11px;
+        }
+
+        .sidebar-note strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--navy);
+            font-size: 12px;
+        }
+
+        .main-area {
+            width: calc(100% - var(--sidebar-width));
+            margin-left: var(--sidebar-width);
+            min-width: 0;
+        }
+
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 76px 0 0;
+            z-index: 20;
+            background: rgba(9,29,46,.42);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 54px 5.5% 62px;
+            color: white;
+            background: linear-gradient(115deg, #102A43 0%, #15516D 65%, #176B87 100%);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: 5%;
+            top: -245px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 50%;
+        }
+
+        .hero::before {
+            width: 420px;
+            height: 420px;
+        }
+
+        .hero::after {
+            width: 315px;
+            height: 315px;
+            right: 9%;
+            top: -190px;
         }
 
         .hero-content {
-            max-width: 1250px;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
             margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .hero-copy {
+            max-width: 670px;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 17px;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.10);
+            color: #C8EAF0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .hero-label span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #69D8BD;
         }
 
         .hero h2 {
-            font-size: clamp(26px, 4vw, 38px);
-            margin-bottom: 10px;
+            font: 800 clamp(30px, 4vw, 45px)/1.17 "Manrope", sans-serif;
+            letter-spacing: -1.5px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 span {
+            display: inline-block;
+            color: #8AD8E3;
         }
 
         .hero p {
-            color: #dce8f5;
-            max-width: 600px;
+            max-width: 570px;
+            color: #C8DDE6;
+            font-size: 14px;
+            line-height: 1.9;
         }
 
+        /* HEADLINE ANIMATION */
+
+        .headline-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        .hero.is-ready .headline-line.first {
+            animation: headlineEnter .75s cubic-bezier(.2,.75,.25,1) .12s forwards;
+        }
+
+        .hero.is-ready .headline-line.second {
+            animation: headlineEnter .75s cubic-bezier(.2,.75,.25,1) .34s forwards;
+        }
+
+        @keyframes headlineEnter {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-decoration {
+            position: relative;
+            width: 205px;
+            min-width: 180px;
+            height: 145px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 28px;
+            background: rgba(255,255,255,.07);
+            transform: rotate(3deg);
+        }
+
+        .bus-icon {
+            font-size: 84px;
+            filter: drop-shadow(0 12px 12px rgba(0,0,0,.15));
+        }
+
+        .route-dot {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            border: 3px solid white;
+            border-radius: 50%;
+            background: #54C4B0;
+        }
+
+        .route-dot.one {
+            left: 22px;
+            bottom: 23px;
+        }
+
+        .route-dot.two {
+            right: 22px;
+            top: 20px;
+            background: #EABF68;
+        }
+
+        /* PAGE CONTENT */
+
         main {
-            max-width: 1250px;
-            margin: 30px auto;
-            padding: 0 20px 50px;
+            max-width: 1320px;
+            margin: auto;
+            padding: 28px 30px 65px;
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+            animation: sectionEnter .28s ease both;
+        }
+
+        @keyframes sectionEnter {
+            from {
+                opacity: 0;
+                transform: translateY(7px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 4px 0 22px;
+        }
+
+        .eyebrow {
+            color: var(--teal);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .page-title-row h2 {
+            color: var(--navy);
+            font: 800 24px/1.3 "Manrope", sans-serif;
+        }
+
+        .page-title-row p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .refresh-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 17px 20px;
+            margin-bottom: 27px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .refresh-info strong {
+            display: block;
+            color: var(--navy);
+            font: 800 14px "Manrope", sans-serif;
+        }
+
+        .refresh-info p {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .refresh-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 9px;
+            color: white;
+            background: var(--teal);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .refresh-button:hover {
+            background: var(--teal-dark);
+            transform: translateY(-1px);
+        }
+
+        .refresh-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .section {
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         .section-heading {
             display: flex;
             justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .heading-main {
+            display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 16px;
+        }
+
+        .section-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: var(--cyan);
+            color: var(--teal);
+            font-size: 19px;
         }
 
         .section-heading h2 {
-            font-size: 21px;
+            color: var(--navy);
+            font: 800 18px "Manrope", sans-serif;
         }
 
         .section-heading p {
+            margin-top: 2px;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 11px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 15px;
         }
 
         .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            min-width: 0;
             padding: 20px;
-            box-shadow: 0 3px 12px rgba(20, 45, 70, 0.04);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(16,42,67,.09);
         }
 
         .card h3 {
-            font-size: 17px;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            font-size: 14px;
-            margin: 7px 0;
+            margin-bottom: 11px;
+            color: var(--navy);
+            font: 800 15px "Manrope", sans-serif;
             overflow-wrap: anywhere;
         }
 
+        .card p {
+            margin: 8px 0;
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .card p strong {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
         .muted {
-            color: var(--muted);
+            color: var(--muted) !important;
         }
 
         .badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
             padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            background: #e8eef5;
-            color: var(--primary);
+            border-radius: 30px;
+            background: var(--blue-bg);
+            color: var(--teal);
+            font-size: 10px;
+            font-weight: 800;
         }
 
         .badge.green {
-            background: #e0f4e9;
+            background: var(--green-bg);
             color: var(--green);
-        }
-
-        .badge.red {
-            background: #fde8e8;
-            color: var(--red);
         }
 
         .terminal-tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 16px;
+            gap: 9px;
+            margin-bottom: 15px;
         }
 
-        button {
+        .terminal-tabs button {
+            min-width: 115px;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: #607789;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
-            border: none;
-            border-radius: 8px;
-            padding: 11px 17px;
-            font-weight: bold;
-            background: #e3eaf2;
-            color: var(--primary);
+            transition: .2s ease;
         }
 
-        button.active,
-        button.primary {
-            background: var(--primary);
+        .terminal-tabs button:hover {
+            border-color: #A9D4DF;
+            color: var(--teal);
+        }
+
+        .terminal-tabs button.active {
+            border-color: var(--teal);
+            background: var(--teal);
             color: white;
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+            box-shadow: 0 5px 12px rgba(23,107,135,.15);
         }
 
         .queue-number {
-            font-size: 28px;
-            font-weight: bold;
-            color: var(--primary);
+            margin-bottom: 5px;
+            color: var(--teal);
+            font: 800 34px "Manrope", sans-serif;
+            letter-spacing: -1px;
         }
 
         .announcement {
-            border-left: 5px solid var(--accent);
+            border-left: 4px solid #4C9CC0;
         }
 
         .announcement.warning {
-            border-left-color: #d69e26;
+            border-left-color: #D69E26;
         }
 
         .announcement.alert {
@@ -207,209 +665,983 @@
         }
 
         .announcement.info {
-            border-left-color: #3182ce;
+            border-left-color: #3182CE;
+        }
+
+        .announcement p {
+            margin-top: 12px;
         }
 
         .fare-amount {
-            font-size: 25px;
-            font-weight: bold;
+            margin-top: 13px;
             color: var(--green);
+            font: 800 29px "Manrope", sans-serif;
+            letter-spacing: -1px;
         }
 
         .empty {
-            background: white;
-            border: 1px dashed #cbd5e0;
-            border-radius: 10px;
-            padding: 25px;
-            text-align: center;
-            color: var(--muted);
             grid-column: 1 / -1;
+            padding: 30px 20px;
+            border: 1px dashed #C7D9E2;
+            border-radius: 13px;
+            background: #FBFDFE;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
         }
 
         .error {
             color: var(--red);
+            border-color: #F1C7C7;
+            background: #FFF9F9;
         }
 
-        .refresh-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
+        .coming-soon {
+            max-width: 720px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: white;
+            box-shadow: var(--shadow);
         }
 
-        footer {
-            background: var(--primary-dark);
-            color: #d5e2f0;
-            text-align: center;
-            padding: 25px 15px;
+        .coming-soon .large-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .coming-soon h3 {
+            color: var(--navy);
+            font: 800 18px "Manrope", sans-serif;
+            margin-bottom: 7px;
+        }
+
+        .coming-soon p {
+            color: var(--muted);
             font-size: 13px;
         }
 
-        @media (max-width: 600px) {
-            .header-content {
-                align-items: flex-start;
-                flex-direction: column;
+        /* ROUTE MAP */
+
+        .route-terminal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .route-terminal-card,
+        .route-map-card,
+        .route-stops-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .route-terminal-card {
+            padding: 21px;
+        }
+
+        .route-label {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--teal);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .route-terminal-card h3 {
+            margin-bottom: 10px;
+            color: var(--navy);
+            font: 800 18px "Manrope", sans-serif;
+        }
+
+        .route-terminal-card p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .route-terminal-card p strong {
+            color: var(--text);
+        }
+
+        .route-map-card {
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .route-map-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .route-map-heading h3,
+        .route-stops-card h3 {
+            color: var(--navy);
+            font: 800 17px "Manrope", sans-serif;
+        }
+
+        .route-map-heading p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .route-map-card iframe {
+            display: block;
+            width: 100%;
+            min-height: 430px;
+            border: 0;
+            background: #EAF1F4;
+        }
+
+        .route-map-note {
+            padding: 14px 19px;
+            color: #557184;
+            background: #F2F8FA;
+            font-size: 11px;
+        }
+
+        .route-map-note strong {
+            color: var(--navy);
+        }
+
+        .route-directions-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px 20px 20px;
+            padding: 11px 17px;
+            border-radius: 9px;
+            color: white;
+            background: var(--teal);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .route-directions-button:hover {
+            background: var(--teal-dark);
+            transform: translateY(-1px);
+        }
+
+        .route-stops-card {
+            padding: 23px;
+        }
+
+        .route-stops-description {
+            margin: 7px 0 22px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .route-timeline {
+            position: relative;
+            display: grid;
+            gap: 0;
+        }
+
+        .route-stop {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            min-height: 76px;
+        }
+
+        .route-stop:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 34px;
+            left: 16px;
+            width: 2px;
+            height: 42px;
+            background: #C9E1E8;
+        }
+
+        .route-stop-marker {
+            position: relative;
+            z-index: 1;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border: 2px solid #C5E2E9;
+            border-radius: 50%;
+            color: var(--teal);
+            background: #EFF8FA;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .route-stop.start .route-stop-marker,
+        .route-stop.end .route-stop-marker {
+            color: white;
+            background: var(--teal);
+            border-color: var(--teal);
+        }
+
+        .route-stop strong {
+            display: block;
+            padding-top: 3px;
+            color: var(--navy);
+            font-size: 13px;
+        }
+
+        .route-stop p {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 27px 20px;
+            background: var(--navy);
+            color: #C1D5E0;
+            text-align: center;
+        }
+
+        footer strong {
+            display: block;
+            margin-bottom: 5px;
+            color: white;
+            font: 800 14px "Manrope", sans-serif;
+            letter-spacing: .5px;
+        }
+
+        footer p {
+            font-size: 11px;
+        }
+
+        footer .footer-note {
+            margin-top: 10px;
+            color: #8EADBD;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: 12px 0 28px rgba(16,42,67,.12);
+            }
+
+            body.sidebar-open .sidebar {
+                transform: translateX(0);
+            }
+
+            body.sidebar-open .mobile-overlay {
+                display: block;
+            }
+
+            .main-area {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                height: 68px;
+                padding: 0 15px;
+            }
+
+            .sidebar {
+                top: 68px;
+            }
+
+            .mobile-overlay {
+                inset: 68px 0 0;
+            }
+
+            .brand h1 {
+                font-size: 18px;
+            }
+
+            .brand p {
+                max-width: 205px;
+                font-size: 9px;
+            }
+
+            .brand-icon {
+                width: 39px;
+                height: 39px;
+            }
+
+            .connection {
+                font-size: 10px;
+            }
+
+            .topbar-right {
+                gap: 9px;
             }
 
             .hero {
-                padding: 35px 6%;
+                padding: 38px 6% 48px;
+            }
+
+            .hero-content {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero-decoration {
+                display: none;
             }
 
             main {
-                padding: 0 14px 35px;
+                padding: 24px 14px 42px;
             }
 
-            .section-heading {
+            .page-title-row {
+                align-items: flex-start;
+            }
+
+            .page-title-row h2 {
+                font-size: 21px;
+            }
+
+            .refresh-row {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 16px;
+            }
+
+            .refresh-button {
+                width: 100%;
+            }
+
+            .section-heading h2 {
+                font-size: 17px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .terminal-tabs button {
+                flex: 1;
+            }
+
+            .route-terminal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .route-map-card iframe {
+                min-height: 350px;
+            }
+
+            .route-map-heading {
                 align-items: flex-start;
                 flex-direction: column;
             }
+
+            .route-directions-button {
+                display: flex;
+            }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .headline-line {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .feature-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+        .feature-panel h3 { margin-bottom: 10px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; }
+        .feature-panel input, .feature-panel select, .feature-panel textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font: inherit; color: var(--text); margin: 5px 0 12px; }
+        .feature-panel textarea { min-height: 100px; resize: vertical; }
+        .feature-panel button { border: 0; border-radius: 9px; padding: 10px 15px; background: var(--teal); color: white; cursor: pointer; font-weight: 700; margin: 4px 6px 4px 0; }
+        .feature-panel button.secondary { background: var(--navy-light); }
+        .feature-note { color: var(--muted); font-size: .92rem; }
+        .feature-list { display: grid; gap: 12px; margin-top: 15px; }
+        .feature-item { border: 1px solid var(--border); border-radius: 12px; padding: 15px; background: white; }
+        .feature-item p { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .star-choice { display: flex; gap: 8px; }
+        .star-choice label { display: flex; gap: 4px; align-items: center; }
     </style>
 </head>
 
 <body>
 
-<header>
-    <div class="header-content">
-        <div class="brand">
-            <h1>DAKSS</h1>
-            <p>Digital Arrival and Knowledge-Sharing System</p>
+<div class="app-shell">
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="brand">
+                <div class="brand-icon">🚌</div>
+
+                <div>
+                    <h1>DAKSS</h1>
+                    <p>Digital Arrival and Knowledge-Sharing System</p>
+                </div>
+            </div>
+
         </div>
 
-        <div class="connection" id="connectionStatus">
-            Connecting to DAKSS...
+        <div class="topbar-right">
+            <div class="connection" id="connectionStatus">
+                Connecting to DAKSS...
+            </div>
         </div>
+
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+            <p class="sidebar-label">Commuter Menu</p>
+
+            <nav>
+                <ul class="nav-list">
+
+                    <li>
+                        <button class="nav-link active" data-view="overview">
+                            <span class="nav-icon">⌂</span>
+                            Overview
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="announcements">
+                            <span class="nav-icon">📢</span>
+                            Announcements
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="queue">
+                            <span class="nav-icon">🚏</span>
+                            Terminal Queues
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="incoming">
+                            <span class="nav-icon">🚌</span>
+                            Incoming Vehicles
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="fares">
+                            <span class="nav-icon">💳</span>
+                            Fare Guide
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="vehicles">
+                            <span class="nav-icon">🚍</span>
+                            Vehicle Information
+                        </button>
+                    </li>
+
+                </ul>
+
+                <div class="nav-divider"></div>
+
+                <p class="sidebar-label">Commuter Community</p>
+
+                <ul class="nav-list">
+
+                    <li>
+                        <button class="nav-link" data-view="route-map">
+                            <span class="nav-icon">🗺️</span>
+                            Route Map
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="community">
+                            <span class="nav-icon">👥</span>
+                            Community Hub
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="ratings">
+                            <span class="nav-icon">⭐</span>
+                            Driver Ratings
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-link" data-view="reports">
+                            <span class="nav-icon">📝</span>
+                            Reports &amp; Lost Items
+                        </button>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="sidebar-note">
+                <strong>Travel with confidence.</strong>
+                Check terminal information before starting your journey.
+            </div>
+
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <div class="main-area">
+
+            <!-- HERO -->
+
+            <section class="hero" id="hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-copy">
+
+                        <div class="hero-label">
+                            <span></span>
+                            Public Commuter Portal
+                        </div>
+
+                        <h2>
+                            <span class="headline-line first">Your journey,</span>
+                            <span class="headline-line second">better informed.</span>
+                        </h2>
+
+                        <p>
+                            Stay updated with terminal vehicle arrivals, departure queues,
+                            transportation fares, and important announcements.
+                            Everything you need for a more informed journey.
+                        </p>
+
+                    </div>
+
+                    <div class="hero-decoration" aria-hidden="true">
+                        <span class="route-dot one"></span>
+                        <span class="route-dot two"></span>
+                        <div class="bus-icon">🚌</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <main>
+
+                <!-- OVERVIEW -->
+
+                <section class="page-view active" id="view-overview">
+
+                    <div class="page-title-row">
+                        <div>
+                            <div class="eyebrow">Your travel dashboard</div>
+                            <h2>Commuter Overview</h2>
+                            <p>A quick look at the latest public transport information.</p>
+                        </div>
+                    </div>
+
+                    <div class="refresh-row">
+
+                        <div class="refresh-info">
+                            <strong>Live Public Information</strong>
+                            <p id="lastUpdated">Waiting for information...</p>
+                        </div>
+
+                        <button class="refresh-button" id="refreshButton">
+                            <span>↻</span>
+                            Refresh Information
+                        </button>
+
+                    </div>
+
+                    <section class="section">
+
+                        <div class="section-heading">
+                            <div class="heading-main">
+                                <div class="section-icon">📢</div>
+
+                                <div>
+                                    <h2>Latest Announcements</h2>
+                                    <p>Important terminal updates and notices</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid" id="overviewAnnouncements">
+                            <div class="empty">Loading announcements...</div>
+                        </div>
+
+                    </section>
+
+                    <section class="section">
+
+                        <div class="section-heading">
+                            <div class="heading-main">
+                                <div class="section-icon">🚏</div>
+
+                                <div>
+                                    <h2>Terminal A Queue</h2>
+                                    <p>Vehicles currently waiting at Terminal A</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid" id="overviewQueue">
+                            <div class="empty">Loading queue information...</div>
+                        </div>
+
+                    </section>
+
+                    <section class="section">
+
+                        <div class="section-heading">
+                            <div class="heading-main">
+                                <div class="section-icon">🚌</div>
+
+                                <div>
+                                    <h2>Incoming at Terminal A</h2>
+                                    <p>Vehicles travelling toward Terminal A</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid" id="overviewIncoming">
+                            <div class="empty">Loading incoming vehicles...</div>
+                        </div>
+
+                    </section>
+
+                </section>
+
+                <!-- ANNOUNCEMENTS -->
+
+                <section class="page-view" id="view-announcements">
+
+                    <div class="page-title-row">
+                        <div>
+                            <div class="eyebrow">Stay informed</div>
+                            <h2>Announcements</h2>
+                            <p>Important terminal updates and notices.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid" id="announcementsContainer">
+                        <div class="empty">Loading announcements...</div>
+                    </div>
+
+                </section>
+
+                <!-- QUEUE -->
+
+                <section class="page-view" id="view-queue">
+
+                    <div class="page-title-row">
+                        <div>
+                            <div class="eyebrow">Terminal status</div>
+                            <h2>Terminal Queues</h2>
+                            <p>View vehicles currently waiting at each terminal.</p>
+                        </div>
+                    </div>
+
+                    <div class="terminal-tabs">
+
+                        <button class="active" data-terminal="terminalA">
+                            Terminal A
+                        </button>
+
+                        <button data-terminal="terminalB">
+                            Terminal B
+                        </button>
+
+                    </div>
+
+                    <div class="grid" id="queueContainer">
+                        <div class="empty">Loading queue information...</div>
+                    </div>
+
+                </section>
+
+                <!-- INCOMING -->
+
+                <section class="page-view" id="view-incoming">
+
+                    <div class="page-title-row">
+                        <div>
+                            <div class="eyebrow">Arrival estimates</div>
+                            <h2>Incoming Vehicles</h2>
+                            <p>Vehicles currently travelling toward each terminal.</p>
+                        </div>
+                    </div>
+
+                    <div class="terminal-tabs">
+
+                        <button class="active" data-incoming-terminal="terminalA">
+                            Terminal A
+                        </button>
+
+                        <button data-incoming-terminal="terminalB">
+                            Terminal B
+                        </button>
+
+                    </div>
+
+                    <div class="grid" id="incomingContainer">
+                        <div class="empty">Loading incoming vehicles...</div>
+                    </div>
+
+                </section>
+
+                <!-- FARES -->
+
+                <section class="page-view" id="view-fares">
+
+                    <div class="page-title-row">
+                        <div>
+                            <div class="eyebrow">Plan your trip</div>
+                            <h2>Passenger Fare Guide</h2>
+                            <p>Current fares by direction and passenger category.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid" id="faresContainer">
+                        <div class="empty">Loading fare information...</div>
+                    </div>
+
+                </section>
+
+                <!-- VEHICLES -->
+
+                <section class="page-view" id="view-vehicles">
+
+                    <div class="page-title-row">
+                        <div>
+                            <div class="eyebrow">Public transport</div>
+                            <h2>Vehicle Information</h2>
+                            <p>Available and currently operating vehicles.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid" id="vehiclesContainer">
+                        <div class="empty">Loading vehicles...</div>
+                    </div>
+
+                </section>
+
+                <!-- ROUTE MAP -->
+
+                <section class="page-view" id="view-route-map">
+
+                    <div class="page-title-row">
+                        <div>
+                            <div class="eyebrow">Know your route</div>
+                            <h2>Batangas City – Nasugbu Route</h2>
+                            <p>Explore the route connecting DAKSS Terminal A and Terminal B.</p>
+                        </div>
+                    </div>
+
+                    <div class="route-terminal-grid">
+
+                        <div class="route-terminal-card">
+                            <span class="route-label">STARTING TERMINAL</span>
+                            <h3>📍 Terminal A</h3>
+                            <p><strong>Batangas Grand Terminal</strong></p>
+                            <p>Batangas City, Batangas</p>
+                        </div>
+
+                        <div class="route-terminal-card">
+                            <span class="route-label">DESTINATION TERMINAL</span>
+                            <h3>📍 Terminal B</h3>
+                            <p><strong>BSC Bus Terminal</strong></p>
+                            <p>Nasugbu, Batangas</p>
+                        </div>
+
+                    </div>
+
+                    <div class="route-map-card">
+
+                        <div class="route-map-heading">
+                            <div>
+                                <h3>🗺️ Route Overview</h3>
+                                <p>Batangas City to Nasugbu, Batangas</p>
+                            </div>
+
+                            <span class="badge">Route Guide</span>
+                        </div>
+
+                        <iframe
+                            title="Map directions from Batangas Grand Terminal to BSC Bus Terminal Nasugbu"
+                            src="https://www.google.com/maps?output=embed&saddr=Batangas+Grand+Terminal,+Batangas+City,+Batangas&daddr=BSC+Bus+Terminal,+Nasugbu,+Batangas"
+                            width="100%"
+                            height="430"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+
+                        <div class="route-map-note">
+                            <strong>Important:</strong>
+                            This map provides route directions between the two terminals.
+                            It does not display the live location of DAKSS vehicles.
+                            The towns listed below are geographical route references,
+                            not confirmation of official bus stops.
+                        </div>
+
+                        <a
+                            class="route-directions-button"
+                            href="https://www.google.com/maps/dir/?api=1&origin=Batangas+Grand+Terminal,+Batangas+City,+Batangas&destination=BSC+Bus+Terminal,+Nasugbu,+Batangas&travelmode=driving"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Open Directions in Google Maps ↗
+                        </a>
+
+                    </div>
+
+                    <div class="route-stops-card">
+
+                        <h3>📍 Towns Along the Route</h3>
+
+                        <p class="route-stops-description">
+                            These towns are included as geographical route references.
+                            Their inclusion does not confirm that every bus stops at each location.
+                        </p>
+
+                        <div class="route-timeline">
+
+                            <div class="route-stop start">
+                                <div class="route-stop-marker">A</div>
+                                <div>
+                                    <strong>Batangas City</strong>
+                                    <p>Batangas Grand Terminal</p>
+                                </div>
+                            </div>
+
+                            <div class="route-stop">
+                                <div class="route-stop-marker">1</div>
+                                <div>
+                                    <strong>Lemery</strong>
+                                    <p>Batangas</p>
+                                </div>
+                            </div>
+
+                            <div class="route-stop">
+                                <div class="route-stop-marker">2</div>
+                                <div>
+                                    <strong>Calaca</strong>
+                                    <p>Batangas</p>
+                                </div>
+                            </div>
+
+                            <div class="route-stop">
+                                <div class="route-stop-marker">3</div>
+                                <div>
+                                    <strong>Tuy</strong>
+                                    <p>Batangas</p>
+                                </div>
+                            </div>
+
+                            <div class="route-stop">
+                                <div class="route-stop-marker">4</div>
+                                <div>
+                                    <strong>Lian</strong>
+                                    <p>Batangas</p>
+                                </div>
+                            </div>
+
+                            <div class="route-stop end">
+                                <div class="route-stop-marker">B</div>
+                                <div>
+                                    <strong>Nasugbu</strong>
+                                    <p>BSC Bus Terminal</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="page-view" id="view-community">
+                    <div class="page-title-row"><div><div class="eyebrow">Commuter voices</div><h2>Community Hub</h2><p>Browse community posts publicly. Sign in to post, like, or comment.</p></div></div>
+                    <div class="feature-panel">
+                        <h3>Commuter account</h3><p class="feature-note" id="commuterAuthStatus">Browse posts without signing in. Sign in to post, like, comment, rate, or submit a report.</p>
+                        <form id="commuterRegisterForm"><div class="feature-grid"><label>Full name<input id="commuterName" minlength="2" maxlength="80" required></label><label>Email<input id="commuterEmail" type="email" autocomplete="email" required></label><label>Password<input id="commuterPassword" type="password" minlength="6" autocomplete="new-password" required></label></div><button type="submit">Create commuter account</button></form>
+                        <form id="commuterLoginForm"><div class="feature-grid"><label>Email<input id="commuterLoginEmail" type="email" autocomplete="email" required></label><label>Password<input id="commuterLoginPassword" type="password" autocomplete="current-password" required></label></div><button type="submit">Sign in</button><button type="button" id="commuterLogoutButton" class="secondary" hidden>Sign out</button></form><p id="commuterAuthMessage" role="status" aria-live="polite"></p>
+                    </div>
+                    <div class="feature-panel"><h3>Share with the community</h3><form id="communityPostForm"><label>Your post<textarea id="communityPostText" maxlength="1000" required></textarea></label><button type="submit">Publish post</button></form><div id="communityPosts" class="feature-list"><p class="feature-note">Loading public posts?</p></div></div>
+                </section>
+
+                <section class="page-view" id="view-ratings">
+                    <div class="page-title-row"><div><div class="eyebrow">Service feedback</div><h2>Driver Ratings</h2><p>Rate a verified completed trip.</p></div></div>
+                    <div class="feature-panel"><p class="feature-note">Only completed trips recorded after trip verification was enabled are eligible. Ratings and comments are private to administrators.</p><form id="ratingForm"><label>Completed trip<select id="ratingTrip" required><option value="">Sign in to load eligible trips</option></select></label><div class="star-choice" role="radiogroup" aria-label="Driver rating"><label><input type="radio" name="ratingStars" value="1" required>1</label><label><input type="radio" name="ratingStars" value="2">2</label><label><input type="radio" name="ratingStars" value="3">3</label><label><input type="radio" name="ratingStars" value="4">4</label><label><input type="radio" name="ratingStars" value="5">5</label></div><label>Optional comment<textarea id="ratingComment" maxlength="500"></textarea></label><button type="submit">Submit private rating</button></form><p id="ratingMessage" role="status" aria-live="polite"></p></div>
+                </section>
+
+                <section class="page-view" id="view-reports">
+                    <div class="page-title-row"><div><div class="eyebrow">Help and assistance</div><h2>Reports &amp; Lost Items</h2><p>Submit a private transport concern or lost-item report.</p></div></div>
+                    <div class="feature-panel"><p class="feature-note">Reports and lost-item details are private to DAKSS administrators. Sign in through Community Hub before submitting.</p><form id="reportForm"><label>Report type<select id="reportType" required><option value="service">Service concern</option><option value="safety">Safety concern</option><option value="lost-item">Lost item</option><option value="other">Other</option></select></label><label>Short title<input id="reportTitle" maxlength="100" required></label><label>Details<textarea id="reportDescription" minlength="10" maxlength="3000" required></textarea></label><div class="feature-grid"><label>Vehicle plate (optional)<input id="reportPlate" maxlength="20"></label><label>Contact information (optional)<input id="reportContact" maxlength="100"></label></div><label>Lost item description (required for lost items)<textarea id="lostItemDescription" maxlength="500"></textarea></label><button type="submit">Submit private report</button></form><p id="reportMessage" role="status" aria-live="polite"></p></div>
+                </section>
+
+            </main>
+
+            <footer>
+                <strong>DAKSS</strong>
+                <p>Digital Arrival and Knowledge-Sharing System</p>
+                <p class="footer-note">Public Commuter Information Portal</p>
+            </footer>
+
+        </div>
+
     </div>
-</header>
 
-<section class="hero">
-    <div class="hero-content">
-        <h2>Welcome, Commuters!</h2>
-        <p>
-            Access terminal information, vehicle updates, queue numbers,
-            incoming arrivals, announcements, and transportation fares
-            in one place.
-        </p>
-    </div>
-</section>
-
-<main>
-
-    <div class="refresh-row">
-        <div>
-            <strong>Public Information Dashboard</strong>
-            <p class="muted" id="lastUpdated">Waiting for information...</p>
-        </div>
-
-        <button class="primary" id="refreshButton">
-            Refresh Information
-        </button>
-    </div>
-
-    <!-- 1. ANNOUNCEMENTS -->
-    <section class="section">
-        <div class="section-heading">
-            <div>
-                <h2>Announcements</h2>
-                <p>Important terminal updates and notices</p>
-            </div>
-        </div>
-
-        <div class="grid" id="announcementsContainer">
-            <div class="empty">Loading announcements...</div>
-        </div>
-    </section>
-
-    <!-- 2. TERMINAL QUEUE -->
-    <section class="section">
-        <div class="section-heading">
-            <div>
-                <h2>Terminal Queue</h2>
-                <p>View vehicles currently waiting at each terminal</p>
-            </div>
-        </div>
-
-        <div class="terminal-tabs">
-            <button class="active" data-terminal="terminalA">
-                Terminal A
-            </button>
-
-            <button data-terminal="terminalB">
-                Terminal B
-            </button>
-        </div>
-
-        <div class="grid" id="queueContainer">
-            <div class="empty">Loading queue information...</div>
-        </div>
-    </section>
-
-    <!-- 3. INCOMING VEHICLES -->
-    <section class="section">
-        <div class="section-heading">
-            <div>
-                <h2>Incoming Vehicles</h2>
-                <p>Vehicles currently travelling toward this terminal</p>
-            </div>
-        </div>
-
-        <div class="terminal-tabs">
-            <button class="active" data-incoming-terminal="terminalA">
-                Terminal A
-            </button>
-
-            <button data-incoming-terminal="terminalB">
-                Terminal B
-            </button>
-        </div>
-
-        <div class="grid" id="incomingContainer">
-            <div class="empty">Loading incoming vehicles...</div>
-        </div>
-    </section>
-
-    <!-- 4. PASSENGER FARES -->
-    <section class="section">
-        <div class="section-heading">
-            <div>
-                <h2>Passenger Fares</h2>
-                <p>Current fares by direction and passenger category</p>
-            </div>
-        </div>
-
-        <div class="grid" id="faresContainer">
-            <div class="empty">Loading fare information...</div>
-        </div>
-    </section>
-
-    <!-- 5. PUBLIC VEHICLE INFORMATION -->
-    <section class="section">
-        <div class="section-heading">
-            <div>
-                <h2>Public Vehicle Information</h2>
-                <p>Available and currently operating vehicles</p>
-            </div>
-        </div>
-
-        <div class="grid" id="vehiclesContainer">
-            <div class="empty">Loading vehicles...</div>
-        </div>
-    </section>
-
-</main>
-
-<footer>
-    <p>DAKSS | Digital Arrival and Knowledge-Sharing System</p>
-    <p>Public Commuter Information Portal</p>
-</footer>
+</div>
 
 <!-- DAKSS BACKEND CONFIGURATION -->
+
 <script src="./js/api/api-config.js"></script>
 
 <script type="module">
-    import { apiGet } from "./js/api/api-client.js";
+
+    import { apiGet, apiPost } from "./js/api/api-client.js";
+    import { auth } from "./js/firebase/firebase-config.js";
+    import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
     const connectionStatus = document.getElementById("connectionStatus");
     const lastUpdated = document.getElementById("lastUpdated");
@@ -420,11 +1652,20 @@
     const announcementsContainer = document.getElementById("announcementsContainer");
     const faresContainer = document.getElementById("faresContainer");
 
+    const overviewAnnouncements = document.getElementById("overviewAnnouncements");
+    const overviewQueue = document.getElementById("overviewQueue");
+    const overviewIncoming = document.getElementById("overviewIncoming");
+
     let selectedQueueTerminal = "terminalA";
     let selectedIncomingTerminal = "terminalA";
+    let commuterProfileReady = false;
+    let currentCommuter = null;
     let isLoading = false;
 
+    /* SECURITY: ESCAPE DYNAMIC HTML */
+
     function escapeHTML(value) {
+
         return String(value ?? "").replace(/[&<>"']/g, character => ({
             "&": "&amp;",
             "<": "&lt;",
@@ -432,9 +1673,13 @@
             '"': "&quot;",
             "'": "&#039;"
         })[character]);
+
     }
 
+    /* DATE FORMAT */
+
     function formatDate(timestamp) {
+
         if (timestamp === null || timestamp === undefined) {
             return "Not available";
         }
@@ -449,315 +1694,776 @@
             dateStyle: "medium",
             timeStyle: "short"
         });
+
     }
 
+    /* STATUS FORMAT */
+
     function formatStatus(status) {
+
         return String(status || "unknown")
             .replaceAll("_", " ")
             .replace(/\b\w/g, letter => letter.toUpperCase());
+
     }
 
+    /* EMPTY AND ERROR STATES */
+
     function showEmpty(container, message) {
+
         container.innerHTML = `
-            <div class="empty">${escapeHTML(message)}</div>
+            <div class="empty">
+                ${escapeHTML(message)}
+            </div>
         `;
+
     }
 
     function showError(container, message) {
+
         container.innerHTML = `
-            <div class="empty error">${escapeHTML(message)}</div>
+            <div class="empty error">
+                ${escapeHTML(message)}
+            </div>
         `;
+
     }
 
+    /* RENDER ANNOUNCEMENTS */
+
+    function renderAnnouncements(container, announcements) {
+
+        if (!announcements.length) {
+            showEmpty(container, "There are no active announcements.");
+            return;
+        }
+
+        container.innerHTML = announcements.map(item => {
+
+            const type = String(item.type || "info").toLowerCase();
+
+            const validType = ["info", "warning", "alert"].includes(type)
+                ? type
+                : "info";
+
+            return `
+                <div class="card announcement ${validType}">
+
+                    <span class="badge">
+                        ${escapeHTML(formatStatus(item.type))}
+                    </span>
+
+                    <p>
+                        ${escapeHTML(item.message || "No announcement message.")}
+                    </p>
+
+                    <p class="muted">
+                        Terminal: ${escapeHTML(item.terminalId || "All terminals")}
+                    </p>
+
+                    <p class="muted">
+                        ${escapeHTML(formatDate(item.timestamp))}
+                    </p>
+
+                </div>
+            `;
+
+        }).join("");
+
+    }
+
+    /* RENDER QUEUE */
+
+    function renderQueue(container, queue) {
+
+        queue.sort((a, b) =>
+            Number(a.queueNumber ?? Infinity) -
+            Number(b.queueNumber ?? Infinity)
+        );
+
+        if (!queue.length) {
+            showEmpty(
+                container,
+                "No vehicles are currently waiting at this terminal."
+            );
+            return;
+        }
+
+        container.innerHTML = queue.map(vehicle => `
+
+            <div class="card">
+
+                <div class="queue-number">
+                    #${escapeHTML(vehicle.queueNumber ?? "N/A")}
+                </div>
+
+                <h3>
+                    ${escapeHTML(vehicle.plate || "Unknown Plate")}
+                </h3>
+
+                <p>
+                    <strong>Route:</strong>
+                    ${escapeHTML(vehicle.route || "N/A")}
+                </p>
+
+                <p>
+                    <strong>Seat Availability:</strong>
+                    ${escapeHTML(formatStatus(vehicle.seatStatus))}
+                </p>
+
+                <p class="muted">
+                    Arrived: ${escapeHTML(formatDate(vehicle.arrivalTime))}
+                </p>
+
+            </div>
+
+        `).join("");
+
+    }
+
+    /* RENDER INCOMING VEHICLES */
+
+    function renderIncoming(container, incoming) {
+
+        if (!incoming.length) {
+            showEmpty(container, "No incoming vehicles at this terminal.");
+            return;
+        }
+
+        container.innerHTML = incoming.map(vehicle => `
+
+            <div class="card">
+
+                <h3>
+                    ${escapeHTML(vehicle.plate || "Unknown Plate")}
+                </h3>
+
+                <span class="badge green">
+                    Incoming
+                </span>
+
+                <p>
+                    <strong>Route:</strong>
+                    ${escapeHTML(vehicle.route || "N/A")}
+                </p>
+
+                <p>
+                    <strong>From:</strong>
+                    ${escapeHTML(vehicle.fromTerminal || "N/A")}
+                </p>
+
+                <p>
+                    <strong>Destination:</strong>
+                    ${escapeHTML(vehicle.destinationTerminal || "N/A")}
+                </p>
+
+                <p>
+                    <strong>Expected Arrival:</strong>
+                    ${escapeHTML(formatDate(vehicle.expectedArrival))}
+                </p>
+
+                <p>
+                    <strong>Estimated Travel:</strong>
+                    ${escapeHTML(vehicle.estimatedTravelTimeMinutes ?? "N/A")} minutes
+                </p>
+
+            </div>
+
+        `).join("");
+
+    }
+
+    /* LOAD VEHICLES */
+
     async function loadVehicles() {
+
         try {
+
             const result = await apiGet("/api/public/vehicles", {
                 authRequired: false
             });
 
             if (!result.success) {
-                throw new Error(result.message || "Unable to load vehicles.");
+                throw new Error(
+                    result.message || "Unable to load vehicles."
+                );
             }
 
             const vehicles = result.vehicles || [];
 
-            if (vehicles.length === 0) {
-                showEmpty(vehiclesContainer, "No public vehicle records available.");
+            if (!vehicles.length) {
+                showEmpty(
+                    vehiclesContainer,
+                    "No public vehicle records available."
+                );
                 return;
             }
 
             vehiclesContainer.innerHTML = vehicles.map(vehicle => `
+
                 <div class="card">
-                    <h3>${escapeHTML(vehicle.plate || "Unknown Plate")}</h3>
+
+                    <h3>
+                        ${escapeHTML(vehicle.plate || "Unknown Plate")}
+                    </h3>
 
                     <span class="badge green">
                         ${escapeHTML(formatStatus(vehicle.status))}
                     </span>
 
-                    <p><strong>Type:</strong> ${escapeHTML(vehicle.type || "N/A")}</p>
-                    <p><strong>Route:</strong> ${escapeHTML(vehicle.route || "N/A")}</p>
-                    <p><strong>Capacity:</strong> ${escapeHTML(vehicle.capacity ?? "N/A")}</p>
-                    <p><strong>Seat Availability:</strong> ${escapeHTML(formatStatus(vehicle.seatStatus))}</p>
-                    <p><strong>Current Terminal:</strong> ${escapeHTML(vehicle.currentTerminalId || "In transit / Not available")}</p>
-                    <p><strong>Destination:</strong> ${escapeHTML(vehicle.destinationTerminalId || "N/A")}</p>
-                    <p class="muted">Updated: ${escapeHTML(formatDate(vehicle.lastUpdated))}</p>
+                    <p>
+                        <strong>Type:</strong>
+                        ${escapeHTML(vehicle.type || "N/A")}
+                    </p>
+
+                    <p>
+                        <strong>Route:</strong>
+                        ${escapeHTML(vehicle.route || "N/A")}
+                    </p>
+
+                    <p>
+                        <strong>Capacity:</strong>
+                        ${escapeHTML(vehicle.capacity ?? "N/A")}
+                    </p>
+
+                    <p>
+                        <strong>Seat Availability:</strong>
+                        ${escapeHTML(formatStatus(vehicle.seatStatus))}
+                    </p>
+
+                    <p>
+                        <strong>Current Terminal:</strong>
+                        ${escapeHTML(vehicle.currentTerminalId || "In transit / Not available")}
+                    </p>
+
+                    <p>
+                        <strong>Destination:</strong>
+                        ${escapeHTML(vehicle.destinationTerminalId || "N/A")}
+                    </p>
+
+                    <p class="muted">
+                        Updated: ${escapeHTML(formatDate(vehicle.lastUpdated))}
+                    </p>
+
                 </div>
+
             `).join("");
 
         } catch (error) {
+
             console.error("Vehicle loading error:", error);
             showError(vehiclesContainer, error.message);
             throw error;
+
         }
+
     }
 
-    async function loadQueue(terminalId) {
+    /* LOAD QUEUE */
+
+    async function loadQueue(terminalId, targetContainer = queueContainer) {
+
         try {
+
             const result = await apiGet(
                 `/api/public/queue/${terminalId}`,
                 { authRequired: false }
             );
 
             if (!result.success) {
-                throw new Error(result.message || "Unable to load queue.");
+                throw new Error(
+                    result.message || "Unable to load queue."
+                );
             }
 
             const queue = Object.values(result.queue || {});
 
-            queue.sort((a, b) =>
-                Number(a.queueNumber ?? Infinity) -
-                Number(b.queueNumber ?? Infinity)
-            );
-
-            if (queue.length === 0) {
-                showEmpty(queueContainer, "No vehicles are currently waiting at this terminal.");
-                return;
-            }
-
-            queueContainer.innerHTML = queue.map(vehicle => `
-                <div class="card">
-                    <div class="queue-number">
-                        #${escapeHTML(vehicle.queueNumber ?? "N/A")}
-                    </div>
-
-                    <h3>${escapeHTML(vehicle.plate || "Unknown Plate")}</h3>
-
-                    <p><strong>Route:</strong> ${escapeHTML(vehicle.route || "N/A")}</p>
-                    <p><strong>Seat Availability:</strong> ${escapeHTML(formatStatus(vehicle.seatStatus))}</p>
-                    <p class="muted">Arrived: ${escapeHTML(formatDate(vehicle.arrivalTime))}</p>
-                </div>
-            `).join("");
+            renderQueue(targetContainer, queue);
 
         } catch (error) {
+
             console.error("Queue loading error:", error);
-            showError(queueContainer, error.message);
+            showError(targetContainer, error.message);
             throw error;
+
         }
+
     }
 
-    async function loadIncoming(terminalId) {
+    /* LOAD INCOMING */
+
+    async function loadIncoming(terminalId, targetContainer = incomingContainer) {
+
         try {
+
             const result = await apiGet(
                 `/api/public/incoming/${terminalId}`,
                 { authRequired: false }
             );
 
             if (!result.success) {
-                throw new Error(result.message || "Unable to load incoming vehicles.");
+                throw new Error(
+                    result.message || "Unable to load incoming vehicles."
+                );
             }
 
             const incoming = Object.values(result.incoming || {});
 
-            if (incoming.length === 0) {
-                showEmpty(incomingContainer, "No incoming vehicles at this terminal.");
-                return;
-            }
-
-            incomingContainer.innerHTML = incoming.map(vehicle => `
-                <div class="card">
-                    <h3>${escapeHTML(vehicle.plate || "Unknown Plate")}</h3>
-
-                    <span class="badge green">Incoming</span>
-
-                    <p><strong>Route:</strong> ${escapeHTML(vehicle.route || "N/A")}</p>
-                    <p><strong>From:</strong> ${escapeHTML(vehicle.fromTerminal || "N/A")}</p>
-                    <p><strong>Destination:</strong> ${escapeHTML(vehicle.destinationTerminal || "N/A")}</p>
-                    <p><strong>Expected Arrival:</strong> ${escapeHTML(formatDate(vehicle.expectedArrival))}</p>
-                    <p><strong>Estimated Travel:</strong> ${escapeHTML(vehicle.estimatedTravelTimeMinutes ?? "N/A")} minutes</p>
-                </div>
-            `).join("");
+            renderIncoming(targetContainer, incoming);
 
         } catch (error) {
+
             console.error("Incoming loading error:", error);
-            showError(incomingContainer, error.message);
+            showError(targetContainer, error.message);
             throw error;
+
         }
+
     }
 
+    /* LOAD ANNOUNCEMENTS */
+
     async function loadAnnouncements() {
+
         try {
+
             const result = await apiGet("/api/public/announcements", {
                 authRequired: false
             });
 
             if (!result.success) {
-                throw new Error(result.message || "Unable to load announcements.");
+                throw new Error(
+                    result.message || "Unable to load announcements."
+                );
             }
 
-            const announcements = Object.values(result.announcements || {})
-                .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+            const announcements = Object.values(
+                result.announcements || {}
+            ).sort((a, b) =>
+                Number(b.timestamp || 0) -
+                Number(a.timestamp || 0)
+            );
 
-            if (announcements.length === 0) {
-                showEmpty(announcementsContainer, "There are no active announcements.");
-                return;
-            }
+            renderAnnouncements(
+                announcementsContainer,
+                announcements
+            );
 
-            announcementsContainer.innerHTML = announcements.map(item => {
-                const type = String(item.type || "info").toLowerCase();
-                const validType = ["info", "warning", "alert"].includes(type)
-                    ? type
-                    : "info";
-
-                return `
-                    <div class="card announcement ${validType}">
-                        <span class="badge">${escapeHTML(formatStatus(item.type))}</span>
-
-                        <p>${escapeHTML(item.message || "No announcement message.")}</p>
-
-                        <p class="muted">
-                            Terminal: ${escapeHTML(item.terminalId || "All terminals")}
-                        </p>
-
-                        <p class="muted">${escapeHTML(formatDate(item.timestamp))}</p>
-                    </div>
-                `;
-            }).join("");
+            renderAnnouncements(
+                overviewAnnouncements,
+                announcements.slice(0, 3)
+            );
 
         } catch (error) {
+
             console.error("Announcement loading error:", error);
+
             showError(announcementsContainer, error.message);
+            showError(overviewAnnouncements, error.message);
+
             throw error;
+
         }
+
     }
 
+    /* LOAD FARES */
+
     async function loadFares() {
+
         try {
+
             const result = await apiGet("/api/fares", {
                 authRequired: false
             });
 
             if (!result.success) {
-                throw new Error(result.message || "Unable to load fares.");
+                throw new Error(
+                    result.message || "Unable to load fares."
+                );
             }
 
             const fares = result.fares || {};
             const cards = [];
 
             for (const [direction, categories] of Object.entries(fares)) {
+
                 for (const [category, fare] of Object.entries(categories || {})) {
+
+                    const amount = Number(fare.amount);
+
                     cards.push(`
+
                         <div class="card">
-                            <h3>${escapeHTML(formatStatus(category))}</h3>
+
+                            <h3>
+                                ${escapeHTML(formatStatus(category))}
+                            </h3>
 
                             <p class="muted">
                                 ${escapeHTML(formatStatus(direction))}
                             </p>
 
                             <div class="fare-amount">
-                                ₱${escapeHTML(Number(fare.amount).toFixed(2))}
+                                ₱${escapeHTML(
+                                    Number.isFinite(amount)
+                                        ? amount.toFixed(2)
+                                        : "0.00"
+                                )}
                             </div>
 
                             <p class="muted">
                                 Currency: ${escapeHTML(fare.currency || "PHP")}
                             </p>
+
                         </div>
+
                     `);
+
                 }
+
             }
 
-            if (cards.length === 0) {
-                showEmpty(faresContainer, "No fare records are currently available.");
+            if (!cards.length) {
+                showEmpty(
+                    faresContainer,
+                    "No fare records are currently available."
+                );
                 return;
             }
 
             faresContainer.innerHTML = cards.join("");
 
         } catch (error) {
+
             console.error("Fare loading error:", error);
             showError(faresContainer, error.message);
             throw error;
+
         }
+
     }
 
+    /* REFRESH INFORMATION */
+
     async function refreshInformation() {
+
         if (isLoading) return;
 
         isLoading = true;
 
         const refreshButton = document.getElementById("refreshButton");
+
         refreshButton.disabled = true;
         refreshButton.textContent = "Refreshing...";
 
         connectionStatus.textContent = "Updating information...";
 
-        const results = await Promise.allSettled([
-            loadAnnouncements(),
-            loadQueue(selectedQueueTerminal),
-            loadIncoming(selectedIncomingTerminal),
-            loadFares(),
-            loadVehicles()
-        ]);
+        try {
 
-        const failed = results.some(result => result.status === "rejected");
+            const results = await Promise.allSettled([
 
-        connectionStatus.textContent = failed
-            ? "Some information could not be loaded"
-            : "Connected to DAKSS";
+                loadAnnouncements(),
 
-        connectionStatus.style.color = failed ? "#ffd0d0" : "#b8f5d3";
+                loadQueue(selectedQueueTerminal),
 
-        lastUpdated.textContent =
-            "Last updated: " + new Date().toLocaleTimeString("en-PH");
+                loadIncoming(selectedIncomingTerminal),
 
-        refreshButton.disabled = false;
-        refreshButton.textContent = "Refresh Information";
+                loadFares(),
 
-        isLoading = false;
+                loadVehicles(),
+
+                loadQueue("terminalA", overviewQueue),
+
+                loadIncoming("terminalA", overviewIncoming)
+
+            ]);
+
+            const failed = results.some(
+                result => result.status === "rejected"
+            );
+
+            connectionStatus.textContent = failed
+                ? "Some information could not be loaded"
+                : "Connected to DAKSS";
+
+            connectionStatus.style.color = failed
+                ? "#ffd0d0"
+                : "#b8f5d3";
+
+            lastUpdated.textContent =
+                "Last updated: " +
+                new Date().toLocaleTimeString("en-PH");
+
+        } finally {
+
+            refreshButton.disabled = false;
+
+            refreshButton.innerHTML =
+                "<span>↻</span> Refresh Information";
+
+            isLoading = false;
+
+        }
+
     }
 
-    // TERMINAL QUEUE BUTTONS
+    /* SIDEBAR NAVIGATION */
+
+    const navButtons = document.querySelectorAll(".nav-link[data-view]");
+    const pageViews = document.querySelectorAll(".page-view");
+
+    function openView(viewName) {
+
+        pageViews.forEach(view => {
+
+            view.classList.toggle(
+                "active",
+                view.id === `view-${viewName}`
+            );
+
+        });
+
+        navButtons.forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.view === viewName
+            );
+
+        });
+
+        document.body.classList.remove("sidebar-open");
+
+        document
+            .getElementById("menuToggle")
+            .setAttribute("aria-expanded", "false");
+
+        if (window.innerWidth <= 900) {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+    }
+
+    navButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+            openView(button.dataset.view);
+        });
+
+    });
+
+    /* MOBILE SIDEBAR */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = document.body.classList.toggle("sidebar-open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+    });
+
+    mobileOverlay.addEventListener("click", () => {
+
+        document.body.classList.remove("sidebar-open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+    /* TERMINAL QUEUE BUTTONS */
+
     document.querySelectorAll("[data-terminal]").forEach(button => {
+
         button.addEventListener("click", async () => {
+
             selectedQueueTerminal = button.dataset.terminal;
 
             document.querySelectorAll("[data-terminal]").forEach(item => {
+
                 item.classList.toggle("active", item === button);
+
             });
 
             await loadQueue(selectedQueueTerminal);
+
         });
+
     });
 
-    // INCOMING VEHICLE TERMINAL BUTTONS
+    /* INCOMING VEHICLE TERMINAL BUTTONS */
+
     document.querySelectorAll("[data-incoming-terminal]").forEach(button => {
+
         button.addEventListener("click", async () => {
+
             selectedIncomingTerminal = button.dataset.incomingTerminal;
 
             document.querySelectorAll("[data-incoming-terminal]").forEach(item => {
+
                 item.classList.toggle("active", item === button);
+
             });
 
             await loadIncoming(selectedIncomingTerminal);
+
         });
+
     });
 
-    document.getElementById("refreshButton")
+    /* REFRESH BUTTON */
+
+    document
+        .getElementById("refreshButton")
         .addEventListener("click", refreshInformation);
 
-    // INITIAL LOAD
+    /* HERO HEADLINE ANIMATION */
+
+    requestAnimationFrame(() => {
+
+        document
+            .getElementById("hero")
+            .classList.add("is-ready");
+
+    });
+
+    /* COMMUTER AUTHENTICATION AND COMMUNITY FEATURES */
+
+    const authStatus = document.getElementById("commuterAuthStatus");
+    const authMessage = document.getElementById("commuterAuthMessage");
+    const postList = document.getElementById("communityPosts");
+
+    function setAuthMessage(text, isError = false) {
+        authMessage.textContent = text;
+        authMessage.style.color = isError ? "#b42318" : "#23865b";
+    }
+
+    async function refreshCommunity() {
+        const result = await apiGet("/api/community/posts", { authOptional: true });
+        postList.replaceChildren();
+        if (!result.posts?.length) {
+            const empty = document.createElement("p"); empty.className = "feature-note"; empty.textContent = "No community posts yet."; postList.append(empty); return;
+        }
+        for (const post of result.posts) {
+            const card = document.createElement("article"); card.className = "feature-item";
+            const meta = document.createElement("p"); meta.className = "feature-note"; meta.textContent = `Community member · ${new Date(post.createdAt).toLocaleString()} · ${post.likes} likes`;
+            const body = document.createElement("p"); body.textContent = post.text;
+            card.append(meta, body);
+            const like = document.createElement("button"); like.type = "button"; like.textContent = post.likedByMe ? "Unlike" : "Like";
+            like.disabled = !commuterProfileReady;
+            like.addEventListener("click", async () => { try { await apiPost(`/api/community/posts/${encodeURIComponent(post.id)}/like`, {}); await refreshCommunity(); } catch (e) { setAuthMessage(e.message, true); } });
+            card.append(like);
+            const comments = document.createElement("div");
+            for (const comment of post.comments || []) { const item = document.createElement("p"); item.textContent = `Community member: ${comment.text}`; comments.append(item); }
+            const form = document.createElement("form"); const input = document.createElement("input"); input.maxLength = 500; input.required = true; input.placeholder = "Add a comment";
+            const submit = document.createElement("button"); submit.type = "submit"; submit.textContent = "Comment"; form.append(input, submit);
+            submit.disabled = !commuterProfileReady; input.disabled = !commuterProfileReady;
+            form.addEventListener("submit", async event => { event.preventDefault(); try { await apiPost(`/api/community/posts/${encodeURIComponent(post.id)}/comments`, { text: input.value }); await refreshCommunity(); } catch (e) { setAuthMessage(e.message, true); } });
+            card.append(comments, form); postList.append(card);
+        }
+    }
+
+    async function loadEligibleTrips() {
+        const select = document.getElementById("ratingTrip"); select.replaceChildren();
+        try {
+            const result = await apiGet("/api/ratings/eligible-trips");
+            if (!result.trips?.length) { const option = document.createElement("option"); option.value = ""; option.textContent = "No eligible completed trips"; select.append(option); return; }
+            for (const trip of result.trips) { const option = document.createElement("option"); option.value = trip.tripId; option.textContent = `${trip.plate} · ${new Date(trip.departureTime).toLocaleString()}`; select.append(option); }
+        } catch (error) { const option = document.createElement("option"); option.value = ""; option.textContent = "Sign in to load eligible trips"; select.append(option); }
+    }
+
+    onAuthStateChanged(auth, async user => {
+        commuterProfileReady = false; currentCommuter = null;
+        document.getElementById("commuterLogoutButton").hidden = !user;
+        document.getElementById("commuterRegisterForm").hidden = Boolean(user && commuterProfileReady);
+        document.getElementById("commuterLoginForm").hidden = Boolean(user);
+        document.getElementById("commuterEmail").disabled = Boolean(user);
+        document.getElementById("commuterPassword").required = !user;
+        if (!user) { authStatus.textContent = "Browsing publicly. Sign in to post, like, comment, rate, or submit a report."; return; }
+        try {
+            const result = await apiGet("/api/commuters/me");
+            commuterProfileReady = true; currentCommuter = result.commuter;
+            document.getElementById("commuterRegisterForm").hidden = true;
+            document.getElementById("commuterLoginForm").hidden = true;
+            authStatus.textContent = `Signed in as ${currentCommuter.fullName}.`;
+            await loadEligibleTrips();
+        } catch (error) {
+            authStatus.textContent = user.email
+                ? "Complete your commuter profile to finish registration."
+                : "This account has no active commuter profile.";
+            document.getElementById("commuterRegisterForm").hidden = false;
+            document.getElementById("commuterEmail").value = user.email || "";
+        }
+        await refreshCommunity();
+    });
+
+    document.getElementById("commuterRegisterForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        try {
+            if (!auth.currentUser) {
+                await createUserWithEmailAndPassword(auth, document.getElementById("commuterEmail").value.trim(), document.getElementById("commuterPassword").value);
+            }
+            const result = await apiPost("/api/commuters/register", { fullName: document.getElementById("commuterName").value.trim() });
+            commuterProfileReady = true; currentCommuter = result.commuter; setAuthMessage("Commuter account created.");
+            document.getElementById("commuterRegisterForm").reset(); await loadEligibleTrips();
+        } catch (error) { setAuthMessage(error.message, true); }
+    });
+    document.getElementById("commuterLoginForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        try { await signInWithEmailAndPassword(auth, document.getElementById("commuterLoginEmail").value.trim(), document.getElementById("commuterLoginPassword").value); const result = await apiGet("/api/commuters/me"); commuterProfileReady = true; currentCommuter = result.commuter; document.getElementById("commuterRegisterForm").hidden = true; document.getElementById("commuterLoginForm").hidden = true; setAuthMessage("Signed in."); await refreshCommunity(); await loadEligibleTrips(); }
+        catch (error) { setAuthMessage(error.message, true); }
+    });
+    document.getElementById("commuterLogoutButton").addEventListener("click", async () => { await signOut(auth); commuterProfileReady = false; setAuthMessage("Signed out."); });
+
+    document.getElementById("communityPostForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!commuterProfileReady) return setAuthMessage("Sign in with an active commuter account first.", true);
+        try { await apiPost("/api/community/posts", { text: document.getElementById("communityPostText").value }); event.target.reset(); await refreshCommunity(); }
+        catch (error) { setAuthMessage(error.message, true); }
+    });
+
+    document.getElementById("ratingForm").addEventListener("submit", async event => {
+        event.preventDefault(); const tripId = document.getElementById("ratingTrip").value;
+        const stars = Number(document.querySelector('input[name="ratingStars"]:checked')?.value);
+        if (!commuterProfileReady) { document.getElementById("ratingMessage").textContent = "Sign in with an active commuter account through Community Hub first."; return; }
+        try { const result = await apiPost(`/api/ratings/${encodeURIComponent(tripId)}`, { stars, comment: document.getElementById("ratingComment").value }); document.getElementById("ratingMessage").textContent = result.message; event.target.reset(); await loadEligibleTrips(); }
+        catch (error) { document.getElementById("ratingMessage").textContent = error.message; }
+    });
+
+    document.getElementById("reportForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!commuterProfileReady) { document.getElementById("reportMessage").textContent = "Sign in with an active commuter account through Community Hub first."; return; }
+        const payload = { type: document.getElementById("reportType").value, title: document.getElementById("reportTitle").value, description: document.getElementById("reportDescription").value, plate: document.getElementById("reportPlate").value, contact: document.getElementById("reportContact").value, itemDescription: document.getElementById("lostItemDescription").value };
+        try { const result = await apiPost("/api/reports", payload); document.getElementById("reportMessage").textContent = `${result.message} Reference: ${result.reference}`; event.target.reset(); }
+        catch (error) { document.getElementById("reportMessage").textContent = error.message; }
+    });
+
+    document.getElementById("reportType").addEventListener("change", event => {
+        document.getElementById("lostItemDescription").required = event.target.value === "lost-item";
+    });
+
+    refreshCommunity().catch(error => { postList.textContent = error.message; });
+
+    /* INITIAL LOAD */
+
     await refreshInformation();
 
-    // AUTOMATIC REFRESH EVERY 15 SECONDS
+    /* AUTOMATIC REFRESH EVERY 15 SECONDS */
+
     setInterval(() => {
         refreshInformation();
     }, 15000);

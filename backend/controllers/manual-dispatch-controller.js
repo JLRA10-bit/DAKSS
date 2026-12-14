@@ -147,8 +147,9 @@ async function manualDispatch(req, res) {
             .push().key;
 
         const logKey = database.ref("logs").push().key;
+        const tripKey = database.ref("logs").push().key;
 
-        if (!incomingKey || !logKey) {
+        if (!incomingKey || !logKey || !tripKey) {
             return res.status(500).json({
                 success: false,
                 message: "Unable to generate dispatch records."
@@ -258,6 +259,7 @@ async function manualDispatch(req, res) {
             };
 
             // Update the vehicle record.
+            vehicle.activeTripId = tripKey;
             vehicle.status = "in_transit";
             vehicle.currentTerminalId = null;
             vehicle.destinationTerminalId = destinationTerminal;
@@ -282,6 +284,8 @@ async function manualDispatch(req, res) {
                 plate: vehicle.plate,
                 terminalId,
                 type: "departure",
+                tripId: vehicle.activeTripId,
+                driverUID: vehicle.driver || null,
                 timestamp: now,
                 method: "manual",
                 recordedBy,
