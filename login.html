@@ -5,148 +5,751 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>DAKSS | Login</title>
+    <title>DAKSS | Staff Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --navy: #102A43;
+            --navy-light: #183F5B;
+            --teal: #176B87;
+            --teal-dark: #12566D;
+            --cyan: #DFF3F7;
+            --background: #F4F8FA;
+            --white: #FFFFFF;
+            --text: #243B53;
+            --muted: #8293A3;
+            --border: #DFE8ED;
+            --green: #23865B;
+            --red: #D64545;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
+            background: var(--background);
+            color: var(--text);
             display: flex;
-            justify-content: center;
             align-items: center;
-            background: #eef2f7;
+            justify-content: center;
+            padding: 35px;
         }
 
-        .login-container {
-            width: 90%;
-            max-width: 420px;
-            padding: 40px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        .page-container {
+            width: 100%;
+            max-width: 1120px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            background: var(--white);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(16, 42, 67, 0.10);
         }
 
-        .login-container h1 {
-            text-align: center;
-            color: #17365d;
-            margin-bottom: 10px;
+        /* LEFT PANEL */
+
+        .brand-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 48px;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .login-container p {
-            text-align: center;
-            color: #777;
-            margin-bottom: 30px;
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            right: -180px;
+            top: 100px;
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            right: -120px;
+            top: 160px;
+        }
+
+        .brand-content,
+        .brand-footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-family: "Manrope", sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-tagline {
+            margin-top: 5px;
+            color: #B7D4DF;
+            font-size: 11px;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        .hero-copy {
+            margin-top: 75px;
+            max-width: 410px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.09);
+            color: #BFEAF1;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #55D6C2;
+        }
+
+        .hero-copy h1 {
+            margin-top: 24px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(34px, 4vw, 48px);
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -1.7px;
+        }
+
+        .hero-copy h1 span {
+            color: #72C9D8;
+        }
+
+        .hero-copy p {
+            margin-top: 20px;
+            max-width: 360px;
+            color: #B8C9D6;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* TRANSPORT ILLUSTRATION */
+
+        .transport-illustration {
+            position: relative;
+            margin-top: 45px;
+            height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .road {
+            position: absolute;
+            bottom: 20px;
+            left: -48px;
+            right: -48px;
+            height: 48px;
+            background: rgba(255,255,255,0.07);
+            border-top: 1px solid rgba(255,255,255,0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .road::after {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 0;
+            right: 0;
+            border-top: 2px dashed rgba(255,255,255,0.35);
+        }
+
+        .bus {
+            position: relative;
+            z-index: 1;
+            width: 240px;
+            height: 105px;
+            border-radius: 19px 19px 12px 12px;
+            background: #E8F8FA;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .bus-front {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 45px;
+            height: 100%;
+            border-radius: 0 18px 10px 0;
+            background: #C5E9EE;
+        }
+
+        .bus-windows {
+            position: absolute;
+            left: 13px;
+            top: 13px;
+            width: 170px;
+            height: 39px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .bus-windows span {
+            flex: 1;
+            background: #176B87;
+            border-radius: 6px;
+        }
+
+        .bus-stripe {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 63px;
+            height: 9px;
+            background: #58B8C9;
+        }
+
+        .bus-light {
+            position: absolute;
+            right: 8px;
+            top: 65px;
+            width: 8px;
+            height: 13px;
+            border-radius: 3px;
+            background: #F3B75C;
+        }
+
+        .wheel {
+            position: absolute;
+            bottom: -11px;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: #102A43;
+            border: 6px solid #A9BAC7;
+        }
+
+        .wheel.left {
+            left: 30px;
+        }
+
+        .wheel.right {
+            right: 33px;
+        }
+
+        .brand-footer {
+            color: #91AFC0;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+        }
+
+        /* RIGHT PANEL */
+
+        .login-panel {
+            padding: 55px 58px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mobile-logo {
+            display: none;
+        }
+
+        .login-heading {
+            margin-bottom: 38px;
+        }
+
+        .login-heading .small-label {
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .login-heading h2 {
+            margin-top: 12px;
+            color: var(--navy);
+            font-family: "Manrope", sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .login-heading p {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 23px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #333;
+            margin-bottom: 9px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8CA2B2;
+            font-size: 17px;
+            pointer-events: none;
         }
 
         input {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
+            height: 53px;
+            padding: 0 16px 0 45px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #FBFDFE;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #AAB7C2;
         }
 
         input:focus {
-            outline: none;
-            border-color: #17365d;
+            border-color: var(--teal);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(23,107,135,0.09);
         }
 
-        button {
-            width: 100%;
-            padding: 14px;
+        .password-input {
+            padding-right: 48px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 5px;
             border: none;
-            border-radius: 6px;
-            background: #17365d;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
+            background: transparent;
+            color: #7890A1;
+            font-size: 11px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        button:hover {
-            background: #244d7d;
+        .toggle-password:hover {
+            background: transparent;
+            color: var(--teal);
         }
 
-        button:disabled {
-            opacity: 0.6;
+        .login-button {
+            width: 100%;
+            height: 54px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 11px;
+            background: var(--teal);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 7px 18px rgba(23,107,135,0.20);
+            transition: 0.2s ease;
+        }
+
+        .login-button:hover {
+            background: var(--teal-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(23,107,135,0.25);
+        }
+
+        .login-button:disabled {
+            opacity: 0.65;
             cursor: not-allowed;
+            transform: none;
         }
 
         #message {
-            margin-top: 18px;
+            min-height: 22px;
+            margin-top: 17px;
             text-align: center;
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 12px;
+            line-height: 1.6;
         }
 
         .error {
-            color: #d93025;
+            color: var(--red);
         }
 
         .success {
-            color: #188038;
+            color: var(--green);
+        }
+
+        .login-note {
+            margin-top: 30px;
+            padding: 15px;
+            border: 1px solid #D9EDF1;
+            border-radius: 11px;
+            background: #F2FAFB;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+
+        .note-icon {
+            font-size: 17px;
+        }
+
+        .login-note p {
+            color: #557687;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .login-note strong {
+            color: var(--navy);
+        }
+
+        .security-label {
+            margin-top: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            color: #91A1AE;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            body {
+                padding: 22px;
+            }
+
+            .page-container {
+                max-width: 520px;
+                min-height: auto;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                display: none;
+            }
+
+            .login-panel {
+                padding: 48px 42px;
+            }
+
+            .mobile-logo {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                margin-bottom: 42px;
+            }
+
+            .mobile-logo .logo-icon {
+                width: 42px;
+                height: 42px;
+            }
+
+            .mobile-logo strong {
+                color: var(--navy);
+                font-family: "Manrope", sans-serif;
+                font-size: 20px;
+                letter-spacing: 1px;
+            }
+
+            .mobile-logo small {
+                display: block;
+                margin-top: 3px;
+                color: var(--muted);
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 13px;
+            }
+
+            .page-container {
+                border-radius: 19px;
+            }
+
+            .login-panel {
+                padding: 35px 24px;
+            }
+
+            .login-heading h2 {
+                font-size: 28px;
+            }
+
+            .mobile-logo {
+                margin-bottom: 35px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="login-container">
+    <main class="page-container">
 
-        <h1>DAKSS</h1>
+        <!-- LEFT BRAND PANEL -->
+        <section class="brand-panel">
 
-        <p>Management System Login</p>
+            <div class="brand-content">
 
-        <form id="loginForm">
+                <div class="brand-logo">
+                    <div class="logo-icon">🚌</div>
 
-            <div class="form-group">
-                <label for="email">Email Address</label>
+                    <div>
+                        <div class="brand-name">DAKSS</div>
+                        <div class="brand-tagline">Digital Arrival & Knowledge-Sharing System</div>
+                    </div>
+                </div>
 
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                >
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Smarter terminal operations
+                    </div>
+
+                    <h1>
+                        Moving people.<br>
+                        <span>Connecting journeys.</span>
+                    </h1>
+
+                    <p>
+                        A smarter way to monitor terminal vehicles,
+                        manage transportation operations, and keep
+                        commuters informed.
+                    </p>
+
+                </div>
+
+                <div class="transport-illustration">
+
+                    <div class="road"></div>
+
+                    <div class="bus">
+                        <div class="bus-front"></div>
+
+                        <div class="bus-windows">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="bus-stripe"></div>
+                        <div class="bus-light"></div>
+
+                        <div class="wheel left"></div>
+                        <div class="wheel right"></div>
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    required
-                >
+            <div class="brand-footer">
+                © 2026 DAKSS. Digital transportation monitoring system.
             </div>
 
-            <button type="submit" id="loginButton">
-                Login
-            </button>
+        </section>
 
-            <div id="message" role="status" aria-live="polite"></div>
+        <!-- LOGIN PANEL -->
+        <section class="login-panel">
 
-        </form>
+            <div class="mobile-logo">
+                <div class="logo-icon">🚌</div>
 
-    </div>
+                <div>
+                    <strong>DAKSS</strong>
+                    <small>TRANSPORT MONITORING SYSTEM</small>
+                </div>
+            </div>
+
+            <div class="login-heading">
+
+                <div class="small-label">Staff Portal</div>
+
+                <h2>Welcome back!</h2>
+
+                <p>
+                    Sign in to access your assigned DAKSS
+                    management dashboard.
+                </p>
+
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">●</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            class="password-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            SHOW
+                        </button>
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+                    Sign In to DAKSS →
+                </button>
+
+                <div id="message" role="status" aria-live="polite"></div>
+
+            </form>
+
+            <div class="login-note">
+                <span class="note-icon">🔒</span>
+
+                <p>
+                    <strong>Authorized personnel only.</strong><br>
+                    Access is limited to registered Drivers,
+                    Operators, and Administrators.
+                </p>
+            </div>
+
+            <div class="security-label">
+                <span>🛡</span>
+                Secure staff authentication
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PASSWORD VISIBILITY -->
+    <script>
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePassword.textContent = isPassword ? "HIDE" : "SHOW";
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    </script>
 
     <!-- DAKSS BACKEND CONFIGURATION -->
     <script src="./js/api/api-config.js"></script>
