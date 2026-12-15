@@ -1107,6 +1107,96 @@
         .feature-item p { white-space: pre-wrap; overflow-wrap: anywhere; }
         .star-choice { display: flex; gap: 8px; }
         .star-choice label { display: flex; gap: 4px; align-items: center; }
+
+        /* DAKSS COMMUNITY BOARD — scoped redesign */
+        #view-community { --community-ink: #17384d; --community-muted: #718696; --community-line: #e5edf1; }
+        #view-community .page-title-row { margin-bottom: 22px; }
+        #view-community .page-title-row h2 { letter-spacing: -.035em; }
+        #view-community .community-layout { grid-template-columns: minmax(270px, 310px) minmax(0, 1fr); gap: 24px; }
+        #view-community .community-sidebar .feature-panel,
+        #view-community .community-compose,
+        #view-community .community-feed-shell {
+            background: #fff; border: 1px solid var(--community-line); border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(16,42,67,.055); backdrop-filter: none;
+        }
+        #view-community .community-sidebar .feature-panel { padding: 22px; }
+        #view-community .community-sidebar h3,
+        #view-community .community-compose h3 { color: var(--community-ink); font-size: 1.08rem; margin-bottom: 9px; }
+        #view-community .community-sidebar .feature-note { line-height: 1.55; }
+        #view-community .community-sidebar input,
+        #view-community .community-compose textarea,
+        #view-community .community-comment-input {
+            border: 1px solid #dce7ed; border-radius: 11px; background: #fbfdfe;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        #view-community .community-sidebar input:focus,
+        #view-community .community-compose textarea:focus,
+        #view-community .community-comment-input:focus {
+            outline: none; border-color: #4d9db0; box-shadow: 0 0 0 3px rgba(77,157,176,.13);
+        }
+        #view-community .community-compose { padding: 22px; margin: 0 0 18px; }
+        #view-community .community-compose textarea { min-height: 112px; resize: vertical; padding: 13px 14px; }
+        #view-community .community-compose form > button { border-radius: 999px; padding: 10px 20px; }
+        #view-community .community-feed-shell { display: grid; gap: 14px; padding: 16px; margin: 0; }
+        #view-community .community-feed-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 2px 4px 5px; }
+        #view-community .community-feed-heading strong { color: var(--community-ink); font-size: 1.02rem; }
+        #view-community .community-feed-heading span { color: var(--community-muted); font-size: .82rem; }
+        #view-community .community-post-card {
+            border: 1px solid var(--community-line); border-radius: 15px; padding: 18px;
+            background: #fff; box-shadow: 0 3px 12px rgba(16,42,67,.035);
+            min-width: 0;
+        }
+        #view-community .community-post-header { display:flex; align-items:center; gap:11px; margin-bottom:13px; }
+        #view-community .community-avatar {
+            width: 40px; height: 40px; flex: 0 0 40px; display:grid; place-items:center;
+            border-radius: 13px; color:#176b87; background:#e7f4f7; font-weight:800; font-size:1rem;
+        }
+        #view-community .community-author-block { min-width:0; }
+        #view-community .community-author { display:block; color:var(--community-ink); font-weight:750; line-height:1.25; overflow-wrap:anywhere; }
+        #view-community .community-time { display:block; color:var(--community-muted); font-size:.78rem; margin-top:3px; }
+        #view-community .community-post-body { color:#29485b; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 15px; }
+        #view-community .community-post-actions {
+            display:flex; align-items:center; gap:8px; padding:11px 0 2px;
+            border-top:1px solid #edf2f5;
+        }
+        #view-community .community-action {
+            display:inline-flex; align-items:center; gap:7px; border:1px solid transparent;
+            border-radius:9px; padding:8px 11px; margin:0; color:#526d7e;
+            background:transparent; font-size:.88rem; font-weight:700; cursor:pointer;
+        }
+        #view-community .community-action:hover:not(:disabled) { background:#f0f7f9; color:#176b87; }
+        #view-community .community-action.is-liked { color:#176b87; background:#eaf5f7; }
+        #view-community .community-action:disabled { opacity:.48; cursor:not-allowed; }
+        #view-community .community-comments-panel { border-top:1px solid #edf2f5; margin-top:10px; padding-top:12px; }
+        #view-community .community-comments-panel summary { color:#496879; font-size:.86rem; font-weight:700; cursor:pointer; list-style:none; }
+        #view-community .community-comments-panel summary::-webkit-details-marker { display:none; }
+        #view-community .community-comments-panel summary::before { content:"＋"; display:inline-block; width:20px; color:#2586a1; }
+        #view-community .community-comments-panel[open] summary::before { content:"−"; }
+        #view-community .community-comment-list { display:grid; gap:9px; padding:12px 0; }
+        #view-community .community-comment {
+            background:#f5f9fa; border-radius:10px; padding:10px 12px;
+            color:#385568; font-size:.88rem; white-space:pre-wrap; overflow-wrap:anywhere;
+        }
+        #view-community .community-comment strong { color:#17384d; }
+        #view-community .community-comment-form { display:flex; gap:8px; align-items:center; }
+        #view-community .community-comment-input { flex:1; min-width:0; padding:10px 12px; margin:0; font:inherit; }
+        #view-community .community-comment-submit { flex:0 0 auto; border-radius:999px!important; padding:9px 15px!important; margin:0!important; }
+        #view-community .community-empty { text-align:center; padding:36px 18px; color:var(--community-muted); }
+        #view-community .community-empty strong { display:block; color:var(--community-ink); font-size:1rem; margin-bottom:5px; }
+        @media (max-width:850px) {
+            #view-community .community-layout { grid-template-columns:1fr; }
+            #view-community .community-sidebar { position:static; }
+        }
+        @media (max-width:560px) {
+            #view-community .community-feed-shell { padding:11px; }
+            #view-community .community-post-card { padding:14px; }
+            #view-community .community-compose { padding:17px; }
+            #view-community .community-comment-form { align-items:stretch; flex-direction:column; }
+            #view-community .community-comment-submit { width:100%; }
+            #view-community .community-post-actions { gap:2px; }
+            #view-community .community-action { padding:8px; }
+        }
+
     </style>
 </head>
 
@@ -1618,18 +1708,18 @@
                 </section>
 
                 <section class="page-view" id="view-community">
-                    <div class="page-title-row"><div><div class="eyebrow">Commuter voices</div><h2>Community Hub</h2><p>Browse community posts publicly. Sign in to post, like, or comment.</p></div></div>
+                    <div class="page-title-row"><div><div class="eyebrow">Commuter voices</div><h2>Community Hub</h2><p>A shared space for commuter updates, questions, and helpful conversations.</p></div></div>
                     <div class="community-layout">
                         <aside class="community-sidebar" aria-label="Commuter account">
                             <div class="feature-panel">
                                 <h3>Commuter account</h3><p class="feature-note" id="commuterAuthStatus">Browse posts without signing in. Sign in to post, like, comment, rate, or submit a report.</p>
-                                <form id="commuterRegisterForm"><div class="feature-grid"><label>Full name<input id="commuterName" minlength="2" maxlength="80" required></label><label>Email<input id="commuterEmail" type="email" autocomplete="email" required></label><label>Password<input id="commuterPassword" type="password" minlength="6" autocomplete="new-password" required></label></div><button type="submit">Create commuter account</button></form>
+                                <form id="commuterRegisterForm"><div class="feature-grid"><label>Full name<input id="commuterName" minlength="2" maxlength="80" required></label><label>Choose a nickname<input id="commuterNickname" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9 _-]{2,23}" title="3–24 characters: letters, numbers, spaces, underscores, or hyphens" autocomplete="nickname" required></label><label>Email<input id="commuterEmail" type="email" autocomplete="email" required></label><label>Password<input id="commuterPassword" type="password" minlength="6" autocomplete="new-password" required></label></div><p class="feature-note">Your nickname is shown publicly in Community Hub. Your full name and email remain private. You can choose your nickname only once.</p><button type="submit" id="commuterRegisterButton">Create commuter account</button></form>
                                 <form id="commuterLoginForm"><div class="feature-grid"><label>Email<input id="commuterLoginEmail" type="email" autocomplete="email" required></label><label>Password<input id="commuterLoginPassword" type="password" autocomplete="current-password" required></label></div><button type="submit">Sign in</button><button type="button" id="commuterLogoutButton" class="secondary" hidden>Sign out</button></form><p id="commuterAuthMessage" role="status" aria-live="polite"></p>
                             </div>
                         </aside>
                         <div class="community-main">
-                            <div class="feature-panel community-compose"><h3>Share with the community</h3><form id="communityPostForm"><label>Your post<textarea id="communityPostText" maxlength="1000" required></textarea></label><button type="submit">Publish post</button></form></div>
-                            <div id="communityPosts" class="feature-list community-feed-shell"><p class="feature-note">Loading public posts?</p></div>
+                            <div class="feature-panel community-compose"><h3>Share with the community</h3><p class="feature-note">Have a helpful update or something to ask fellow commuters?</p><form id="communityPostForm"><label for="communityPostText">Your post</label><textarea id="communityPostText" maxlength="1000" placeholder="Write a helpful update, question, or experience..." required></textarea><button type="submit">Publish post</button></form></div>
+                            <div id="communityPosts" class="feature-list community-feed-shell" aria-live="polite"><p class="feature-note">Loading community posts...</p></div>
                         </div>
                     </div>
                 </section>
@@ -2384,25 +2474,149 @@
     async function refreshCommunity() {
         const result = await apiGet("/api/community/posts", { authOptional: true });
         postList.replaceChildren();
+
+        const heading = document.createElement("div");
+        heading.className = "community-feed-heading";
+        const headingTitle = document.createElement("strong");
+        headingTitle.textContent = "Community feed";
+        const headingCount = document.createElement("span");
+        headingCount.textContent = `${result.posts?.length || 0} ${result.posts?.length === 1 ? "post" : "posts"}`;
+        heading.append(headingTitle, headingCount);
+        postList.append(heading);
+
         if (!result.posts?.length) {
-            const empty = document.createElement("p"); empty.className = "feature-note"; empty.textContent = "No community posts yet."; postList.append(empty); return;
+            const empty = document.createElement("div");
+            empty.className = "community-empty";
+            const title = document.createElement("strong");
+            title.textContent = "The conversation starts here";
+            const message = document.createElement("p");
+            message.textContent = "There are no posts yet. Share an update or question with fellow commuters.";
+            empty.append(title, message);
+            postList.append(empty);
+            return;
         }
+
         for (const post of result.posts) {
-            const card = document.createElement("article"); card.className = "feature-item";
-            const meta = document.createElement("p"); meta.className = "feature-note"; meta.textContent = `Community member · ${new Date(post.createdAt).toLocaleString()} · ${post.likes} likes`;
-            const body = document.createElement("p"); body.textContent = post.text;
-            card.append(meta, body);
-            const like = document.createElement("button"); like.type = "button"; like.textContent = post.likedByMe ? "Unlike" : "Like";
+            const card = document.createElement("article");
+            card.className = "community-post-card";
+
+            const author = post.authorNickname || "Former commuter";
+            const header = document.createElement("div");
+            header.className = "community-post-header";
+
+            const avatar = document.createElement("div");
+            avatar.className = "community-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            avatar.textContent = author.trim().charAt(0).toUpperCase() || "?";
+
+            const authorBlock = document.createElement("div");
+            authorBlock.className = "community-author-block";
+            const authorName = document.createElement("strong");
+            authorName.className = "community-author";
+            authorName.textContent = author;
+            const timestamp = document.createElement("time");
+            timestamp.className = "community-time";
+            const date = new Date(post.createdAt);
+            timestamp.dateTime = Number.isNaN(date.getTime()) ? "" : date.toISOString();
+            timestamp.textContent = Number.isNaN(date.getTime())
+                ? "Date unavailable"
+                : date.toLocaleString();
+            authorBlock.append(authorName, timestamp);
+            header.append(avatar, authorBlock);
+
+            const body = document.createElement("p");
+            body.className = "community-post-body";
+            body.textContent = post.text || "";
+
+            const commentsData = Array.isArray(post.comments) ? post.comments : [];
+            const likeCount = Number(post.likes) || 0;
+            const actions = document.createElement("div");
+            actions.className = "community-post-actions";
+
+            const like = document.createElement("button");
+            like.type = "button";
+            like.className = `community-action${post.likedByMe ? " is-liked" : ""}`;
+            like.textContent = `${post.likedByMe ? "♥ Liked" : "♡ Like"} · ${likeCount}`;
             like.disabled = !commuterProfileReady;
-            like.addEventListener("click", async () => { try { await apiPost(`/api/community/posts/${encodeURIComponent(post.id)}/like`, {}); await refreshCommunity(); } catch (e) { setAuthMessage(e.message, true); } });
-            card.append(like);
-            const comments = document.createElement("div");
-            for (const comment of post.comments || []) { const item = document.createElement("p"); item.textContent = `Community member: ${comment.text}`; comments.append(item); }
-            const form = document.createElement("form"); const input = document.createElement("input"); input.maxLength = 500; input.required = true; input.placeholder = "Add a comment";
-            const submit = document.createElement("button"); submit.type = "submit"; submit.textContent = "Comment"; form.append(input, submit);
-            submit.disabled = !commuterProfileReady; input.disabled = !commuterProfileReady;
-            form.addEventListener("submit", async event => { event.preventDefault(); try { await apiPost(`/api/community/posts/${encodeURIComponent(post.id)}/comments`, { text: input.value }); await refreshCommunity(); } catch (e) { setAuthMessage(e.message, true); } });
-            card.append(comments, form); postList.append(card);
+            like.setAttribute("aria-label", `${post.likedByMe ? "Unlike" : "Like"} this post, ${likeCount} likes`);
+            like.addEventListener("click", async () => {
+                try {
+                    await apiPost(`/api/community/posts/${encodeURIComponent(post.id)}/like`, {});
+                    await refreshCommunity();
+                } catch (error) {
+                    setAuthMessage(error.message, true);
+                }
+            });
+
+            const commentAction = document.createElement("span");
+            commentAction.className = "community-action";
+            commentAction.textContent = `▢ Comment · ${commentsData.length}`;
+            actions.append(like, commentAction);
+
+            const commentsPanel = document.createElement("details");
+            commentsPanel.className = "community-comments-panel";
+            const summary = document.createElement("summary");
+            summary.textContent = commentsData.length
+                ? `View comments (${commentsData.length})`
+                : "Join the conversation";
+            commentsPanel.append(summary);
+
+            const commentList = document.createElement("div");
+            commentList.className = "community-comment-list";
+
+            if (!commentsData.length) {
+                const noComments = document.createElement("p");
+                noComments.className = "feature-note";
+                noComments.textContent = "No comments yet. Be the first to reply.";
+                commentList.append(noComments);
+            } else {
+                for (const comment of commentsData) {
+                    const item = document.createElement("p");
+                    item.className = "community-comment";
+                    const commentAuthor = document.createElement("strong");
+                    commentAuthor.textContent = `${comment.authorNickname || "Former commuter"}: `;
+                    const commentText = document.createTextNode(comment.text || "");
+                    item.append(commentAuthor, commentText);
+                    commentList.append(item);
+                }
+            }
+
+            const form = document.createElement("form");
+            form.className = "community-comment-form";
+            const input = document.createElement("input");
+            input.className = "community-comment-input";
+            input.type = "text";
+            input.maxLength = 500;
+            input.required = true;
+            input.placeholder = commuterProfileReady ? "Write a comment..." : "Sign in to comment";
+            input.setAttribute("aria-label", "Write a comment");
+            input.disabled = !commuterProfileReady;
+
+            const submit = document.createElement("button");
+            submit.type = "submit";
+            submit.className = "community-comment-submit";
+            submit.textContent = "Send";
+            submit.disabled = !commuterProfileReady;
+            form.append(input, submit);
+
+            form.addEventListener("submit", async event => {
+                event.preventDefault();
+                if (!commuterProfileReady) return;
+                const commentText = input.value.trim();
+                if (!commentText) return;
+                submit.disabled = true;
+                try {
+                    await apiPost(`/api/community/posts/${encodeURIComponent(post.id)}/comments`, { text: commentText });
+                    await refreshCommunity();
+                } catch (error) {
+                    submit.disabled = false;
+                    setAuthMessage(error.message, true);
+                }
+            });
+
+            commentsPanel.append(commentList, form);
+            card.append(header, body, actions, commentsPanel);
+            postList.append(card);
         }
     }
 
@@ -2415,46 +2629,153 @@
         } catch (error) { const option = document.createElement("option"); option.value = ""; option.textContent = "Sign in to load eligible trips"; select.append(option); }
     }
 
+    function configureNicknameSetup(isExistingProfile) {
+        const registerForm = document.getElementById("commuterRegisterForm");
+        const loginForm = document.getElementById("commuterLoginForm");
+        const nameInput = document.getElementById("commuterName");
+        const emailInput = document.getElementById("commuterEmail");
+        const passwordInput = document.getElementById("commuterPassword");
+        const nicknameInput = document.getElementById("commuterNickname");
+        const registerButton = document.getElementById("commuterRegisterButton");
+
+        registerForm.hidden = false;
+        loginForm.hidden = true;
+
+        nameInput.parentElement.hidden = isExistingProfile;
+        emailInput.parentElement.hidden = Boolean(auth.currentUser);
+        passwordInput.parentElement.hidden = Boolean(auth.currentUser);
+
+        nameInput.required = !isExistingProfile;
+        emailInput.required = !auth.currentUser;
+        passwordInput.required = !auth.currentUser;
+        emailInput.disabled = Boolean(auth.currentUser);
+
+        nicknameInput.required = true;
+        nicknameInput.disabled = false;
+        registerButton.textContent = isExistingProfile
+            ? "Save my nickname"
+            : "Create commuter account";
+    }
+
     onAuthStateChanged(auth, async user => {
-        commuterProfileReady = false; currentCommuter = null;
-        document.getElementById("commuterLogoutButton").hidden = !user;
-        document.getElementById("commuterRegisterForm").hidden = Boolean(user && commuterProfileReady);
-        document.getElementById("commuterLoginForm").hidden = Boolean(user);
-        document.getElementById("commuterEmail").disabled = Boolean(user);
-        document.getElementById("commuterPassword").required = !user;
-        if (!user) { authStatus.textContent = "Browsing publicly. Sign in to post, like, comment, rate, or submit a report."; return; }
+        commuterProfileReady = false;
+        currentCommuter = null;
+
+        const logoutButton = document.getElementById("commuterLogoutButton");
+        const registerForm = document.getElementById("commuterRegisterForm");
+        const loginForm = document.getElementById("commuterLoginForm");
+
+        logoutButton.hidden = !user;
+
+        if (!user) {
+            authStatus.textContent = "Browsing publicly. Sign in to post, like, comment, rate, or submit a report.";
+            registerForm.hidden = false;
+            loginForm.hidden = false;
+            configureNicknameSetup(false);
+            loginForm.hidden = false;
+            document.getElementById("commuterEmail").value = "";
+            await refreshCommunity();
+            return;
+        }
+
+        document.getElementById("commuterEmail").value = user.email || "";
+
         try {
             const result = await apiGet("/api/commuters/me");
-            commuterProfileReady = true; currentCommuter = result.commuter;
-            document.getElementById("commuterRegisterForm").hidden = true;
-            document.getElementById("commuterLoginForm").hidden = true;
-            authStatus.textContent = `Signed in as ${currentCommuter.fullName}.`;
-            await loadEligibleTrips();
+            currentCommuter = result.commuter;
+
+            if (currentCommuter.needsNicknameSetup || !currentCommuter.nickname) {
+                commuterProfileReady = false;
+                authStatus.textContent = "Choose your one-time public nickname to participate in Community Hub.";
+                configureNicknameSetup(true);
+            } else {
+                commuterProfileReady = true;
+                registerForm.hidden = true;
+                loginForm.hidden = true;
+                authStatus.textContent = `Signed in as ${currentCommuter.nickname}. Your nickname is your public identity.`;
+                await loadEligibleTrips();
+            }
         } catch (error) {
-            authStatus.textContent = user.email
-                ? "Complete your commuter profile to finish registration."
-                : "This account has no active commuter profile.";
-            document.getElementById("commuterRegisterForm").hidden = false;
+            commuterProfileReady = false;
+            authStatus.textContent = "Complete your commuter profile to finish registration.";
+            configureNicknameSetup(false);
             document.getElementById("commuterEmail").value = user.email || "";
         }
+
         await refreshCommunity();
     });
 
     document.getElementById("commuterRegisterForm").addEventListener("submit", async event => {
         event.preventDefault();
+
+        const nameInput = document.getElementById("commuterName");
+        const nicknameInput = document.getElementById("commuterNickname");
+        const emailInput = document.getElementById("commuterEmail");
+        const passwordInput = document.getElementById("commuterPassword");
+
         try {
             if (!auth.currentUser) {
-                await createUserWithEmailAndPassword(auth, document.getElementById("commuterEmail").value.trim(), document.getElementById("commuterPassword").value);
+                await createUserWithEmailAndPassword(
+                    auth,
+                    emailInput.value.trim(),
+                    passwordInput.value
+                );
             }
-            const result = await apiPost("/api/commuters/register", { fullName: document.getElementById("commuterName").value.trim() });
-            commuterProfileReady = true; currentCommuter = result.commuter; setAuthMessage("Commuter account created.");
-            document.getElementById("commuterRegisterForm").reset(); await loadEligibleTrips();
-        } catch (error) { setAuthMessage(error.message, true); }
+
+            const result = await apiPost("/api/commuters/register", {
+                fullName: nameInput.value.trim(),
+                nickname: nicknameInput.value.trim()
+            });
+
+            const profileResult = await apiGet("/api/commuters/me");
+            currentCommuter = profileResult.commuter;
+            commuterProfileReady = Boolean(currentCommuter.nickname) && !currentCommuter.needsNicknameSetup;
+
+            if (commuterProfileReady) {
+                document.getElementById("commuterRegisterForm").hidden = true;
+                document.getElementById("commuterLoginForm").hidden = true;
+                authStatus.textContent = `Signed in as ${currentCommuter.nickname}. Your nickname is your public identity.`;
+                setAuthMessage(result.message || "Commuter account is ready.");
+                await loadEligibleTrips();
+            } else {
+                setAuthMessage("Your profile still needs a nickname.", true);
+            }
+
+            await refreshCommunity();
+        } catch (error) {
+            setAuthMessage(error.message, true);
+        }
     });
     document.getElementById("commuterLoginForm").addEventListener("submit", async event => {
         event.preventDefault();
-        try { await signInWithEmailAndPassword(auth, document.getElementById("commuterLoginEmail").value.trim(), document.getElementById("commuterLoginPassword").value); const result = await apiGet("/api/commuters/me"); commuterProfileReady = true; currentCommuter = result.commuter; document.getElementById("commuterRegisterForm").hidden = true; document.getElementById("commuterLoginForm").hidden = true; setAuthMessage("Signed in."); await refreshCommunity(); await loadEligibleTrips(); }
-        catch (error) { setAuthMessage(error.message, true); }
+        try {
+            await signInWithEmailAndPassword(
+                auth,
+                document.getElementById("commuterLoginEmail").value.trim(),
+                document.getElementById("commuterLoginPassword").value
+            );
+
+            const result = await apiGet("/api/commuters/me");
+            currentCommuter = result.commuter;
+
+            if (currentCommuter.needsNicknameSetup || !currentCommuter.nickname) {
+                commuterProfileReady = false;
+                authStatus.textContent = "Choose your one-time public nickname to participate in Community Hub.";
+                configureNicknameSetup(true);
+                setAuthMessage("One last step: choose your nickname.");
+            } else {
+                commuterProfileReady = true;
+                document.getElementById("commuterRegisterForm").hidden = true;
+                document.getElementById("commuterLoginForm").hidden = true;
+                authStatus.textContent = `Signed in as ${currentCommuter.nickname}. Your nickname is your public identity.`;
+                setAuthMessage("Signed in.");
+                await loadEligibleTrips();
+            }
+
+            await refreshCommunity();
+        } catch (error) {
+            setAuthMessage(error.message, true);
+        }
     });
     document.getElementById("commuterLogoutButton").addEventListener("click", async () => { await signOut(auth); commuterProfileReady = false; setAuthMessage("Signed out."); });
 
