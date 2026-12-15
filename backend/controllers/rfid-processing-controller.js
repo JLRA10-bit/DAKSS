@@ -805,67 +805,22 @@ async function processRFIDRequest(req, res) {
 
 // ==========================================
 // QR EXPRESS API CONTROLLER
+// DIRECT LAPTOP WEBCAM SCANNING
 // ==========================================
 
 async function processQRRequest(req, res) {
-    let sessionRef = null;
-
     try {
-        const { qrCodeValue, sessionId } = req.body || {};
+        const { qrCodeValue } = req.body || {};
         const staffUID = req.user?.uid;
 
-        if (typeof sessionId !== "string" || !/^[a-f0-9]{64}$/.test(sessionId)) {
-            return res.status(400).json({
-                success: false,
-                message: "A valid laptop scanning session is required."
-            });
-        }
-
-        sessionRef = database.ref(`qrScanSessions/${sessionId}`);
-        const sessionSnapshot = await sessionRef.once("value");
-        const session = sessionSnapshot.val();
-
-        if (!isValidObject(session)) {
-            return res.status(404).json({
-                success: false,
-                message: "Laptop scanning session was not found."
-            });
-        }
-
-        if (session.ownerUid !== staffUID) {
-            return res.status(403).json({
-                success: false,
-                message: "This phone is not authorized for the laptop scanning session."
-            });
-        }
-
-        if (session.status !== "waiting" || session.expiresAt <= Date.now()) {
-            return res.status(403).json({
-                success: false,
-                message: "The laptop scanning session has expired or ended."
-            });
-        }
-
-        if (session.phoneConnected !== true) {
-            return res.status(403).json({
-                success: false,
-                message: "Connect this phone to the laptop session before scanning."
-            });
-        }
+        // Direct laptop webcam scanning does not require a phone-pairing
+        // session. processQRScan resolves an Operator's assigned terminal
+        // from the authenticated Firebase staff record.
 
         const result = await processQRScan(
             qrCodeValue,
-            staffUID,
-            session.terminalId
+            staffUID
         );
-
-        // Publish both successful and rejected scans for the laptop display.
-        await sessionRef.update({
-            lastResult: {
-                ...result,
-                scannedAt: Date.now()
-            }
-        });
 
         if (!result.success) {
             return res.status(400).json(result);
@@ -875,20 +830,6 @@ async function processQRRequest(req, res) {
 
     } catch (error) {
         console.error("QR processing error:", error);
-
-        if (sessionRef) {
-            try {
-                await sessionRef.update({
-                    lastResult: {
-                        success: false,
-                        message: "An error occurred while processing the QR scan.",
-                        scannedAt: Date.now()
-                    }
-                });
-            } catch (sessionError) {
-                console.error("Unable to publish QR scan failure:", sessionError);
-            }
-        }
 
         return res.status(500).json({
             success: false,
